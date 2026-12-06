@@ -241,5 +241,6 @@ const PUZZLES = [
   { title:'티라노 그림 퍼즐', desc:'가로·세로·상자에 같은 그림이 한 번씩만! 과일·동물·탈것·간식 그림으로 즐기는 4×4~9×9 그림 스도쿠.', grade:'1~6학년', area:'논리 퍼즐', icon:'🧩', image:'puzzles/thumbs/picture-puzzle.svg', color:'#EFE6FF', date:'2026-11-22', file:'puzzles/picture-puzzle.html' },
   { title:'티라노 윷놀이', desc:'윷을 던져 도·개·걸·윷·모만큼 말을 옮겨요. 상대 말을 잡거나 윷·모가 나오면 한 번 더! 2~4팀이 함께하고 윷 확률 기록판도 볼 수 있어요.', grade:'1~6학년', area:'전략 퍼즐', icon:'🎲', image:'puzzles/thumbs/yut.svg', color:'#FFE7CC', date:'2026-11-27', file:'puzzles/yut.html' },
   { title:'티라노 마방진', desc:'가로·세로·대각선의 합이 모두 같아지도록 빈칸에 수 카드를 놓아요. 3×3부터 9×9까지! 2×2는 왜 안 되는지도 알아봐요.', grade:'3~6학년', area:'수 퍼즐', icon:'✨', image:'puzzles/thumbs/magic-square.svg', color:'#EFE6FF', date:'2026-12-06', file:'puzzles/magic-square.html' },
-  { title:'티라노 지수귀문도', desc:'조선의 수학자 최석정이 남긴 육각 마방진! 거북 등 육각형마다 꼭짓점 6개의 합이 같아지게 수를 놓아요. 육각형 2개부터 9개·합 93까지 도전해요.', grade:'3~6학년', area:'수 퍼즐', icon:'🐢', image:'puzzles/thumbs/hex-magic.svg', color:'#E4F5D6', date:'2026-12-06', file:'puzzles/hex-magic.html' }
+  { title:'티라노 지수귀문도', desc:'조선의 수학자 최석정이 남긴 육각 마방진! 거북 등 육각형마다 꼭짓점 6개의 합이 같아지게 수를 놓아요. 육각형 2개부터 9개·합 93까지 도전해요.', grade:'3~6학년', area:'수 퍼즐', icon:'🐢', image:'puzzles/thumbs/hex-magic.svg', color:'#E4F5D6', date:'2026-12-06', file:'puzzles/hex-magic.html' },
+  { title:'티라노 크리스마스 트리', desc:'아래 두 장식을 더하면 바로 위 장식! 빈 장식에 알맞은 수를 넣어 트리를 완성해요. 크리스마스 달력으로 12월 1일부터 25일까지 매일 선물을 모아요.', grade:'1~4학년', area:'수 퍼즐', icon:'🎄', image:'puzzles/thumbs/xmas-tree.svg', color:'#FFE3E3', date:'2026-12-06', file:'puzzles/xmas-tree.html' }
 ];
