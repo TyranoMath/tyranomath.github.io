@@ -173,7 +173,9 @@ const GAMES = [
   { title:'티라노 알 줄 세우기',     desc:'숫자가 적힌 공룡알을 작은 수(또는 큰 수) 순서로 줄 세워요. 먼저 바르게 세우면 아기 티라노가 태어나요! 최대 4명 대결.', grade:'1~4학년', area:'수와 연산', icon:'🥚', image:'games/thumbs/egg-order.svg', color:'#FFF1D6', date:'2026-11-14', file:'games/egg-order.html' },
   { title:'티라노 홀짝 금고',        desc:'카드의 식을 계산해 답이 홀수(또는 짝수)인 카드 번호로 금고 비밀번호를 맞혀요. 금고가 열리면 금화와 아기 티라노가!', grade:'2~5학년', area:'수와 연산', icon:'🔐', image:'games/thumbs/odd-even-vault.svg', color:'#FFE9C7', date:'2026-11-14', file:'games/odd-even-vault.html' },
   { title:'티라노 도형 버블',        desc:'티라노가 쏜 도형 버블을 같은 도형 옆에 붙여 3개 이상이면 팡! 평면도형·삼각형·사각형·입체도형 이름을 익혀요. 1~4명이 함께.', grade:'2~6학년', area:'도형과 측정', icon:'🔷', image:'games/thumbs/shape-bubble.svg', color:'#E6F0FF', date:'2026-11-21', file:'games/shape-bubble.html' },
-  { title:'티라노 점 잇기',          desc:'숫자 순서대로 점을 이으면 그림이 나타나요! 뛰어 세기·거꾸로 세기·구구단·계산 식으로도 도전해요.', grade:'1~3학년', area:'수와 연산', icon:'✏️', image:'games/thumbs/dots.svg', color:'#FFF3D6', date:'2026-11-21', file:'games/dots.html' }
+  { title:'티라노 점 잇기',          desc:'숫자 순서대로 점을 이으면 그림이 나타나요! 뛰어 세기·거꾸로 세기·구구단·계산 식으로도 도전해요.', grade:'1~3학년', area:'수와 연산', icon:'✏️', image:'games/thumbs/dots.svg', color:'#FFF3D6', date:'2026-11-21', file:'games/dots.html' },
+  { title:'티라노 도형 등반대', desc:'도형 주사위를 굴려 100칸 계단을 올라요. 초록 칸은 도형 퀴즈, 파란 칸은 사다리 미션, 빨간 칸은 미끄럼틀 함정! 사각형·다각형·각도·대칭·넓이 문제로 정상까지.', grade:'4~5학년', area:'도형과 측정', icon:'🧗', image:'games/thumbs/shape-climb.svg', color:'#E4F5D6', date:'2026-12-06', file:'games/shape-climb.html' },
+  { title:'티라노 런', desc:'달리며 답이 적힌 풍선에 닿아요! 바위는 점프, 익룡은 숙여서 피하고, 친구 공룡과 아이템도 모아요. 1~6학년 연산 문제로 공룡 섬 10곳을 여행해요.', grade:'1~6학년', area:'수와 연산', icon:'🏃', image:'games/thumbs/tyrano-run.svg', color:'#FFE7CC', date:'2026-12-06', file:'games/tyrano-run.html' }
 ];
 
 /* ---------------------------------------------------------
@@ -196,9 +198,10 @@ const TOOLS = [
   { title:'쌓기나무',      desc:'쌓기나무를 쌓고 위·앞·옆에서 본 모양을 알아봐요.',                  grade:'2~6학년', area:'도형과 측정', icon:'🧱', color:'#F3E6D3', date:'2026-10-16', file:'tools/cubes.html' },
   { title:'그래프 만들기', desc:'자료를 넣으면 그림그래프·막대그래프·꺾은선그래프·띠그래프·원그래프로 바꿔 줘요.',      grade:'2~6학년', area:'자료와 가능성', icon:'📊', color:'#FFF3C4', date:'2026-10-16', file:'tools/graph-maker.html' },
   { title:'주사위와 회전판', desc:'주사위를 던지고 회전판을 돌려 일이 일어날 가능성을 알아봐요.',     grade:'5~6학년', area:'자료와 가능성', icon:'🎲', color:'#FFE3EA', date:'2026-10-16', file:'tools/chance.html' },
-  { title:'분수 도구', pin:2, desc:'분수 막대와 분수 원을 꺼내 색칠하고, 겹치고, 비교 자로 재며 분수의 크기와 계산을 함께 알아봐요. 수업 활동도 바로 꺼낼 수 있어요.', grade:'3~6학년', area:'수와 연산', icon:'🥧', color:'#FFE3EA', date:'2026-10-21', file:'tools/fraction-tools.html' },
-  { title:'2D 기하도구', pin:1, desc:'모눈 위에 점·선·도형을 그리고, 각도기·자·컴퍼스로 재고, 넓이를 자르고 붙여 봐요. 주사위·모래시계 같은 수업 도구도 함께 있어요.', grade:'1~6학년', area:'도형과 측정', icon:'🔺', color:'#E4F5D6', date:'2026-10-25', file:'tools/geometry-2d.html' },
-  { title:'소수 도구', pin:3, desc:'모눈판과 소수 막대로 0.1, 0.01을 색칠하고 수직선에 나타내며 소수의 크기 비교와 덧셈·뺄셈을 함께 알아봐요.', grade:'3~6학년', area:'수와 연산', icon:'🔟', color:'#DDF0FF', date:'2026-11-08', file:'tools/decimal-tools.html' },
+  { title:'분수 도구', pin:3, desc:'분수 막대와 분수 원을 꺼내 색칠하고, 겹치고, 비교 자로 재며 분수의 크기와 계산을 함께 알아봐요. 수업 활동도 바로 꺼낼 수 있어요.', grade:'3~6학년', area:'수와 연산', icon:'🥧', color:'#FFE3EA', date:'2026-10-21', file:'tools/fraction-tools.html' },
+  { title:'2D 기하 도구', pin:1, desc:'모눈 위에 점·선·도형을 그리고, 각도기·자·컴퍼스로 재고, 넓이를 자르고 붙여 봐요. 주사위·모래시계 같은 수업 도구도 함께 있어요.', grade:'1~6학년', area:'도형과 측정', icon:'🔺', color:'#E4F5D6', date:'2026-10-25', file:'tools/geometry-2d.html' },
+  { title:'3D 기하 도구', pin:2, desc:'정육면체·각기둥·원기둥 같은 입체도형을 돌려 보고, 쌓기나무를 쌓고, 전개도와 단면·겨냥도·부피까지 살펴봐요.', grade:'3~6학년', area:'도형과 측정', icon:'🧊', color:'#FFE7CC', date:'2026-12-06', file:'tools/geometry-3d.html' },
+  { title:'소수 도구', pin:4, desc:'모눈판과 소수 막대로 0.1, 0.01을 색칠하고 수직선에 나타내며 소수의 크기 비교와 덧셈·뺄셈을 함께 알아봐요.', grade:'3~6학년', area:'수와 연산', icon:'🔟', color:'#DDF0FF', date:'2026-11-08', file:'tools/decimal-tools.html' },
   { title:'대칭 도구', desc:'세로·가로 거울의 선대칭과 반 바퀴 돌린 점대칭을 칸이나 펜으로 자유롭게 그려 봐요. 반쪽 그림을 완성하는 거울 퍼즐도 들어 있어요.', grade:'3~6학년', area:'도형과 측정', icon:'🪞', color:'#EFE6FF', date:'2026-11-22', file:'tools/mirror-draw.html' },
   { title:'주산 교실', desc:'화면 속 주판의 알을 올리고 내리며 수를 놓고 읽어요. 손가락 안내와 함께 덧셈·뺄셈, 연습문제, 플래시 문제지까지 풀어 봐요.', grade:'1~4학년', area:'수와 연산', icon:'🧮', color:'#F3E6D3', date:'2026-11-27', file:'tools/jusan.html' },
   { title:'빙고', desc:'숫자나 낱말로 빙고판을 만들고, 번호를 뽑아 표시하며 반 친구들과 함께 빙고 놀이를 해요.', grade:'1~6학년', area:'수와 연산', icon:'🎱', color:'#FFF3C4', date:'2026-10-25', file:'tools/bingo.html' }
