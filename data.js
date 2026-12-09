@@ -175,7 +175,11 @@ const GAMES = [
   { title:'티라노 도형 버블',        desc:'티라노가 쏜 도형 버블을 같은 도형 옆에 붙여 3개 이상이면 팡! 평면도형·삼각형·사각형·입체도형 이름을 익혀요. 1~4명이 함께.', grade:'2~6학년', area:'도형과 측정', icon:'🔷', image:'games/thumbs/shape-bubble.svg', color:'#E6F0FF', date:'2026-11-21', file:'games/shape-bubble.html' },
   { title:'티라노 점 잇기',          desc:'숫자 순서대로 점을 이으면 그림이 나타나요! 뛰어 세기·거꾸로 세기·구구단·계산 식으로도 도전해요.', grade:'1~3학년', area:'수와 연산', icon:'✏️', image:'games/thumbs/dots.svg', color:'#FFF3D6', date:'2026-11-21', file:'games/dots.html' },
   { title:'티라노 도형 등반대', desc:'도형 주사위를 굴려 100칸 계단을 올라요. 초록 칸은 도형 퀴즈, 파란 칸은 사다리 미션, 빨간 칸은 미끄럼틀 함정! 사각형·다각형·각도·대칭·넓이 문제로 정상까지.', grade:'4~5학년', area:'도형과 측정', icon:'🧗', image:'games/thumbs/shape-climb.svg', color:'#E4F5D6', date:'2026-12-06', file:'games/shape-climb.html' },
-  { title:'티라노 런', desc:'달리며 답이 적힌 풍선에 닿아요! 바위는 점프, 익룡은 숙여서 피하고, 친구 공룡과 아이템도 모아요. 1~6학년 연산 문제로 공룡 섬 10곳을 여행해요.', grade:'1~6학년', area:'수와 연산', icon:'🏃', image:'games/thumbs/tyrano-run.svg', color:'#FFE7CC', date:'2026-12-06', file:'games/tyrano-run.html' }
+  { title:'티라노 런', desc:'달리며 답이 적힌 풍선에 닿아요! 바위는 점프, 익룡은 숙여서 피하고, 친구 공룡과 아이템도 모아요. 1~6학년 연산 문제로 공룡 섬 10곳을 여행해요.', grade:'1~6학년', area:'수와 연산', icon:'🏃', image:'games/thumbs/tyrano-run.svg', color:'#FFE7CC', date:'2026-12-06', file:'games/tyrano-run.html' },
+  { title:'티라노 규칙 슛', desc:'전광판의 수 배열에서 규칙을 찾아 알맞은 숫자 공을 골대로 슛! 빈칸 채우기·틀린 수 찾기·같은 규칙 찾기로 1~4명이 겨뤄요.', grade:'2~4학년', area:'변화와 관계', icon:'🏀', image:'games/thumbs/rule-shoot.svg', color:'#DDF0FF', date:'2026-12-09', file:'games/rule-shoot.html' },
+  { title:'티라노 레이싱', desc:'문제를 맞히면 부릉부릉 가속! 덧셈·뺄셈·곱셈·나눗셈을 풀어 공룡 자동차로 결승선까지 달려요. ? 상자 아이템과 터보도 있어요.', grade:'1~4학년', area:'수와 연산', icon:'🏎️', image:'games/thumbs/kart-racing.svg', color:'#FFE7CC', date:'2026-12-09', file:'games/kart-racing.html' },
+  { title:'티라노 시계 대작전', desc:'시계 바늘을 읽고 낮인지 밤인지 살펴 알맞은 시각을 골라요. 오전·오후와 24시간 표기, 헷갈리는 함정 보기까지!', grade:'2~4학년', area:'도형과 측정', icon:'⏰', image:'games/thumbs/clock-mission.svg', color:'#EFE5FF', date:'2026-12-09', file:'games/clock-mission.html' },
+  { title:'티라노 열기구 대작전', desc:'열기구에 적힌 수를 작은 수부터 또는 큰 수부터 바르게 줄 세우면 하늘로 슝~! 한 자리부터 여섯 자리 수와 소수까지 비교해요.', grade:'1~6학년', area:'수와 연산', icon:'🎈', image:'games/thumbs/balloon-order.svg', color:'#E4F5D6', date:'2026-12-09', file:'games/balloon-order.html' }
 ];
 
 /* ---------------------------------------------------------
