@@ -107,13 +107,28 @@ header.top{
   border:var(--border) solid #b9daf2; background:#fff; color:#2a5a86;
   display:inline-flex; align-items:center; gap:6px;
 }
-.tab[aria-selected="true"]{background:#2f7fc1; border-color:#2f7fc1; color:#fff}
+.tab[aria-selected="true"],.tab[aria-pressed="true"]{background:#2f7fc1; border-color:#2f7fc1; color:#fff}
 .device-tools{display:flex; gap:6px; margin-left:auto; align-items:center; flex-wrap:wrap}
 .tool{
   font:inherit; font-family:'Jua',sans-serif; cursor:pointer; min-height:var(--tap); min-width:var(--tap);
   padding:4px 12px; border-radius:14px; border:var(--border) solid #b9daf2; background:#fff; color:#2a5a86;
 }
 .tool:hover,.tab:hover{filter:brightness(.97)}
+/* 기기 고르기 드롭다운 */
+.dev-select{position:relative; display:inline-flex; align-items:center; min-height:var(--tap); border-radius:14px; border:var(--border) solid #b9daf2; background:#fff; color:#2a5a86; cursor:pointer}
+.dev-select select{appearance:none; -webkit-appearance:none; font:inherit; font-family:'Jua',sans-serif; font-size:1rem; color:inherit; background:transparent; border:0; outline:0; cursor:pointer; min-height:calc(var(--tap) - 4px); padding:4px 34px 4px 40px; border-radius:14px}
+.dev-select select:focus-visible{outline:3px solid #8cc4ee; outline-offset:2px}
+.dev-select select option{color:#22314A; background:#fff}
+.dev-select .dev-ico{position:absolute; left:12px; pointer-events:none}
+.dev-select .dev-arrow{position:absolute; right:12px; pointer-events:none; font-size:.85rem}
+.dev-select.on{background:#2f7fc1; border-color:#2f7fc1; color:#fff}
+.dev-select.on .dev-ico{display:none}
+.dev-select.on select{padding-left:14px}
+.dev-select:hover{filter:brightness(.97)}
+/* 만든사람 탭 */
+.maker-tab{font-family:'Jua',sans-serif; font-size:1rem; text-decoration:none; min-height:var(--tap); padding:6px 14px; border-radius:14px; display:inline-flex; align-items:center; gap:6px; border:var(--border) solid #ffc98f; background:#FFF3E3; color:#b35a00}
+.maker-tab:hover{filter:brightness(.97)}
+.maker-tab[aria-current="page"]{background:#FF9F43; border-color:#FF9F43; color:#fff}
 .auto-hint{font-size:.85rem; color:#2a5a86}
 
 /* =========================================================

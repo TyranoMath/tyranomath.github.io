@@ -140,11 +140,17 @@ function detectDevice(){
 function applyMode(){
   const actual = modeChoice === 'auto' ? detectDevice() : modeChoice;
   document.documentElement.dataset.device = actual;
-  $$('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.mode === modeChoice ? 'true' : 'false'));
+  $$('.tab[data-mode]').forEach(t => t.setAttribute('aria-pressed', t.dataset.mode === modeChoice ? 'true' : 'false'));
+  const sel = $('#devSelect');
+  if (sel){
+    sel.value = modeChoice === 'auto' ? '' : modeChoice;
+    $('#devWrap')?.classList.toggle('on', modeChoice !== 'auto');
+  }
   if ($('#autoHint')) $('#autoHint').textContent = modeChoice === 'auto' ? '(감지됨: ' + MODE_NAMES[actual] + ')' : '';
   document.documentElement.style.setProperty('--scale', SCALES[scaleIdx]);
 }
-$$('.tab').forEach(t => t.addEventListener('click', () => { modeChoice = t.dataset.mode; store.set('tm-mode', modeChoice); applyMode(); }));
+$$('.tab[data-mode]').forEach(t => t.addEventListener('click', () => { modeChoice = t.dataset.mode; store.set('tm-mode', modeChoice); applyMode(); }));
+$('#devSelect')?.addEventListener('change', e => { if (!e.target.value) return; modeChoice = e.target.value; store.set('tm-mode', modeChoice); applyMode(); });
 $('#fontUp')?.addEventListener('click', () => { scaleIdx = Math.min(SCALES.length-1, scaleIdx+1); store.set('tm-scale', scaleIdx); applyMode(); });
 $('#fontDown')?.addEventListener('click', () => { scaleIdx = Math.max(0, scaleIdx-1); store.set('tm-scale', scaleIdx); applyMode(); });
 $('#fullBtn')?.addEventListener('click', () => {
