@@ -164,6 +164,16 @@ document.addEventListener('fullscreenchange', () => {
 let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (modeChoice === 'auto') applyMode(); }, 150); });
 applyMode();
 
+// 만든사람 탭: 아이콘을 눌러도 꼭 소개 페이지로 가요
+(function(){
+  const mk = $('#makerTab'); if (!mk) return;
+  mk.setAttribute('draggable', 'false');
+  mk.addEventListener('click', e => {
+    e.preventDefault(); e.stopImmediatePropagation();
+    location.href = mk.getAttribute('href') || 'about.html';
+  }, true);
+})();
+
 /* =========================================================
    3. 버그 제보 탭
    ========================================================= */
