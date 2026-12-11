@@ -158,14 +158,22 @@
 <div class="device-bar">
   <div class="wrap">
     <span class="label">화면 설정</span>
-    <div class="tabs" role="tablist" aria-label="화면 모드">
-      <button class="tab" role="tab" data-mode="auto"><span aria-hidden="true">✨</span><span class="txt">자동</span></button>
-      <button class="tab" role="tab" data-mode="board"><span aria-hidden="true">🧑‍🏫</span><span class="txt">전자칠판</span></button>
-      <button class="tab" role="tab" data-mode="pad"><span aria-hidden="true">📲</span><span class="txt">패드</span></button>
-      <button class="tab" role="tab" data-mode="phone"><span aria-hidden="true">📱</span><span class="txt">스마트폰</span></button>
-      <button class="tab" role="tab" data-mode="pc"><span aria-hidden="true">💻</span><span class="txt">컴퓨터</span></button>
+    <div class="tabs" role="group" aria-label="화면 모드">
+      <button class="tab" type="button" data-mode="auto"><span aria-hidden="true">✨</span><span class="txt">자동</span></button>
+      <label class="dev-select" id="devWrap">
+        <span class="dev-ico" id="devIco" aria-hidden="true">🖥️</span>
+        <select id="devSelect" aria-label="기기 직접 고르기">
+          <option value="" disabled>기기 선택</option>
+          <option value="board">🧑‍🏫 전자칠판</option>
+          <option value="pad">📲 패드</option>
+          <option value="phone">📱 스마트폰</option>
+          <option value="pc">💻 컴퓨터</option>
+        </select>
+        <span class="dev-arrow" aria-hidden="true">▾</span>
+      </label>
     </div>
     <span class="auto-hint" id="autoHint"></span>
+    <a class="maker-tab" id="makerTab" href="about.html"><span aria-hidden="true">👨‍🏫</span><span class="txt">만든사람</span></a>
     <div class="device-tools">
       <button class="tool" id="fontDown" aria-label="글자 작게">가−</button>
       <button class="tool" id="fontUp" aria-label="글자 크게">가+</button>
