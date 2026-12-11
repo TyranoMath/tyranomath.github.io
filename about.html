@@ -16,14 +16,17 @@
 /* ===== 만든사람 소개 페이지 ===== */
 #about{--ab-blue:#2f7fc1}
 .ab-hero{background:linear-gradient(135deg,#FFF3D6 0%,#E4F5D6 55%,#DDF0FF 100%); border-bottom:var(--border) solid #cfe9bb; padding:30px 0 36px}
-.ab-hero .wrap{display:grid; grid-template-columns:1fr 1.05fr; gap:32px; align-items:center}
-.ab-kicker{display:inline-block; margin:12px 0 10px; font-family:'Jua',sans-serif; background:#fff; color:var(--green-d); border:2px solid #cfe9bb; border-radius:999px; padding:4px 14px}
-.ab-hero h1{font-size:clamp(1.6rem,3.1vw,2.45rem); line-height:1.35; margin:0 0 14px; color:var(--ink); word-break:keep-all}
+.ab-hero .wrap{display:grid; grid-template-columns:minmax(0,580px) auto; justify-content:space-between; gap:40px; align-items:center}
+.ab-kicker{display:inline-block; margin:0 0 12px; font-family:'Jua',sans-serif; background:#fff; color:var(--green-d); border:2px solid #cfe9bb; border-radius:999px; padding:4px 14px}
+.ab-hero h1{font-size:clamp(1.7rem,3.4vw,2.8rem); line-height:1.35; margin:0 0 14px; color:var(--ink); word-break:keep-all}
 .ab-hero h1 em{font-style:normal; color:#E8590C; background:linear-gradient(transparent 62%,#FFE08A 62%)}
-.ab-hero-txt>p{font-size:1.08rem; line-height:1.75; color:#3b4a62; margin:0 0 18px; word-break:keep-all}
+.ab-hero-txt>p{font-size:1.15rem; line-height:1.75; color:#3b4a62; margin:0; word-break:keep-all}
 .ab-hero-txt>p b{color:var(--green-d)}
-.ab-hero-img{margin:0; border-radius:26px; overflow:hidden; border:4px solid #fff; box-shadow:var(--shadow); transform:rotate(1.2deg); background:#fff}
-.ab-hero-img img{display:block; width:100%; height:auto}
+.ab-hero-img{margin:0; border-radius:26px; overflow:hidden; border:4px solid #fff; box-shadow:var(--shadow); background:#fff; justify-self:end}
+.ab-hero-img img{display:block; width:auto; height:auto; max-width:100%}
+.ab-hero.stack .wrap{grid-template-columns:1fr}
+.ab-hero.stack .ab-hero-img{justify-self:start; max-width:640px}
+.ab-hero.stack .ab-hero-img img{width:100%; height:auto !important}
 
 .ab-sec{padding:46px 0}
 .ab-sec.alt{background:#fff; border-top:var(--border) solid var(--line); border-bottom:var(--border) solid var(--line)}
@@ -75,8 +78,7 @@
 .yr li .co{font-size:.88rem; color:var(--muted); white-space:nowrap}
 .yr li.star{background:#FFF6D9; border-color:#FFD43B}
 
-html[data-device="phone"] .ab-hero .wrap{grid-template-columns:1fr; gap:22px}
-html[data-device="phone"] .ab-hero-img{transform:none}
+html[data-device="phone"] .ab-hero .wrap{gap:22px}
 html[data-device="phone"] .ab-cards.three{grid-template-columns:1fr}
 html[data-device="phone"] .ab-profile{flex-direction:column; text-align:center; padding:22px 18px}
 html[data-device="phone"] .ab-tags{justify-content:center}
@@ -86,7 +88,7 @@ html[data-device="phone"] .yr-badge{width:60px; font-size:.95rem}
 html[data-device="phone"] .yr li{padding:9px 12px}
 html[data-device="phone"] .yr li .co{white-space:normal}
 html[data-device="pad"] .ab-cards.three{grid-template-columns:1fr 1fr 1fr; gap:12px}
-@media (max-width:900px){ .ab-hero .wrap{grid-template-columns:1fr} .ab-hero-img{transform:none; max-width:640px} .ab-cards.three{grid-template-columns:1fr} }
+@media (max-width:900px){ .ab-cards.three{grid-template-columns:1fr} }
 </style>
 </head>
 
@@ -200,7 +202,6 @@ html[data-device="pad"] .ab-cards.three{grid-template-columns:1fr 1fr 1fr; gap:1
   <section class="ab-hero">
     <div class="wrap">
       <div class="ab-hero-txt">
-        <a class="back" href="index.html">← 홈으로</a>
         <span class="ab-kicker">👨‍🏫 만든사람 이야기</span>
         <h1>수학이 막막한 아이들에게,<br><em>‘할 수 있다!’</em>는 강력한 힘을 선물합니다.</h1>
         <p>초등교사가 교실 현장에서 직접 치열하게 고민하고 만든 초등수학 배움터, <b>티라노매스(<span class="notranslate" translate="no">Tyrano Math</span>)</b>입니다.</p>
@@ -269,16 +270,16 @@ html[data-device="pad"] .ab-cards.three{grid-template-columns:1fr 1fr 1fr; gap:1
   <!-- Section 5 -->
   <section class="ab-sec">
     <div class="wrap">
-      <div class="ab-head"><span class="ab-no">05</span><h2>경력</h2><p>2016년부터 26개의 수학교육 연구·개발 활동을 이어 오고 있어요.</p></div>
+      <div class="ab-head"><span class="ab-no">05</span><h2>경력</h2><p>2016년부터 29개의 수학교육 연구·개발 활동을 이어 오고 있어요.</p></div>
       <div class="ab-timeline">
-          <div class="yr"><div class="yr-badge">2026</div><ul><li><span class="ct">KAIST 영재키움 프로젝트 수학 영역 강사</span></li><li><span class="ct">경남수학교육지원단 위원</span><span class="co">경상남도교육청</span></li><li><span class="ct">AI 디지털 수학수업모델 자료집 개발 위원</span><span class="co">경상남도교육청</span></li></ul></div>
+          <div class="yr"><div class="yr-badge">2026</div><ul><li><span class="ct">KAIST 영재키움 프로젝트 수학 영역 강사</span></li><li><span class="ct">경남수학교육지원단 위원</span><span class="co">경상남도교육청</span></li><li><span class="ct">AI 디지털 수학수업모델 자료집 개발 위원</span><span class="co">경상남도교육청</span></li><li><span class="ct">정보교원 교사 연구회 (CORE LAB 사업)</span><span class="co">한국과학창의재단</span></li><li><span class="ct">인공지능 연계 수학 콘텐츠 개발 기획자문위원 및 수업 적용</span><span class="co">한국과학창의재단</span></li></ul></div>
           <div class="yr"><div class="yr-badge">2025</div><ul><li><span class="ct">수학수업평가연구위원</span><span class="co">경남수학문화관</span></li><li><span class="ct">알지오매스 키즈 자문위원</span><span class="co">한국과학창의재단</span></li><li><span class="ct">알지오매스 키즈 수업자료 개발</span><span class="co">경상남도교육청</span></li></ul></div>
           <div class="yr"><div class="yr-badge">2024</div><ul><li class="star"><span class="ct">🏆 수학 나눔성장 사제동행팀 운영 및 우수사례 선정</span><span class="co">교육부 & 한국과학창의재단</span></li><li><span class="ct">한글 및 기초수학 책임교육 도움자료 개정위원</span><span class="co">경상남도교육청</span></li><li class="star"><span class="ct">🏆 전국수업혁신사례연구대회 개인연구 1등급 (교과: 수학)</span><span class="co">교육부</span></li><li><span class="ct">알지오매스키즈 자료 개발</span><span class="co">한국과학창의재단</span></li></ul></div>
           <div class="yr"><div class="yr-badge">2023</div><ul><li><span class="ct">경남수학교육지원단 위원</span><span class="co">경남수학문화관</span></li><li><span class="ct">알지오매스 키즈 교사연구단</span><span class="co">한국과학창의재단</span></li><li><span class="ct">미래융합형 수학교육콘텐츠 개발 TF 위원</span><span class="co">경상남도교육청</span></li></ul></div>
-          <div class="yr"><div class="yr-badge">2022</div><ul><li><span class="ct">체험수학 실물콘텐츠 개발 TF 위원</span><span class="co">경남수학문화관</span></li><li><span class="ct">경남수학교육소식지발간지원단 위원</span><span class="co">경남수학문화관</span></li><li><span class="ct">알지오매스 키즈 자문단 자문위원</span><span class="co">한국과학창의재단</span></li><li><span class="ct">컴퓨터 기반 학업성취도 평가 도구 개발 수업 연구회_수학</span><span class="co">교육과정 평가원</span></li><li><span class="ct">학생수학학습 성공경험 지원단</span><span class="co">한국과학창의재단</span></li></ul></div>
+          <div class="yr"><div class="yr-badge">2022</div><ul><li><span class="ct">체험수학 실물콘텐츠 개발 TF 위원</span><span class="co">경남수학문화관</span></li><li><span class="ct">경남수학교육소식지발간지원단 위원</span><span class="co">경남수학문화관</span></li><li><span class="ct">알지오매스 키즈 자문단 자문위원</span><span class="co">한국과학창의재단</span></li><li><span class="ct">컴퓨터 기반 학업성취도 평가 도구 개발 수업 연구회_수학</span><span class="co">교육과정 평가원</span></li><li><span class="ct">학생수학학습 성공경험 지원단</span><span class="co">한국과학창의재단</span></li><li><span class="ct">수학 기초학력과 자신감 향상을 위한 수학점핑학교, 나눔학교운영길라잡이 집필위원</span><span class="co">한국과학창의재단</span></li></ul></div>
           <div class="yr"><div class="yr-badge">2021</div><ul><li><span class="ct">알지오매스 교사 연구단 연구원</span><span class="co">한국과학창의재단</span></li><li><span class="ct">수학교육연구회 연구책임자</span><span class="co">한국과학창의재단</span></li><li><span class="ct">AI 학습을 위한 사제동행 전문적학습공동체 운영</span><span class="co">경상남도교육청</span></li></ul></div>
           <div class="yr"><div class="yr-badge">2020</div><ul><li><span class="ct">알지오매스 교사 연구단 연구원</span><span class="co">한국과학창의재단</span></li></ul></div>
-          <div class="yr"><div class="yr-badge">2019</div><ul><li><span class="ct">좋은수학과제 개발 책임연구원</span><span class="co">한국과학창의재단</span></li></ul></div>
+          <div class="yr"><div class="yr-badge">2019</div><ul><li><span class="ct">좋은수학과제 개발 연구책임자</span><span class="co">한국과학창의재단</span></li></ul></div>
           <div class="yr"><div class="yr-badge">2018</div><ul><li><span class="ct">한국교원대학교 수학영재 석사 졸업</span><span class="co">한국교원대학교</span></li><li><span class="ct">경남수학문화관 콘텐츠 제작 TF위원</span><span class="co">경남수학문화관</span></li></ul></div>
           <div class="yr"><div class="yr-badge">2016</div><ul><li><span class="ct">경남초등수학교육연구회 회원 가입</span></li></ul></div>
       </div>
@@ -300,5 +301,27 @@ html[data-device="pad"] .ab-cards.three{grid-template-columns:1fr 1fr 1fr; gap:1
 
 <script src="data.js"></script>
 <script src="assets/tyrano.js"></script>
+<script>
+(function(){
+  const hero = document.querySelector('.ab-hero'), txt = document.querySelector('.ab-hero-txt'), img = document.querySelector('.ab-hero-img img');
+  if (!hero || !txt || !img) return;
+  const BORDER = 8, RATIO = 1402/1122;
+  function fit(){
+    const stack = window.innerWidth <= 900 || document.documentElement.dataset.device === 'phone';
+    hero.classList.toggle('stack', stack);
+    if (stack){ img.style.height = ''; return; }
+    const th = txt.offsetHeight, wrapW = hero.querySelector('.wrap').clientWidth;
+    let ih = Math.max(200, th - BORDER);
+    const maxW = wrapW - txt.offsetWidth - 40;            // 그림이 너무 넓어지지 않게
+    if (ih * RATIO > maxW) ih = maxW / RATIO;
+    img.style.height = Math.round(ih) + 'px';
+  }
+  fit();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(txt);
+  window.addEventListener('resize', fit);
+  new MutationObserver(fit).observe(document.documentElement, {attributes:true, attributeFilter:['data-device','style']});
+  document.fonts && document.fonts.ready.then(fit);
+})();
+</script>
 </body>
 </html>
