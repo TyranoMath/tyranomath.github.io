@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko" data-device="pc">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만든사람 · TyranoMath</title>
+<meta name="description" content="초등교사가 교실 현장에서 직접 만든 초등수학 배움터, 티라노매스(TyranoMath)를 소개합니다.">
+<meta name="theme-color" content="#4CB963">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/tyrano.css">
+<style>
+/* ===== 만든사람 소개 페이지 ===== */
+#about{--ab-blue:#2f7fc1}
+.ab-hero{background:linear-gradient(135deg,#FFF3D6 0%,#E4F5D6 55%,#DDF0FF 100%); border-bottom:var(--border) solid #cfe9bb; padding:30px 0 36px}
+.ab-hero .wrap{display:grid; grid-template-columns:1fr 1.05fr; gap:32px; align-items:center}
+.ab-kicker{display:inline-block; margin:12px 0 10px; font-family:'Jua',sans-serif; background:#fff; color:var(--green-d); border:2px solid #cfe9bb; border-radius:999px; padding:4px 14px}
+.ab-hero h1{font-size:clamp(1.6rem,3.1vw,2.45rem); line-height:1.35; margin:0 0 14px; color:var(--ink); word-break:keep-all}
+.ab-hero h1 em{font-style:normal; color:#E8590C; background:linear-gradient(transparent 62%,#FFE08A 62%)}
+.ab-hero-txt>p{font-size:1.08rem; line-height:1.75; color:#3b4a62; margin:0 0 18px; word-break:keep-all}
+.ab-hero-txt>p b{color:var(--green-d)}
+.ab-hero-img{margin:0; border-radius:26px; overflow:hidden; border:4px solid #fff; box-shadow:var(--shadow); transform:rotate(1.2deg); background:#fff}
+.ab-hero-img img{display:block; width:100%; height:auto}
+
+.ab-sec{padding:46px 0}
+.ab-sec.alt{background:#fff; border-top:var(--border) solid var(--line); border-bottom:var(--border) solid var(--line)}
+.ab-head{text-align:center; margin-bottom:26px}
+.ab-no{display:inline-block; font-family:'Fredoka',sans-serif; font-weight:700; color:#fff; background:var(--green); border-radius:12px; padding:2px 12px; font-size:.95rem}
+.ab-head h2{font-size:clamp(1.45rem,2.6vw,1.95rem); margin:8px 0 6px}
+.ab-head p{margin:0; color:var(--muted)}
+
+.ab-story{max-width:820px}
+.ab-story-body p{font-size:1.08rem; line-height:1.9; color:#33425a; word-break:keep-all; margin:0 0 20px}
+.ab-bubble{position:relative; font-family:'Jua',sans-serif; font-size:clamp(1.15rem,2.2vw,1.4rem); padding:16px 22px; border-radius:22px; margin:0 0 20px; width:fit-content; max-width:100%; word-break:keep-all}
+.ab-bubble.kid{background:var(--sky); color:#1f5a8a; border:2px solid #b9daf2}
+.ab-bubble.kid::after{content:''; position:absolute; left:28px; bottom:-12px; border:12px solid transparent; border-top-color:var(--sky); border-bottom:0}
+.ab-bubble.teacher{background:var(--orange-l); color:#a64b00; border:2px solid #ffd0a1; margin-left:auto}
+.ab-bubble.teacher::after{content:''; position:absolute; right:28px; bottom:-12px; border:12px solid transparent; border-top-color:var(--orange-l); border-bottom:0}
+.ab-dino svg{width:54px; vertical-align:middle; margin-left:4px}
+
+.ab-cards.three{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.ab-card{background:#fff; border:2px solid var(--line); border-radius:var(--radius); padding:24px 22px; box-shadow:var(--shadow); display:flex; flex-direction:column}
+.ab-sec.alt .ab-card{background:var(--bg)}
+.ab-card .ab-ico{font-size:2.2rem; width:64px; height:64px; display:grid; place-items:center; border-radius:20px; margin-bottom:12px}
+.ab-card.c1 .ab-ico,.ab-card.w1 .ab-ico{background:var(--leaf)}
+.ab-card.c2 .ab-ico,.ab-card.w2 .ab-ico{background:var(--orange-l)}
+.ab-card.c3 .ab-ico,.ab-card.w3 .ab-ico{background:var(--sky)}
+.ab-card h3{font-size:1.3rem; margin:0 0 10px}
+.ab-card h3 small{display:block; font-family:'Fredoka',sans-serif; font-size:.85rem; color:var(--muted); margin-top:2px}
+.ab-card p{margin:0; line-height:1.75; color:#3b4a62; word-break:keep-all}
+.ab-go{margin-top:auto; padding-top:14px; font-family:'Jua',sans-serif; color:var(--green-d); text-decoration:none}
+.ab-go:hover{text-decoration:underline}
+
+.ab-profile{display:flex; gap:28px; align-items:center; max-width:900px; margin:0 auto; background:linear-gradient(135deg,#E4F5D6,#DDF0FF); border:2px solid #cfe9bb; border-radius:28px; padding:26px 30px}
+.ab-avatar{flex:none; width:150px; height:150px; border-radius:50%; overflow:hidden; border:5px solid #fff; box-shadow:var(--shadow)}
+.ab-avatar img{width:290%; max-width:none; margin-left:-95%; margin-top:-6%}
+.ab-name{font-family:'Jua',sans-serif; font-size:1.7rem; margin-bottom:8px}
+.ab-name small{display:block; font-size:.9rem; color:var(--muted)}
+.ab-name b{font-weight:400; color:var(--green-d)}
+.ab-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+.ab-tags span{font-family:'Jua',sans-serif; font-size:.9rem; background:#fff; border-radius:999px; padding:3px 12px; color:#2a5a86; border:2px solid #b9daf2}
+.ab-profile p{margin:0; line-height:1.85; color:#33425a; word-break:keep-all}
+
+.ab-timeline{position:relative; max-width:860px; margin:0 auto; padding-left:6px}
+.ab-timeline::before{content:''; position:absolute; left:46px; top:8px; bottom:8px; width:4px; border-radius:4px; background:linear-gradient(#4CB963,#2f7fc1)}
+.yr{position:relative; display:flex; gap:22px; margin-bottom:18px}
+.yr-badge{flex:none; position:relative; z-index:1; width:84px; text-align:center; font-family:'Fredoka',sans-serif; font-weight:700; font-size:1.05rem; color:#fff; background:var(--green); border:4px solid var(--bg); border-radius:14px; padding:6px 0; height:fit-content}
+.yr:nth-child(even) .yr-badge{background:#2f7fc1}
+.yr ul{list-style:none; margin:0; padding:0; flex:1; display:grid; gap:8px}
+.yr li{background:#fff; border:2px solid var(--line); border-radius:16px; padding:10px 16px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; align-items:center}
+.yr li .ct{font-weight:700; color:var(--ink); word-break:keep-all}
+.yr li .co{font-size:.88rem; color:var(--muted); white-space:nowrap}
+.yr li.star{background:#FFF6D9; border-color:#FFD43B}
+
+html[data-device="phone"] .ab-hero .wrap{grid-template-columns:1fr; gap:22px}
+html[data-device="phone"] .ab-hero-img{transform:none}
+html[data-device="phone"] .ab-cards.three{grid-template-columns:1fr}
+html[data-device="phone"] .ab-profile{flex-direction:column; text-align:center; padding:22px 18px}
+html[data-device="phone"] .ab-tags{justify-content:center}
+html[data-device="phone"] .ab-timeline::before{left:30px}
+html[data-device="phone"] .yr{gap:12px}
+html[data-device="phone"] .yr-badge{width:60px; font-size:.95rem}
+html[data-device="phone"] .yr li{padding:9px 12px}
+html[data-device="phone"] .yr li .co{white-space:normal}
+html[data-device="pad"] .ab-cards.three{grid-template-columns:1fr 1fr 1fr; gap:12px}
+@media (max-width:900px){ .ab-hero .wrap{grid-template-columns:1fr} .ab-hero-img{transform:none; max-width:640px} .ab-cards.three{grid-template-columns:1fr} }
+</style>
+</head>
+
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="dino" viewBox="0 0 220 200">
+    <!-- 꼬리 -->
+    <path d="M58 142 Q18 142 6 106 Q30 126 62 118 Z" fill="#4CB963"/>
+    <!-- 등 가시 -->
+    <path d="M86 88 L80 68 L98 82 Z" fill="#FF9F43"/>
+    <path d="M71 98 L60 80 L81 92 Z" fill="#FF9F43"/>
+    <path d="M59 112 L44 98 L67 106 Z" fill="#FF9F43"/>
+    <path d="M108 34 L110 14 L126 28 Z" fill="#FF9F43"/>
+    <path d="M128 28 L136 9 L146 26 Z" fill="#FF9F43"/>
+    <!-- 다리 -->
+    <rect x="68" y="156" width="25" height="32" rx="11" fill="#3A9D51"/>
+    <rect x="106" y="156" width="25" height="32" rx="11" fill="#3A9D51"/>
+    <!-- 몸통 -->
+    <ellipse cx="96" cy="128" rx="47" ry="44" fill="#5CC46F"/>
+    <ellipse cx="108" cy="134" rx="26" ry="32" fill="#E8F7C8"/>
+    <path d="M94 120 h28 M94 134 h30 M96 148 h26" stroke="#CFE9A9" stroke-width="3" stroke-linecap="round"/>
+    <!-- 머리 -->
+    <rect x="92" y="26" width="112" height="80" rx="38" fill="#5CC46F"/>
+    <!-- 눈 -->
+    <circle cx="150" cy="56" r="15" fill="#fff" stroke="#2E6B3A" stroke-width="2"/>
+    <circle cx="154" cy="58" r="8.5" fill="#22314A"/>
+    <circle cx="157.5" cy="54" r="3" fill="#fff"/>
+    <!-- 볼터치 · 콧구멍 -->
+    <ellipse cx="174" cy="76" rx="10" ry="5.5" fill="#FF8FA3" opacity=".65"/>
+    <ellipse cx="191" cy="50" rx="3.2" ry="2.2" fill="#2E6B3A"/>
+    <!-- 웃는 입 + 이빨 -->
+    <path d="M140 86 Q166 102 194 84" stroke="#2E6B3A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M152 91 l4 7 l4 -5 Z M174 92 l4 7 l4 -7 Z" fill="#fff" stroke="#2E6B3A" stroke-width="1.2" stroke-linejoin="round"/>
+    <!-- 연필 -->
+    <g transform="rotate(-32 160 116)">
+      <rect x="152" y="92" width="11" height="40" rx="2" fill="#FFD43B" stroke="#E0A800" stroke-width="1.5"/>
+      <rect x="152" y="92" width="11" height="7" rx="2" fill="#FF8FA3"/>
+      <path d="M152 132 L157.5 144 L163 132 Z" fill="#F5D6A8"/>
+      <path d="M155.5 140 L157.5 144 L159.5 140 Z" fill="#22314A"/>
+    </g>
+    <!-- 짧은 팔 -->
+    <path d="M136 118 q16 -4 20 8 q-3 5 -9 2 q-4 -4 -11 -1 Z" fill="#3A9D51"/>
+  </symbol>
+</svg>
+
+<div id="google_translate_element" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand notranslate" href="index.html" translate="no" aria-label="TyranoMath 처음으로">
+      <svg><use href="#dino"/></svg>
+      <span>Tyrano<b>Math</b></span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html#learn" title="차근차근 익히는 수학 개념"><span class="ico"><svg class="dino-ico" viewBox="2 4 212 190" aria-hidden="true"><use href="#dino"/></svg> </span>개념 탐험대</a>
+      <a href="index.html#check" title="나만의 수학 실력 점검하기"><span class="ico">🎯 </span>실력 진단소</a>
+      <a href="toolzone.html" title="수업에 바로 쓰는 수학 도구"><span class="ico">🧰 </span>수학 도구존</a>
+      <a href="gamezone.html" title="즐겁게 플레이하며 배우는 수학"><span class="ico">🎮 </span>티라노 게임존</a>
+      <a href="puzzlezone.html" title="생각하며 푸는 수학 퍼즐"><span class="ico">🧩 </span>티라노 퍼즐존</a>
+      <!-- 버그 제보방: 아래 CONFIG.bugReportUrl 에 링크를 넣으면 연결돼요 -->
+      <a class="bug-tab" id="bugTab" href="bugboard.html" aria-label="버그 제보방"><span aria-hidden="true">🐞</span><span class="txt">&nbsp;버그 제보방</span></a>
+    </nav>
+
+    <!-- 1. 번역 기능 (상단 오른쪽) -->
+    <div class="lang">
+      <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langPanel">
+        <span aria-hidden="true">🌐</span>
+        <span class="txt notranslate" translate="no" id="langCurrent">한국어</span>
+        <span aria-hidden="true">▾</span>
+      </button>
+      <div class="lang-panel notranslate" translate="no" id="langPanel" role="dialog" aria-label="언어 선택">
+        <input type="text" id="langSearch" placeholder="Search language / 언어 검색" autocomplete="off">
+        <div class="lang-list" id="langList"></div>
+        <p class="lang-note">Google 번역으로 자동 번역됩니다. Powered by Google Translate.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 3. 기기별 화면 설정 탭 -->
+<div class="device-bar">
+  <div class="wrap">
+    <span class="label">화면 설정</span>
+    <div class="tabs" role="group" aria-label="화면 모드">
+      <button class="tab" type="button" data-mode="auto"><span aria-hidden="true">✨</span><span class="txt">자동</span></button>
+      <label class="dev-select" id="devWrap">
+        <span class="dev-ico" id="devIco" aria-hidden="true">🖥️</span>
+        <select id="devSelect" aria-label="기기 직접 고르기">
+          <option value="" disabled>기기 선택</option>
+          <option value="board">🧑‍🏫 전자칠판</option>
+          <option value="pad">📲 패드</option>
+          <option value="phone">📱 스마트폰</option>
+          <option value="pc">💻 컴퓨터</option>
+        </select>
+        <span class="dev-arrow" aria-hidden="true">▾</span>
+      </label>
+    </div>
+    <span class="auto-hint" id="autoHint"></span>
+    <a class="maker-tab" id="makerTab" href="about.html" aria-current="page"><span aria-hidden="true">👨‍🏫</span><span class="txt">만든사람</span></a>
+    <div class="device-tools">
+      <button class="tool" id="fontDown" aria-label="글자 작게">가−</button>
+      <button class="tool" id="fontUp" aria-label="글자 크게">가+</button>
+      <button class="tool" id="fullBtn">⛶ 전체 화면</button>
+    </div>
+  </div>
+</div>
+
+<main id="about">
+  <!-- Hero -->
+  <section class="ab-hero">
+    <div class="wrap">
+      <div class="ab-hero-txt">
+        <a class="back" href="index.html">← 홈으로</a>
+        <span class="ab-kicker">👨‍🏫 만든사람 이야기</span>
+        <h1>수학이 막막한 아이들에게,<br><em>‘할 수 있다!’</em>는 강력한 힘을 선물합니다.</h1>
+        <p>초등교사가 교실 현장에서 직접 치열하게 고민하고 만든 초등수학 배움터, <b>티라노매스(<span class="notranslate" translate="no">Tyrano Math</span>)</b>입니다.</p>
+      </div>
+      <figure class="ab-hero-img">
+        <picture>
+          <source srcset="assets/maker.webp" type="image/webp">
+          <img src="assets/maker.jpg" width="1402" height="1122" alt="노트북 앞에서 엄지를 치켜든 교사 백태진과 수학 교구를 든 티라노 친구들">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Section 1 -->
+  <section class="ab-sec">
+    <div class="wrap ab-story">
+      <div class="ab-head"><span class="ab-no">01</span><h2>왜 만들었을까요?</h2><p>교실 속 작은 질문에서 시작되었습니다.</p></div>
+      <div class="ab-story-body">
+        <div class="ab-bubble kid">“선생님, 수학은 왜 이렇게 어려워요?”</div>
+        <p>매일 아이들과 눈을 맞추며 수업을 하는 초등교사로서, 수학에 흥미를 잃고 주저앉는 아이들을 볼 때마다 마음이 무거웠습니다. 시중의 수많은 문제집과 프로그램이 있었지만, 우리 반 아이들의 눈높이와 교실의 호흡에 딱 맞는 도구는 늘 부족했습니다.</p>
+        <div class="ab-bubble teacher">“그렇다면 아이들이 가장 좋아하고, 교실에서 바로 쓸 수 있는 도구를 직접 만들자!”</div>
+        <p>그렇게 밤낮없는 고민과 코딩 끝에, 공룡처럼 씩씩하고 거침없이 수학의 세계를 탐험하는 <b>티라노매스</b>가 탄생했습니다. <span class="ab-dino" aria-hidden="true"><svg viewBox="0 0 220 200"><use href="#dino"/></svg></span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="ab-sec alt">
+    <div class="wrap">
+      <div class="ab-head"><span class="ab-no">02</span><h2>티라노매스의 3가지 약속</h2><p>티라노매스가 아이들과 선생님께 드리는 약속이에요.</p></div>
+      <div class="ab-cards three">
+        <article class="ab-card c1"><div class="ab-ico">🍎</div><h3>현장 밀착형 콘텐츠<small>Teacher-Made</small></h3><p>초등 교육과정의 핵심 성취기준을 정확히 꿰뚫고 있습니다. 1학기부터 2학기까지, 연산의 기초부터 도형의 원리까지 현직 교사의 수업 노하우를 그대로 녹여냈습니다.</p></article>
+        <article class="ab-card c2"><div class="ab-ico">🎮</div><h3>놀이처럼 즐거운 몰입<small>Fun &amp; Interactive</small></h3><p>지루한 반복 학습은 이제 그만! 직관적인 시각화와 게임적 요소를 결합해, 아이들이 스스로 “한 번 더 해볼래요!”를 외치며 수학적 근육을 키우도록 설계했습니다.</p></article>
+        <article class="ab-card c3"><div class="ab-ico">🌈</div><h3>누구나 차별 없는 배움<small>Free &amp; Open</small></h3><p>별도의 복잡한 설치나 비용 부담 없이, 태블릿이나 PC만 있으면 교실에서도 가정에서도 누구나 언제든 접속해 배움을 이어갈 수 있습니다.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="ab-sec">
+    <div class="wrap">
+      <div class="ab-head"><span class="ab-no">03</span><h2>이런 분들께 추천합니다</h2></div>
+      <div class="ab-cards three who">
+        <article class="ab-card w1"><div class="ab-ico">🧑‍🏫</div><h3>선생님께</h3><p>수업 도입부의 동기유발, 본시 활동의 시각화 자료, 혹은 개별화 보충 학습 도구가 필요할 때 클릭 한 번으로 수업의 질을 높여보세요.</p><a class="ab-go" href="toolzone.html">🧰 수학 도구존 가기 →</a></article>
+        <article class="ab-card w2"><div class="ab-ico">🧒</div><h3>학생들에게</h3><p>수학이 어렵고 지루하게만 느껴졌나요? 티라노와 함께 미션을 해결하다 보면 어느새 수학 자신감이 쑥쑥 자라날 거예요!</p><a class="ab-go" href="gamezone.html">🎮 티라노 게임존 가기 →</a></article>
+        <article class="ab-card w3"><div class="ab-ico">👨‍👩‍👧</div><h3>학부모님께</h3><p>우리 아이가 집에서도 안전하고 유익하게 수학 개념을 복습하고 기초를 다질 수 있는 든든한 학습 파트너가 되어드립니다.</p><a class="ab-go" href="index.html#learn">📚 개념 탐험대 가기 →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4 -->
+  <section class="ab-sec alt">
+    <div class="wrap">
+      <div class="ab-head"><span class="ab-no">04</span><h2>개발자 소개</h2></div>
+      <div class="ab-profile">
+        <div class="ab-avatar"><img src="assets/maker.jpg" alt="" aria-hidden="true"></div>
+        <div class="ab-profile-txt">
+          <div class="ab-name"><small>만든 이</small>교사 <b class="notranslate" translate="no">백태진</b></div>
+          <div class="ab-tags"><span>초등교사</span><span>에듀테크 개발자</span><span>바이브코딩</span><span>수학교육 연구</span></div>
+          <p>아이들과 함께 웃고 성장하는 초등교사이자, 더 나은 수업을 꿈꾸는 에듀테크 개발자입니다. 기술이 교실을 대체하는 것이 아니라, 선생님과 아이들을 더 따뜻하게 연결하는 도구가 되기를 바라며 오늘도 새로운 수학 콘텐츠를 연구하고 만듭니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5 -->
+  <section class="ab-sec">
+    <div class="wrap">
+      <div class="ab-head"><span class="ab-no">05</span><h2>경력</h2><p>2019년부터 23개의 수학교육 연구·개발 활동을 이어 오고 있어요.</p></div>
+      <div class="ab-timeline">
+          <div class="yr"><div class="yr-badge">2026</div><ul><li><span class="ct">KAIST 영재키움 프로젝트 수학 영역 강사</span></li><li><span class="ct">경남수학교육지원단 위원</span><span class="co">경상남도교육청</span></li><li><span class="ct">AI 디지털 수학수업모델 자료집 개발 위원</span><span class="co">경상남도교육청</span></li></ul></div>
+          <div class="yr"><div class="yr-badge">2025</div><ul><li><span class="ct">수학수업평가연구위원</span><span class="co">경남수학문화관</span></li><li><span class="ct">알지오매스 키즈 자문위원</span><span class="co">한국과학창의재단</span></li><li><span class="ct">알지오매스 키즈 수업자료 개발</span><span class="co">경상남도교육청</span></li></ul></div>
+          <div class="yr"><div class="yr-badge">2024</div><ul><li class="star"><span class="ct">🏆 수학 나눔성장 사제동행팀 운영 및 우수사례 선정</span><span class="co">교육부 & 한국과학창의재단</span></li><li><span class="ct">한글 및 기초수학 책임교육 도움자료 개정위원</span><span class="co">경상남도교육청</span></li><li class="star"><span class="ct">🏆 전국수업혁신사례연구대회 개인연구 1등급 (교과: 수학)</span><span class="co">교육부</span></li><li><span class="ct">알지오매스키즈 자료 개발</span><span class="co">한국과학창의재단</span></li></ul></div>
+          <div class="yr"><div class="yr-badge">2023</div><ul><li><span class="ct">경남수학교육지원단 위원</span><span class="co">경남수학문화관</span></li><li><span class="ct">알지오매스 키즈 교사연구단</span><span class="co">한국과학창의재단</span></li><li><span class="ct">미래융합형 수학교육콘텐츠 개발 TF 위원</span><span class="co">경상남도교육청</span></li></ul></div>
+          <div class="yr"><div class="yr-badge">2022</div><ul><li><span class="ct">체험수학 실물콘텐츠 개발 TF 위원</span><span class="co">경남수학문화관</span></li><li><span class="ct">경남수학교육소식지발간지원단 위원</span><span class="co">경남수학문화관</span></li><li><span class="ct">알지오매스 키즈 자문단 자문위원</span><span class="co">한국과학창의재단</span></li><li><span class="ct">컴퓨터 기반 학업성취도 평가 도구 개발 수업 연구회_수학</span><span class="co">교육과정 평가원</span></li><li><span class="ct">학생수학학습 성공경험 지원단</span><span class="co">한국과학창의재단</span></li></ul></div>
+          <div class="yr"><div class="yr-badge">2021</div><ul><li><span class="ct">알지오매스 교사 연구단 연구원</span><span class="co">한국과학창의재단</span></li><li><span class="ct">수학교육연구회 연구책임자</span><span class="co">한국과학창의재단</span></li><li><span class="ct">AI 학습을 위한 사제동행 전문적학습공동체 운영</span><span class="co">경상남도교육청</span></li></ul></div>
+          <div class="yr"><div class="yr-badge">2020</div><ul><li><span class="ct">알지오매스 교사 연구단 연구원</span><span class="co">한국과학창의재단</span></li></ul></div>
+          <div class="yr"><div class="yr-badge">2019</div><ul><li><span class="ct">좋은수학과제 개발 책임연구원</span><span class="co">한국과학창의재단</span></li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<footer>
+  <div class="wrap">
+    <svg viewBox="0 0 220 200" aria-hidden="true"><use href="#dino"/></svg>
+    <div class="copy">
+      <div class="owner"><span class="notranslate" translate="no" style="white-space:nowrap">© 2026 TyranoMath 백태진</span> <span style="white-space:nowrap">All rights reserved.</span></div>
+      <div>티라노와 함께 즐거운 수학 시간!</div>
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="assets/tyrano.js"></script>
+</body>
+</html>
