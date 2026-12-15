@@ -67,6 +67,9 @@ footer.copy{text-align:center;color:#8A94A6;font-size:13px;padding:0 14px 10px}
         <div class="fld" style="gap:6px">물결선 <span style="font-family:'Fredoka';color:var(--teal-d)">≈</span>
           <div class="seg2" id="waveSeg"><button class="tool" data-w="0" aria-pressed="false">없음</button><button class="tool" data-w="1" aria-pressed="false">≈ 넣기</button></div>
         </div>
+        <div class="fld" id="waveStyleFld" style="gap:6px">물결선 모양
+          <div class="seg2" id="waveStyle"><button class="tool" data-ws="1" aria-pressed="false">그래프 전체<small>교과서 모양</small></button><button class="tool" data-ws="0" aria-pressed="false">세로축에만</button></div>
+        </div>
         <label class="fld" id="baseFld">물결선 위 첫 눈금 <input type="number" id="waveBase" min="0" step="any" placeholder="비워 두면 알맞게"></label>
         <p class="msg" id="waveMsg"></p>
       </div>
@@ -125,7 +128,15 @@ function pic(ic, cx, cy, size){
   if (isImg(ic)) return `<image href="${ic}" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid meet"/>`;
   return `<text x="${cx}" y="${cy + size * .35}" text-anchor="middle" font-size="${size}">${esc(ic)}</text>`;
 }
-// 물결선 (세로축 위에 ≈ 모양)
+// 물결선 (그래프 전체를 가로지르는 물결 띠) — 교과서 모양
+function waveBand(x0, x1, y, h){
+  const per = 36, a = 3.6, wv = yy => { let d = `M${x0} ${yy}`; for (let x = x0; x < x1; x += per) d += ` q${per / 4} ${-a * 2} ${per / 2} 0 q${per / 4} ${a * 2} ${per / 2} 0`; return d; };
+  const y1 = y + h * .28, y2 = y + h * .72;
+  return `<clipPath id="wvc"><rect x="${x0}" y="${y - 10}" width="${x1 - x0}" height="${h + 20}"/></clipPath><g clip-path="url(#wvc)">`
+    + `<rect x="${x0}" y="${y1}" width="${x1 - x0}" height="${y2 - y1}" fill="#fff"/><path d="${wv(y1)}" fill="none" stroke="#fff" stroke-width="${a * 2 + 2}"/><path d="${wv(y2)}" fill="none" stroke="#fff" stroke-width="${a * 2 + 2}"/>`
+    + `<path d="${wv(y1)}" fill="none" stroke="#22314A" stroke-width="2.2" stroke-linecap="round"/><path d="${wv(y2)}" fill="none" stroke="#22314A" stroke-width="2.2" stroke-linecap="round"/></g>`;
+}
+// 물결선 (세로축 위에만 ≈ 모양)
 function waveMark(x, y){
   const w = 30, a = 4.5, seg = (yy) => `M${x - w / 2} ${yy} q${w / 8} ${-a * 2} ${w / 4} 0 t${w / 4} 0 t${w / 4} 0 t${w / 4} 0`;
   return `<rect x="${x - w / 2 - 2}" y="${y - 8}" width="${w + 4}" height="16" fill="#fff"/><path d="${seg(y - 5)}" fill="none" stroke="#22314A" stroke-width="2.4" stroke-linecap="round"/><path d="${seg(y + 5)}" fill="none" stroke="#22314A" stroke-width="2.4" stroke-linecap="round"/>`;
@@ -151,15 +162,23 @@ function render(){
     const wave = useWave && base > 0;
     if (!wave) base = 0;
     const top = Math.max(fx(Math.ceil(fx(max / step)) * step), fx(base + step)), cells = Math.round((top - base) / step);
-    const L = 90, R = 730, B = 390, Tt = 60, gap = wave ? 34 : 0, ch = (B - gap - Tt) / cells, cw = (R - L) / Math.max(1, n);
-    const yOf = v => wave ? (v < base ? B - gap * Math.max(0, v) / base * .5 : B - gap - (v - base) / (top - base) * (B - gap - Tt)) : B - v / top * (B - Tt);
-    for (let k = 0; k <= cells; k++){ const y = B - gap - k * ch, v = fx(base + k * step);
-      g += `<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="${k || wave ? '#D7E4E1' : '#22314A'}" stroke-width="${k || wave ? 1.2 : 2.5}"/><text x="${L - 8}" y="${y + 6}" text-anchor="end" font-size="16" fill="#22314A">${fmt(v)}</text>`; }
+    const L = 90, R = 730, B = 390, Tt = 60, cw = (R - L) / Math.max(1, n);
+    // 물결선이 있으면: 위쪽 = 첫 눈금(base)부터, 물결 띠, 아래쪽 = 0 (과 작은 눈금 하나)
+    const waveAll = wave && D.waveAll !== 0, lowLine = wave && base >= 2 * step, bandH = wave ? 22 : 0, pad = wave ? 10 : 0, lowCells = wave ? (lowLine ? 1.5 : .8) : 0;
+    const ch = (B - Tt - bandH - pad) / (cells + lowCells), yBase = Tt + cells * ch, bandTop = yBase + pad, bandMid = bandTop + bandH / 2;
+    const yOf = v => !wave ? B - v / top * (B - Tt)
+      : v >= base ? yBase - (v - base) / step * ch
+      : lowLine && v <= step ? B - v / step * ch
+      : !lowLine && v <= 0 ? B : bandMid;
+    for (let k = 0; k <= cells; k++){ const y = yBase - k * ch, v = fx(base + k * step);
+      g += `<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="${k || wave ? '#BFE3F0' : '#22314A'}" stroke-width="${k || wave ? 1.4 : 2.5}"/><text x="${L - 8}" y="${y + 6}" text-anchor="end" font-size="16" fill="#22314A">${fmt(v)}</text>`; }
     if (wave){
+      if (lowLine) g += `<line x1="${L}" x2="${R}" y1="${B - ch}" y2="${B - ch}" stroke="#BFE3F0" stroke-width="1.4"/><text x="${L - 8}" y="${B - ch + 6}" text-anchor="end" font-size="16" fill="#22314A">${fmt(step)}</text>`;
       g += `<line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="#22314A" stroke-width="2.5"/><text x="${L - 8}" y="${B + 6}" text-anchor="end" font-size="16" fill="#22314A">0</text>`;
     }
+    if (T === 'line') rows.forEach((r, i) => { const cx = L + cw * (i + .5); g += `<line x1="${cx}" x2="${cx}" y1="${Tt}" y2="${B}" stroke="#D7E4E1" stroke-width="1.2"/>`; });
     g += `<line x1="${L}" x2="${L}" y1="${Tt - 10}" y2="${B}" stroke="#22314A" stroke-width="2.5"/>`;
-    if (wave) g += waveMark(L, B - gap / 2);
+    if (wave) g += waveAll ? waveBand(L - 46, R, bandTop, bandH) : waveMark(L, bandMid);
     g += `<text x="${L - 10}" y="${Tt - 20}" text-anchor="end" font-size="15" fill="#5D6C83" font-family="Jua">(${esc(D.unit || '')})</text><text x="${R}" y="${B + 58}" text-anchor="end" font-size="15" fill="#5D6C83" font-family="Jua">${esc(D.x || '')}</text>`;
     const pts = [];
     rows.forEach((r, i) => {
@@ -222,7 +241,8 @@ function render(){
   TT.press($('#types'), $(`#types [data-t="${T}"]`));
   TT.press($('#waveSeg'), $(`#waveSeg [data-w="${D.wave ? 1 : 0}"]`));
   $('#scaleFld').hidden = !['bar', 'hbar', 'line'].includes(T); $('#picFld').hidden = T !== 'pic'; $('#waveFld').hidden = T !== 'line';
-  $('#baseFld').hidden = !D.wave;
+  $('#baseFld').hidden = !D.wave; $('#waveStyleFld').hidden = !D.wave;
+  TT.press($('#waveStyle'), $(`#waveStyle [data-ws="${D.waveAll === 0 ? 0 : 1}"]`));
   const wm = $('#waveMsg'); wm.textContent = D.wave ? waveMsg : '물결선을 넣으면 필요 없는 아랫부분(0~첫 눈금)을 줄여서 작은 변화도 잘 보여요.'; wm.classList.toggle('bad', waveBad);
   $('#scale').value = String(D.step || 0);
   $('#bigU').value = String(D.big); smallOpts(); $('#smallU').value = String(D.small);
@@ -305,6 +325,7 @@ $('#resetBtn').addEventListener('click', () => { if (!confirm('자료를 처음 
 [['ttl', 'ttl'], ['xName', 'x'], ['unit', 'unit']].forEach(([id, k]) => $('#' + id).addEventListener('input', e => { D[k] = e.target.value; render(); }));
 $('#types').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ D.t = b.dataset.t; render(); } });
 $('#waveSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ D.wave = +b.dataset.w; render(); } });
+$('#waveStyle').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ D.waveAll = +b.dataset.ws; render(); } });
 $('#waveBase').addEventListener('input', e => { D.base = e.target.value === '' ? '' : Math.max(0, +e.target.value || 0); render(); });
 $('#scale').addEventListener('change', e => { D.step = +e.target.value; render(); });
 $('#bigU').addEventListener('change', e => { D.big = +e.target.value; D.small = D.big >= 100 ? D.big / 10 : 1; render(); });
