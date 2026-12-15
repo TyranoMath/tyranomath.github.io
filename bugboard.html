@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/tyrano.css?v=20261211b">
+<link rel="stylesheet" href="assets/tyrano.css?v=20261215">
 </head>
 
 <body>
@@ -151,7 +151,13 @@
 
       <!-- 목록 -->
       <div class="bb-card bb-listcard">
-        <div class="bb-listhead"><h2>📋 제보 목록</h2><button class="tool" id="bbReload" type="button">↻ 새로 고침</button></div>
+        <div class="bb-listhead"><h2>📋 제보 목록</h2><div class="bb-headbtns"><button class="tool" id="bbAdmin" type="button" aria-pressed="false">👩‍🏫 선생님</button><button class="tool" id="bbReload" type="button">↻ 새로 고침</button></div></div>
+        <form class="bb-login" id="bbLogin" hidden autocomplete="off">
+          <label class="bb-fld">👩‍🏫 선생님 비밀번호 <small>답변은 선생님만 쓸 수 있어요 · 이 창을 닫으면 다시 물어봐요</small>
+            <span class="bb-loginrow"><input id="bbKey" type="password" maxlength="60" autocomplete="current-password" aria-label="선생님 비밀번호"><button class="btn bb-send" type="submit" id="bbKeyBtn">확인</button></span></label>
+          <p class="bb-err" id="bbKeyErr" role="alert"></p>
+        </form>
+        <p class="bb-adminbar" id="bbAdminBar" hidden>👩‍🏫 <b>선생님 모드</b> · 글마다 상태를 고르고 답변을 써서 올려요. <button type="button" id="bbLogout">끝내기</button></p>
         <div class="area-chips bb-filter" id="bbFilter" role="group" aria-label="분류로 보기"></div>
         <ul class="bb-list" id="bbList"></ul>
         <div class="bb-pages" id="bbPages"></div>
@@ -174,6 +180,6 @@
 
 <script src="data.js"></script>
 <script src="assets/tyrano.js?v=20261211b"></script>
-<script src="assets/bugboard.js"></script>
+<script src="assets/bugboard.js?v=20261215"></script>
 </body>
 </html>

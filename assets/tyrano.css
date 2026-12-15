@@ -651,3 +651,28 @@ html[data-device="phone"] footer .visitors{margin:0 auto; order:3; white-space:n
 .dino-ico{display:inline-block; width:1.3em; height:1.17em; vertical-align:-.22em; overflow:visible}
 /* 공룡 아이콘의 보이지 않는 영역이 아래 버튼(만든사람 탭 등)을 가리지 않게 */
 .dino-ico, .dino-ico *{pointer-events:none}
+
+/* 버그 제보방 · 선생님 답변 */
+.bb-headbtns{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
+#bbAdmin[aria-pressed="true"]{background:#4CB963; border-color:#2F8A47; color:#fff}
+.bb-login{margin:8px 0 4px; background:#FFF6E6; border:3px dashed #FFC98F; border-radius:16px; padding:12px}
+.bb-loginrow{display:flex; gap:8px}
+.bb-loginrow input{flex:1}
+.bb-loginrow .bb-send{padding:8px 18px; white-space:nowrap}
+.bb-adminbar{margin:8px 0 4px; background:#E4F5D6; border-radius:12px; padding:8px 12px; font-size:.92rem}
+.bb-adminbar button{border:0; background:none; color:#B83A4F; text-decoration:underline; cursor:pointer; font:inherit; padding:0 0 0 6px}
+.bb-dev{margin-top:6px; font-size:.8rem; color:var(--muted); background:#EEF3F8; border-radius:8px; padding:3px 8px; display:inline-block}
+.bb-edit{margin-top:10px; border-top:2px dashed var(--line); padding-top:10px; display:flex; flex-direction:column; gap:8px}
+.bb-sts{display:flex; flex-wrap:wrap; gap:6px}
+.bb-sts button{font-family:'Jua',sans-serif; border:3px solid var(--line); background:#fff; border-radius:999px; padding:4px 12px; cursor:pointer; color:var(--ink)}
+.bb-sts button[aria-pressed="true"]{background:#2F6FA8; border-color:#2F6FA8; color:#fff}
+.bb-sts button[data-s="해결"][aria-pressed="true"]{background:#4CB963; border-color:#2F8A47}
+.bb-edit textarea{font:inherit; font-family:'Gowun Dodum',sans-serif; font-size:1rem; border:3px solid var(--line); border-radius:12px; padding:8px 10px; background:#fff; resize:vertical; width:100%; box-sizing:border-box}
+.bb-edit textarea:focus{outline:none; border-color:#4CB963}
+.bb-quick{display:flex; flex-wrap:wrap; gap:6px}
+.bb-quick button{border:2px solid #CFE6E0; background:#F2FAF8; border-radius:10px; padding:3px 9px; font-size:.82rem; cursor:pointer; color:var(--ink)}
+.bb-editbtns{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.bb-editbtns .bb-save{font-family:'Jua',sans-serif; border:0; border-radius:12px; padding:8px 16px; background:#4CB963; color:#fff; box-shadow:0 4px 0 #2F8A47; cursor:pointer; font-size:1rem}
+.bb-editbtns .bb-hide{border:0; background:none; color:#8A97A8; text-decoration:underline; cursor:pointer; font:inherit; font-size:.85rem}
+.bb-editbtns .bb-msg{font-family:'Jua',sans-serif; font-size:.9rem; color:#2F8A47}
+.bb-editbtns .bb-msg.bad{color:#E5546B}

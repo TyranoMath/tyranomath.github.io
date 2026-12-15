@@ -1,7 +1,8 @@
 /* =========================================================
    🐞 TyranoMath 버그 제보 게시판 (bugboard.html)
    글은 data.js 의 statsUrl(구글 시트 Apps Script) '버그제보' 탭에 모여요.
-   선생님은 시트에서 [상태]와 [선생님 답변]을 고치면 게시판에 바로 보여요.
+   선생님은 시트에서 [상태]와 [선생님 답변]을 고치거나,
+   게시판의 [👩‍🏫 선생님] 버튼으로 로그인해서 바로 답변할 수 있어요.
    ========================================================= */
 (function(){
 'use strict';
@@ -16,6 +17,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', 
 const BAN = ['시발','씨발','씨바','시바','씹','쉬발','병신','븅신','좆','존나','개새','새끼','섹스','미친','지랄','니애미','애미','등신','찐따','또라이','야동','일베','운영자','관리자','선생님','admin','fuck','shit','bitch','sex','tlqkf'];
 const norm = s => String(s || '').toLowerCase().replace(/[^a-z가-힣ㄱ-ㅎ]/g, '');
 let cat = '', filter = '', page = 1, busy = false;
+const ss = { get(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }, set(k, v){ try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch(e){} } };
+let KEY = ss.get('tm-bug-key') || '';
+const STS = ['접수', '확인 중', '해결', '안 고침'];
+const QUICK = ['고쳤어요! 알려 줘서 고마워요 🦖', '확인하고 있어요. 조금만 기다려 주세요!', '다시 해 보니 잘 돼요. 새로 고침(Ctrl+F5) 후 다시 해 볼래요?', '이렇게 만든 것이라서 고치지 않아요. 이유:'];
 
 /* ---------- 기기 정보 (자동) ---------- */
 function deviceInfo(){
@@ -108,15 +113,19 @@ async function load(){
   }
   list.innerHTML = '<li class="bb-empty">불러오는 중… 🦖</li>';
   try {
-    const d = await api({ action: 'bug_list', cat: filter, page });
+    const d = KEY ? await api({ action: 'bug_list', cat: filter, page, key: KEY }, true) : await api({ action: 'bug_list', cat: filter, page });
     if (!d || !d.ok) throw 0;
+    if (KEY && d.admin === false){ setAdmin(''); $('#bbKeyErr').textContent = '선생님 비밀번호가 바뀌었어요. 다시 넣어 주세요.'; }
+    const ADM = !!KEY;
     $('#statTotal').textContent = d.total; $('#statDone').textContent = d.done;
     list.innerHTML = d.rows.length ? d.rows.map(r => `<li class="bb-item">
         <div class="bb-meta"><b>#${r.no}</b><span class="bb-tag">${esc(r.cat)}</span><span class="bb-st ${stCls(r.st)}">${esc(r.st)}</span><span class="bb-who">${esc(r.n)} · ${esc(r.at)}</span></div>
         ${r.loc ? `<div class="bb-loc">📍 ${esc(r.loc)}</div>` : ''}
         <p class="bb-txt">${esc(r.txt)}</p>
+        ${r.i && ADM ? `<div class="bb-dev">📱 ${esc(r.i)}</div>` : ''}
         ${r.ans ? `<div class="bb-ans"><b>🦖 선생님 답변</b>${esc(r.ans)}</div>` : ''}
-        ${r.mine && !r.ans ? `<button class="bb-del" type="button" data-del="${r.no}">내 글 지우기</button>` : ''}
+        ${r.mine && !r.ans && !ADM ? `<button class="bb-del" type="button" data-del="${r.no}">내 글 지우기</button>` : ''}
+        ${ADM ? editor(r) : ''}
       </li>`).join('') : `<li class="bb-empty">${filter ? '이 분류에는 아직 제보가 없어요.' : '아직 제보가 없어요. 고장 난 곳이 없다는 뜻이에요! 🎉'}</li>`;
     const P = d.pages;
     $('#bbPages').innerHTML = P > 1 ? Array.from({ length: P }, (_, i) => `<button type="button" data-p="${i + 1}" aria-current="${i + 1 === d.page ? 'page' : 'false'}">${i + 1}</button>`).join('') : '';
@@ -131,5 +140,67 @@ $('#bbList').addEventListener('click', async e => {
   try { const d = await api({ action: 'bug_del', no: b.dataset.del }); if (!d.ok) alert(d.msg); load(); } catch(ex){ alert('인터넷 연결을 확인해 주세요.'); }
 });
 $('#bbReload').addEventListener('click', load);
+
+/* ---------- 👩‍🏫 선생님 답변 ---------- */
+function editor(r){
+  const st = STS.includes(r.st) ? r.st : '접수';
+  return `<div class="bb-edit" data-no="${r.no}" data-st="${esc(st)}">
+    <div class="bb-sts" role="group" aria-label="상태">${STS.map(s => `<button type="button" data-s="${esc(s)}" aria-pressed="${s === st}">${s === '해결' ? '✅ ' : ''}${esc(s)}</button>`).join('')}</div>
+    <textarea rows="3" maxlength="500" placeholder="답변을 써 주세요 (비워 두면 답변 없이 상태만 바뀌어요)">${esc(r.ans || '')}</textarea>
+    <div class="bb-quick">${QUICK.map((q, i) => `<button type="button" data-q="${i}">${esc(q.length > 16 ? q.slice(0, 15) + '…' : q)}</button>`).join('')}</div>
+    <div class="bb-editbtns"><button type="button" class="bb-save">💾 답변 올리기</button><button type="button" class="bb-hide">🙈 이 글 숨기기</button><span class="bb-msg" role="status"></span></div>
+  </div>`;
+}
+$('#bbList').addEventListener('click', async e => {
+  const ed = e.target.closest('.bb-edit'); if (!ed) return;
+  const sb = e.target.closest('[data-s]');
+  if (sb){ ed.dataset.st = sb.dataset.s; ed.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b === sb)); return; }
+  const qb = e.target.closest('[data-q]');
+  if (qb){ const q = QUICK[+qb.dataset.q], ta = ed.querySelector('textarea'); ta.value = q; ta.focus();
+    if (+qb.dataset.q === 0){ ed.dataset.st = '해결'; ed.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === '해결')); }
+    if (+qb.dataset.q === 1){ ed.dataset.st = '확인 중'; ed.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === '확인 중')); }
+    if (+qb.dataset.q === 3){ ed.dataset.st = '안 고침'; ed.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === '안 고침')); }
+    return; }
+  const save = e.target.closest('.bb-save'), hide = e.target.closest('.bb-hide');
+  if (!save && !hide) return;
+  if (hide && !confirm(`${ed.dataset.no}번 글을 게시판에서 숨길까요? (시트에는 남아 있어요)`)) return;
+  const msg = ed.querySelector('.bb-msg'), btns = ed.querySelectorAll('button');
+  btns.forEach(b => b.disabled = true); msg.className = 'bb-msg'; msg.textContent = '올리는 중…';
+  try {
+    const d = await api({ action: 'bug_ans', key: KEY, no: ed.dataset.no, st: ed.dataset.st, ans: ed.querySelector('textarea').value.trim(), hide: hide ? 1 : 0 }, true);
+    if (!d || !d.ok){ msg.className = 'bb-msg bad'; msg.textContent = (d && d.msg) || '올리지 못했어요.'; if (d && /비밀번호/.test(d.msg || '')) setAdmin(''); return; }
+    msg.textContent = hide ? '숨겼어요.' : '✅ 올렸어요!';
+    setTimeout(load, 500);
+  } catch(ex){ msg.className = 'bb-msg bad'; msg.textContent = '인터넷 연결을 확인해 주세요.'; }
+  finally { btns.forEach(b => b.disabled = false); }
+});
+function setAdmin(k){
+  KEY = k; ss.set('tm-bug-key', k || null);
+  $('#bbAdmin').setAttribute('aria-pressed', !!k);
+  $('#bbAdminBar').hidden = !k;
+  if (k) $('#bbLogin').hidden = true;
+}
+$('#bbAdmin').addEventListener('click', () => {
+  if (KEY){ setAdmin(''); load(); return; }
+  const f = $('#bbLogin'); f.hidden = !f.hidden; if (!f.hidden){ $('#bbKeyErr').textContent = ''; $('#bbKey').focus(); }
+});
+$('#bbLogout').addEventListener('click', () => { setAdmin(''); load(); });
+$('#bbLogin').addEventListener('submit', async e => {
+  e.preventDefault();
+  const k = $('#bbKey').value, err = $('#bbKeyErr'), btn = $('#bbKeyBtn');
+  if (!URL_){ err.textContent = '아직 게시판이 연결되지 않았어요.'; return; }
+  if (k.length < 4){ err.textContent = '비밀번호를 4글자 이상 넣어 주세요.'; return; }
+  btn.disabled = true; err.textContent = '확인하는 중…';
+  try {
+    const v = await api({ action: 'ver' });
+    if (!v || !v.ver || v.ver < '2026-12-15'){ err.textContent = '구글 시트의 Apps Script를 새 버전으로 배포해야 답변할 수 있어요.'; return; }
+    const d = await api({ action: 'bug_admin', key: k }, true);
+    if (!d || !d.ok){ err.textContent = (d && d.msg) || '확인하지 못했어요.'; return; }
+    $('#bbKey').value = ''; err.textContent = '';
+    setAdmin(k); load();
+  } catch(ex){ err.textContent = '인터넷 연결을 확인해 주세요.'; }
+  finally { btn.disabled = false; }
+});
+if (KEY) setAdmin(KEY);
 load();
 })();

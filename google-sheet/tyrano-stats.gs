@@ -13,6 +13,11 @@
  *   방문자     : 날짜별 방문자 수 (한 기기는 하루에 한 번만 세요)
  *   버그제보   : 🐞 버그 제보 게시판 글 (상태·선생님 답변 칸을 고치면 게시판에 바로 보여요)
  *
+ * 👩‍🏫 게시판에서 바로 답변하려면 (한 번만)
+ *   Apps Script 왼쪽 ⚙️ 프로젝트 설정 → 맨 아래 '스크립트 속성' → 속성 추가
+ *   속성: ADMIN_KEY   값: 선생님만 아는 비밀번호(4글자 이상)  → 저장
+ *   (비밀번호는 코드에 적지 않아요. 이 코드는 GitHub 에 공개되어 있기 때문이에요.)
+ *
  * 👩‍🏫 선생님 도움말
  *   - 이상한 기록은 '랭킹_전체'·'랭킹_일별'에서 그 줄을 지우면 랭킹에서 사라져요.
  *   - 닉네임을 '금칙어' 탭에 적으면 그 닉네임은 랭킹에서 숨겨지고 다시 올릴 수도 없어요.
@@ -38,7 +43,7 @@ const FILE_RULE = /^(games|puzzles|tools)\/[A-Za-z0-9_\-\/]+\.html$/;
    --------------------------------------------------------- */
 const DYN = /^[0-9A-Za-z가-힣+\-−×÷|.,:_ ]{1,60}$/;
 // 배포 확인용 버전: 주소 뒤에 ?action=ver 를 붙여 열면 보여요
-const GS_VER = '2026-10-25';
+const GS_VER = '2026-12-15';
 const QUIZ = { kind:'score', level:/^[0-2]$/, max:200, rate:1.7 };
 const RULES = {
   // 퍼즐존
@@ -107,6 +112,8 @@ function doGet(e) {
     else if (p.action === 'bug_list') out = bugList_(p);
     else if (p.action === 'bug_put') out = bugPut_(p);
     else if (p.action === 'bug_del') out = bugDel_(p);
+    else if (p.action === 'bug_admin') out = bugAdmin_(p);
+    else if (p.action === 'bug_ans') out = bugAns_(p);
     else out = plays_(p);
   } catch (err) {
     out = { ok: false, msg: '잠시 후 다시 해 주세요.' };
@@ -431,14 +438,16 @@ function bugList_(p) {
     list = rows_(bugSheet_(), 11).filter(r => r[0] && !String(r[9]).trim() && (!cat || r[3] === cat)).map(r => ({
       no: Number(r[0]), at: r[1] instanceof Date ? Utilities.formatDate(r[1], TZ, 'yyyy-MM-dd HH:mm') : String(r[1]).slice(0, 16),
       n: badNick_(r[2], ban) ? '익명' : String(r[2]), cat: String(r[3]), loc: String(r[4]), txt: String(r[5]),
-      st: String(r[7] || '접수'), ans: String(r[8] || ''), d: String(r[10])
+      st: String(r[7] || '접수'), ans: String(r[8] || ''), d: String(r[10]), i: String(r[6] || '')
     })).reverse();
-    cache.put(key, JSON.stringify(list).slice(0, 95000), 20);
+    const js = JSON.stringify(list);
+    if (js.length < 95000) cache.put(key, js, 20);
   }
   const page = Math.max(1, Math.floor(Number(p.page) || 1)), dev = String(p.d || '');
-  const rows = list.slice((page - 1) * BUG_PAGE, page * BUG_PAGE).map(r => { const o = Object.assign({}, r, { mine: !!dev && r.d === dev }); delete o.d; return o; });
+  const admin = !!p.key && !adminOk_(p);   // 선생님이면 기기 정보도 보여 줘요
+  const rows = list.slice((page - 1) * BUG_PAGE, page * BUG_PAGE).map(r => { const o = Object.assign({}, r, { mine: !!dev && r.d === dev }); delete o.d; if (!admin) delete o.i; return o; });
   const done = list.filter(r => /해결/.test(r.st) && !/안/.test(r.st)).length;
-  return { ok: true, rows: rows, total: list.length, pages: Math.max(1, Math.ceil(list.length / BUG_PAGE)), page: page, done: done };
+  return { ok: true, rows: rows, total: list.length, pages: Math.max(1, Math.ceil(list.length / BUG_PAGE)), page: page, done: done, admin: admin };
 }
 function bugPut_(p) {
   const nick = cleanNick_(p.n), cat = String(p.cat || ''), loc = clean_(p.loc, 60), txt = clean_(p.txt, 300), info = clean_(p.info, 120), dev = String(p.d || '').slice(0, 40);
@@ -474,6 +483,35 @@ function bugDel_(p) {
     if (i < 0 || String(R[i][10]) !== dev) return { ok: false, msg: '내가 쓴 글만 지울 수 있어요.' };
     if (String(R[i][8]).trim()) return { ok: false, msg: '선생님이 답변한 글은 지울 수 없어요.' };
     sh.getRange(i + 2, 10).setValue('글쓴이 삭제');
+    BUG_CATS.concat(['']).forEach(c => CacheService.getScriptCache().remove('bug|' + c));
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+
+/* ---------- 👩‍🏫 선생님 답변 (게시판에서 바로) ---------- */
+const BUG_ST = ['접수', '확인 중', '해결', '안 고침', '보류'];
+// 맞으면 null, 틀리면 { ok:false, msg } 를 돌려줘요. 여러 번 틀리면 10분 동안 막아요.
+function adminOk_(p) {
+  const real = String(PropertiesService.getScriptProperties().getProperty('ADMIN_KEY') || '');
+  if (real.length < 4) return { ok: false, msg: '선생님 비밀번호(ADMIN_KEY)가 아직 정해지지 않았어요. Apps Script 프로젝트 설정 → 스크립트 속성에 넣어 주세요.' };
+  const cache = CacheService.getScriptCache(), dev = String(p.d || '').slice(0, 40), fk = 'bugadm_fail_' + dev, gk = 'bugadm_fail_all';
+  const f = Number(cache.get(fk) || 0), fa = Number(cache.get(gk) || 0);
+  if (f >= 5 || fa >= 30) return { ok: false, msg: '비밀번호를 여러 번 틀렸어요. 10분 뒤에 다시 해 주세요.' };
+  if (String(p.key || '') !== real) { cache.put(fk, String(f + 1), 600); cache.put(gk, String(fa + 1), 600); return { ok: false, msg: '비밀번호가 맞지 않아요.' }; }
+  return null;
+}
+function bugAdmin_(p) { return adminOk_(p) || { ok: true }; }
+function bugAns_(p) {
+  const bad = adminOk_(p); if (bad) return bad;
+  const no = Number(p.no), st = BUG_ST.indexOf(String(p.st)) >= 0 ? String(p.st) : '', ans = clean_(p.ans, 500), hide = String(p.hide) === '1';
+  if (!no || !st) return { ok: false, msg: '글 번호와 상태를 확인해 주세요.' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(8000);
+  try {
+    const sh = bugSheet_(), R = rows_(sh, 11), i = R.findIndex(r => Number(r[0]) === no);
+    if (i < 0) return { ok: false, msg: '글을 찾지 못했어요.' };
+    sh.getRange(i + 2, 8, 1, 2).setValues([[st, ans ? T_(ans) : '']]);
+    if (hide) sh.getRange(i + 2, 10).setValue('선생님 숨김');
     BUG_CATS.concat(['']).forEach(c => CacheService.getScriptCache().remove('bug|' + c));
     return { ok: true };
   } finally { lock.releaseLock(); }
