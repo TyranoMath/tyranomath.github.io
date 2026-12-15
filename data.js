@@ -179,7 +179,8 @@ const GAMES = [
   { title:'티라노 규칙 슛', desc:'전광판의 수 배열에서 규칙을 찾아 알맞은 숫자 공을 골대로 슛! 빈칸 채우기·틀린 수 찾기·같은 규칙 찾기로 1~4명이 겨뤄요.', grade:'2~4학년', area:'변화와 관계', icon:'🏀', image:'games/thumbs/rule-shoot.svg', color:'#DDF0FF', date:'2026-12-09', file:'games/rule-shoot.html' },
   { title:'티라노 레이싱', desc:'문제를 맞히면 부릉부릉 가속! 덧셈·뺄셈·곱셈·나눗셈을 풀어 공룡 자동차로 결승선까지 달려요. ? 상자 아이템과 터보도 있어요.', grade:'1~4학년', area:'수와 연산', icon:'🏎️', image:'games/thumbs/kart-racing.svg', color:'#FFE7CC', date:'2026-12-09', file:'games/kart-racing.html' },
   { title:'티라노 시계 대작전', desc:'시계 바늘을 읽고 낮인지 밤인지 살펴 알맞은 시각을 골라요. 오전·오후와 24시간 표기, 헷갈리는 함정 보기까지!', grade:'2~4학년', area:'도형과 측정', icon:'⏰', image:'games/thumbs/clock-mission.svg', color:'#EFE5FF', date:'2026-12-09', file:'games/clock-mission.html' },
-  { title:'티라노 열기구 대작전', desc:'열기구에 적힌 수를 작은 수부터 또는 큰 수부터 바르게 줄 세우면 하늘로 슝~! 한 자리부터 여섯 자리 수와 소수까지 비교해요.', grade:'1~6학년', area:'수와 연산', icon:'🎈', image:'games/thumbs/balloon-order.svg', color:'#E4F5D6', date:'2026-12-09', file:'games/balloon-order.html' }
+  { title:'티라노 열기구 대작전', desc:'열기구에 적힌 수를 작은 수부터 또는 큰 수부터 바르게 줄 세우면 하늘로 슝~! 한 자리부터 여섯 자리 수와 소수까지 비교해요.', grade:'1~6학년', area:'수와 연산', icon:'🎈', image:'games/thumbs/balloon-order.svg', color:'#E4F5D6', date:'2026-12-09', file:'games/balloon-order.html' },
+  { title:'티라노 보수 방울', desc:'티라노가 든 수와 더해 5·10·20·100이 되는 짝꿍 수를 찾아 떠오르는 방울을 팡! 10칸 틀로 빈칸을 세어 보며 1~4명이 겨뤄요.', grade:'1~3학년', area:'수와 연산', icon:'🫧', image:'games/thumbs/bosu-bubble.svg', color:'#DDF0FF', date:'2026-12-15', file:'games/bosu-bubble.html' }
 ];
 
 /* ---------------------------------------------------------
