@@ -599,7 +599,7 @@ main[data-list="tools"] .game .play{background:#159A8C}
 .zone-hero.bug .back{color:#B83A4F}
 .zone-hero.bug .zone-stats b{color:#E5546B}
 .bb-wrap{padding:22px 0 40px}
-.bb-grid{display:grid; grid-template-columns:minmax(0, 380px) minmax(0, 1fr); gap:20px; align-items:start}
+.bb-grid{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 380px); gap:20px; align-items:start}
 .bb-card{background:#fff; border:var(--border) solid var(--line); border-radius:22px; padding:18px; box-shadow:0 5px 0 var(--line)}
 .bb-card h2{margin:0 0 10px; font-size:1.3rem}
 .bb-write{display:flex; flex-direction:column; gap:12px; position:sticky; top:12px}
@@ -676,3 +676,15 @@ html[data-device="phone"] footer .visitors{margin:0 auto; order:3; white-space:n
 .bb-editbtns .bb-hide{border:0; background:none; color:#8A97A8; text-decoration:underline; cursor:pointer; font:inherit; font-size:.85rem}
 .bb-editbtns .bb-msg{font-family:'Jua',sans-serif; font-size:.9rem; color:#2F8A47}
 .bb-editbtns .bb-msg.bad{color:#E5546B}
+
+/* 제보 목록 분류: 전체 + 드롭다운 */
+.bb-filter{align-items:stretch}
+.bb-catsel{position:relative; display:inline-flex; align-items:center}
+.bb-catsel select{appearance:none; -webkit-appearance:none; font-family:'Jua',sans-serif; font-size:.92rem; border:3px solid var(--line); background:#fff; border-radius:12px; padding:5px 34px 5px 12px; color:var(--ink); cursor:pointer; min-height:100%}
+.bb-catsel select:focus-visible{outline:3px solid #F5C2CB; outline-offset:1px}
+.bb-catsel span{position:absolute; right:12px; pointer-events:none; font-size:.8rem}
+.bb-catsel.on select{background:#E5546B; border-color:#E5546B; color:#fff}
+.bb-catsel.on span{color:#fff}
+.bb-catsel select option{color:#22314A; background:#fff}
+@media (max-width:860px){ .bb-write{order:-1} }
+html[data-device="phone"] .bb-write{order:-1}

@@ -100,10 +100,15 @@ $('#bbForm').addEventListener('submit', async e => {
 
 /* ---------- 목록 ---------- */
 const stCls = s => /해결/.test(s) && !/안/.test(s) ? 'done' : /확인|중/.test(s) ? 'doing' : /안|보류/.test(s) ? 'no' : 'new';
+// 분류: [전체] 버튼 + 나머지는 드롭다운
+$('#bbCatSel').innerHTML = `<option value="">📂 분류 고르기</option>` + CATS.map(([c, ic]) => `<option value="${esc(c)}">${ic} ${esc(c)}</option>`).join('');
 function renderFilter(){
-  $('#bbFilter').innerHTML = [['', '🐞', '전체']].concat(CATS.map(([c, ic]) => [c, ic, c])).map(([v, ic, nm]) => `<button type="button" data-f="${esc(v)}" aria-pressed="${v === filter}"><span aria-hidden="true">${ic}</span>${esc(nm)}</button>`).join('');
+  $('#bbFilter [data-f=""]').setAttribute('aria-pressed', filter === '');
+  $('#bbCatSel').value = filter;
+  $('#bbCatWrap').classList.toggle('on', filter !== '');
 }
-$('#bbFilter').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ filter = b.dataset.f; page = 1; renderFilter(); load(); } });
+$('#bbFilter [data-f=""]').addEventListener('click', () => { filter = ''; page = 1; load(); });
+$('#bbCatSel').addEventListener('change', e => { filter = e.target.value; page = 1; load(); });
 async function load(){
   renderFilter();
   const list = $('#bbList');

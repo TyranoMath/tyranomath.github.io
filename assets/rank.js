@@ -123,6 +123,10 @@ const CSS = `
 .tmr-head h2{margin:0;font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(20px,2.4vw,26px);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tmr-x{border:0;background:#fff;border:3px solid #ECDFC8;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer;flex:none}
 .tmr-body{padding:0 16px 14px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.tmr-body>*{flex:none}  /* 사람이 많아도 줄이 눌려 겹치지 않고 창 안에서 스크롤돼요 */
+.tmr-body{min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.tmr-list li{min-height:0;box-sizing:border-box}
+.tmr-x{color:#22314A;font-family:system-ui,sans-serif;line-height:1;padding:0}
 .tmr-tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tmr-tabs button{flex:1 1 auto;font-family:'Jua',sans-serif;font-size:16px;border:3px solid #ECDFC8;background:#fff;border-radius:14px;padding:6px 10px;cursor:pointer;color:#22314A;box-shadow:0 3px 0 #ECDFC8}
 .tmr-tabs button[aria-pressed="true"]{background:#8E5BD6;border-color:#6C3FB4;color:#fff;box-shadow:0 3px 0 #6C3FB4}
@@ -196,7 +200,7 @@ function build(){
     if (!root.contains(e.target)) e.stopImmediatePropagation();
   }, true));
   root.querySelector('.tmr-x').addEventListener('click', close);
-  ['pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach(t => root.addEventListener(t, e => e.stopPropagation(), { passive: true }));
+  ['pointerdown', 'pointermove', 'mousedown', 'touchstart', 'touchmove', 'wheel'].forEach(t => root.addEventListener(t, e => e.stopPropagation(), { passive: true }));
 }
 function show(title){
   build(); root.querySelector('#tmrTitle').textContent = title;

@@ -43,7 +43,7 @@ const FILE_RULE = /^(games|puzzles|tools)\/[A-Za-z0-9_\-\/]+\.html$/;
    --------------------------------------------------------- */
 const DYN = /^[0-9A-Za-z가-힣+\-−×÷|.,:_ ]{1,60}$/;
 // 배포 확인용 버전: 주소 뒤에 ?action=ver 를 붙여 열면 보여요
-const GS_VER = '2026-12-15';
+const GS_VER = '2026-12-15b';
 const QUIZ = { kind:'score', level:/^[0-2]$/, max:200, rate:1.7 };
 const RULES = {
   // 퍼즐존
@@ -87,11 +87,11 @@ const RULES = {
   'make-ten':          { kind:'score', level:DYN, max:200000, rate:60 },
   'block-puzzle':      { kind:'score', level:DYN, max:1000000, rate:120 },
   'paver-puzzle':      { kind:'time',  level:DYN, min:() => 3 },
-  'bubble':            { kind:'score', level:DYN, max:2000000, rate:800 }
+  'bubble':            { kind:'score', level:DYN, max:5000000, rate:3000 }   // 큰 덩어리를 떨어뜨리면 한 번에 수천 점이 올라요
 };
 // 게임 엔진(tyrano-quiz.js)으로 새로 만든 게임은 따로 적지 않아도 '문제 맞히기' 규칙을 써요
 // 목록에 없는 새 게임도 점수 랭킹은 바로 쓸 수 있어요 (다시 배포하지 않아도 돼요)
-const NEW_GAME = { kind:'score', level:DYN, max:3000, rate:4 };
+const NEW_GAME = { kind:'score', level:DYN, max:100000, rate:40 };
 const ruleOf_ = g => RULES[g] || (/^[a-z0-9][a-z0-9\-]{2,39}$/.test(g) ? NEW_GAME : null);
 
 // 닉네임 금칙어 (기본) — 띄어쓰기·숫자·기호를 빼고 검사해요
