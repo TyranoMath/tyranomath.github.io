@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>티라노 사활 퍼즐 · TyranoMath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2faf7; --panel:#ffffff; --ink:#22303f; --muted:#6f7d88;
+  --accent:#1f9d8f; --accent-dark:#167a6f; --accent-ink:#ffffff; --accent-soft:#e1f5f0; --accent-line:#bfe6dd;
+  --green:#4cb662; --green-dark:#36924b; --orange:#ff9f43; --orange-dark:#e9852a;
+  --line:#dfe9e6; --navy:#1f2f6b;
+  --shadow:0 8px 28px rgba(31,110,100,.14);
+  --title:"Jua","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --ui:clamp(13px, calc(1.1vmin + 7px), 26px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  overscroll-behavior:none;-webkit-text-size-adjust:100%;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;touch-action:none}
+input{-webkit-user-select:text;user-select:text;touch-action:manipulation}
+button{font:inherit;font-weight:700;border-radius:calc(var(--ui)*.85);border:2px solid var(--line);border-bottom-width:4px;
+  background:var(--panel);color:var(--ink);cursor:pointer;min-height:max(44px,calc(var(--ui)*2.7));padding:0 calc(var(--ui)*.8);
+  touch-action:manipulation;transition:transform .06s,background .12s,border-color .12s;white-space:nowrap}
+button:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}
+button.on,button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent-dark)}
+button.go{background:var(--orange);color:#fff;border-color:var(--orange-dark)}
+button:disabled{opacity:.45}
+@media (hover:hover) and (pointer:fine){button:hover:not(.on):not(.primary):not(.go):not(:disabled){background:var(--accent-soft);border-color:var(--accent-line)}}
+.hide{display:none!important}
+
+/* ---------- 설정 화면 ---------- */
+#lobby{position:fixed;inset:0;overflow:auto;font-size:var(--ui);
+  padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  background:radial-gradient(ellipse at 20% 0%,#dff6ef 0,transparent 55%),radial-gradient(ellipse at 100% 100%,#e6f0ff 0,transparent 50%),var(--bg)}
+.lwrap{max-width:calc(var(--ui)*48);margin:0 auto;display:flex;flex-direction:column;gap:calc(var(--ui)*.8)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+.brand{display:flex;align-items:center;gap:.6em;min-width:0}
+.brand img{width:calc(var(--ui)*3);height:auto}
+.kicker{font-size:.72em;font-weight:600;color:var(--muted)}
+.brand h1{margin:0;font-family:var(--title);font-weight:400;font-size:1.75em;line-height:1.1;color:var(--accent-dark)}
+.top-btns{display:flex;gap:.45em;align-items:center}
+.zone{display:inline-flex;align-items:center;text-decoration:none;font-weight:700;font-size:.9em;background:var(--accent);color:#fff;
+  border-radius:99px;padding:0 1em;min-height:max(40px,calc(var(--ui)*2.3));white-space:nowrap}
+.icon-btn{width:max(44px,calc(var(--ui)*2.7));padding:0;flex:none}
+.hero{display:flex;align-items:center;gap:1em;background:linear-gradient(120deg,#3a8dff,#37c3d6);color:#fff;border-radius:calc(var(--ui)*1.2);
+  padding:calc(var(--ui)*.9) calc(var(--ui)*1.2);box-shadow:var(--shadow);overflow:hidden;position:relative}
+.hero h2{margin:0;font-family:var(--title);font-weight:400;font-size:1.6em}
+.hero p{margin:.25em 0 0;font-size:.88em;opacity:.95;line-height:1.45}
+.hero .plane{font-size:3em;flex:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.card{background:var(--panel);border:2px solid var(--accent-line);border-radius:calc(var(--ui)*1.1);padding:calc(var(--ui)*.9);
+  display:flex;flex-direction:column;gap:calc(var(--ui)*.55)}
+.label{font-size:.9em;font-weight:800;color:var(--accent-dark);display:flex;justify-content:space-between;align-items:center;gap:.5em}
+.label small{font-weight:600;color:var(--muted);font-size:.85em}
+.grid{display:grid;gap:calc(var(--ui)*.45)}
+.g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g5{grid-template-columns:repeat(5,1fr)}
+.cnt button{min-height:max(54px,calc(var(--ui)*3.4));font-size:1.05em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1em;line-height:1.1}
+.cnt button small{font-size:.7em;opacity:.85;font-weight:600}
+.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--ui)*10),1fr));gap:calc(var(--ui)*.5)}
+.pl{display:flex;align-items:center;gap:.5em;border:2px solid var(--line);border-radius:calc(var(--ui)*.85);padding:.35em .6em;background:var(--panel)}
+.pl i{width:1.5em;height:1.5em;border-radius:50%;flex:none;background:var(--pc);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.pl input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-weight:700;color:var(--ink);font-size:max(16px,1em)}
+.pl kbd{font-family:inherit;font-size:.68em;color:var(--muted);background:var(--accent-soft);border-radius:6px;padding:.15em .4em;white-space:nowrap}
+.dans button{font-size:1em;padding:0}
+.dans{grid-template-columns:repeat(8,1fr)}
+.numrow{display:flex;gap:calc(var(--ui)*.45);align-items:stretch}
+.numrow .nb{flex:1;min-width:0;padding:0;font-size:1.1em}
+.numbox{flex:2.2;display:flex;align-items:center;justify-content:center;gap:.35em;border:2px solid var(--accent-line);border-radius:calc(var(--ui)*.85);
+  background:var(--accent-soft);padding:0 .6em;min-height:max(48px,calc(var(--ui)*2.9))}
+.numbox:focus-within{border-color:var(--accent)}
+.numbox input{width:3.2em;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-family:var(--title);font-size:max(20px,1.6em);
+  color:var(--accent-dark);text-align:center;-moz-appearance:textfield}
+.numbox input::-webkit-inner-spin-button,.numbox input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.numbox span{font-weight:800;color:var(--accent-dark)}
+#numSeg button{min-height:max(38px,calc(var(--ui)*2.3))}
+#numSeg{grid-template-columns:repeat(5,1fr)!important}
+.grid.g3 button{white-space:normal;line-height:1.15;word-break:keep-all;padding:.2em .3em}
+.help{font-size:.82em;color:var(--muted);line-height:1.5;margin:0}
+.startrow{display:flex;gap:.6em}
+.startrow button{flex:1;min-height:max(60px,calc(var(--ui)*3.6));font-size:1.25em;font-family:var(--title);font-weight:400}
+@media (max-width:560px){.dans{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(3,1fr)}}
+
+.g2{grid-template-columns:repeat(2,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+.grid button small{display:block;font-size:.72em;font-weight:600;opacity:.85}
+.grid button{white-space:normal;line-height:1.2;padding:.3em .3em}
+.grid.two{gap:calc(var(--ui)*.8)}.grid.two>div{display:flex;flex-direction:column;gap:calc(var(--ui)*.45)}
+@media (max-width:560px){.grid.two{grid-template-columns:1fr}.g6{grid-template-columns:repeat(3,1fr)}}
+.heroI{flex:none;width:4.6em;height:4em;display:flex;align-items:center;justify-content:center}
+.heroI svg,.heroI img{width:100%;height:100%}
+.lvrow{display:flex;gap:calc(var(--ui)*.45);align-items:stretch}
+.lvrow .nb{flex:1;min-width:0;padding:0;font-size:1.1em}
+.lvbox{flex:2.2;display:flex;align-items:center;justify-content:center;gap:.4em;border:2px solid var(--accent-line);border-radius:calc(var(--ui)*.85);background:var(--accent-soft);min-height:max(50px,calc(var(--ui)*3))}
+.lvbox span{font-weight:800;color:var(--accent-dark)}.lvbox b{font-family:var(--title);font-weight:400;font-size:1.9em;color:var(--accent-dark);line-height:1}
+
+#game{position:fixed;inset:0;display:flex;flex-direction:column;
+  background:radial-gradient(circle at 10% 16%,rgba(255,255,255,.6) 0 70px,transparent 71px),radial-gradient(circle at 92% 86%,rgba(255,255,255,.5) 0 110px,transparent 111px),var(--gbg,linear-gradient(165deg,#d5f4ec 0,#e3f6f1 46%,#dcecff 100%))}
+.gbar{flex:none;display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) 12px 6px;font-size:clamp(12px,1.6vmin,20px)}
+.gbar .ttl{display:flex;align-items:center;gap:.45em;font-family:var(--title);color:var(--accent-dark);text-shadow:0 2px 0 #fff;font-size:1.25em;white-space:nowrap;min-width:0}
+.gbar .ttl img{width:1.9em;height:auto}
+.gbar .mid{flex:1;display:flex;justify-content:center;min-width:0}
+.rnd{display:flex;flex-direction:column;align-items:center;background:#fff;color:#1f2f6b;border:3px solid var(--tc,#fff);border-radius:.9em;padding:.12em 1.4em .28em;box-shadow:0 .25em 0 rgba(31,110,100,.18);max-width:100%}
+.rnd b{font-family:var(--title);font-weight:400;font-size:1.35em;color:var(--tc,var(--accent-dark));white-space:nowrap;line-height:1.15}.rnd small{font-size:.75em;white-space:nowrap;color:#4b5a66;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tbs{display:flex;gap:6px}
+.tbs .tb{width:54px;height:50px;min-height:0;padding:0;border-radius:14px;font-size:18px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tbs .tb small{font-size:9.5px;font-weight:800;color:var(--muted)}
+.tbs .tb.home{background:var(--orange);border-color:var(--orange-dark)}.tbs .tb.home small{color:#fff}
+.tbs .tb.on{background:#e1f5f0;border-color:var(--accent)}
+@media (max-width:600px){.gbar .ttl span{display:none}.tbs .tb{width:40px;height:40px;font-size:15px}.tbs .tb small{display:none}.rnd{padding:.1em .8em}}
+.guide{flex:none;margin:2px 14px 6px;background:#fff;border-radius:16px;box-shadow:0 4px 0 rgba(31,110,100,.15);padding:8px 14px 10px;font-size:clamp(13px,1.7vmin,18px)}
+.guide.min{display:none}
+.gtitle{display:flex;align-items:center;justify-content:space-between}.gtitle b{font-family:var(--title);font-weight:400;color:var(--accent-dark);font-size:1.2em}
+.gtog{min-height:0;height:2em;padding:0 .9em;font-size:.85em;border-radius:99px}
+.gtxt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px;color:#334;line-height:1.4}
+.gtxt span{background:var(--accent-soft);border-radius:10px;padding:.3em .7em}
+
+.main{flex:1;min-height:0;display:flex;gap:14px;padding:4px 14px max(12px,env(safe-area-inset-bottom));align-items:stretch;font-size:clamp(13px,1.65vmin,19px)}
+.side{flex:none;width:clamp(170px,19vw,260px);background:#fff;border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 20px rgba(31,110,100,.16);min-height:0;overflow:auto}
+.bubble{background:var(--accent-soft);border:2px solid var(--accent-line);color:var(--accent-dark);border-radius:14px;padding:.45em .7em;font-family:var(--title);font-size:1.05em;text-align:center;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center;word-break:keep-all}
+.bubble.pop{animation:popb .35s}@keyframes popb{50%{transform:scale(1.07)}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{background:#f6faf9;border:2px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;padding:.2em 0 .3em;min-width:0}
+.st small{font-size:.75em;font-weight:800;color:var(--muted);white-space:nowrap}.st b{font-family:var(--title);font-weight:400;font-size:1.6em;color:var(--accent-dark);line-height:1.1;font-variant-numeric:tabular-nums}
+.sbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sbtns button{font-size:1em;padding:0 .3em;min-height:max(44px,calc(var(--ui)*2.6))}
+.sbtns .hint{background:#fff6d6;border-color:#f2cf62}
+.sbtns .wide{grid-column:1/3}
+.bwrap{flex:1;min-width:0;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
+.main.port{flex-direction:column}
+.main.port .side{width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:8px 10px;gap:8px;border-radius:16px;overflow:visible}
+.main.port .side .bubble{flex:1 1 100%;min-height:2.2em;font-size:.95em}
+.main.port .stats{flex:1;grid-template-columns:repeat(4,1fr);gap:4px}.main.port .st b{font-size:1.25em}
+.main.port .sbtns{flex:1 1 100%;grid-template-columns:repeat(4,1fr);gap:6px}.main.port .sbtns .wide{grid-column:auto}.main.port .sbtns button{min-height:40px;font-size:.88em}
+.main.port .side .ponly{display:none}
+
+.overlay{position:fixed;inset:0;background:rgba(8,30,40,.55);display:flex;align-items:center;justify-content:center;padding:14px;z-index:40;font-size:var(--ui)}
+.modal{background:var(--panel);border:2px solid var(--accent-line);border-radius:calc(var(--ui)*1.2);padding:calc(var(--ui)*1.2);width:min(100%,calc(var(--ui)*32));max-height:100%;overflow:auto;box-shadow:var(--shadow);text-align:center}
+.modal h2{margin:.1em 0 .35em;font-family:var(--title);font-weight:400;font-size:2em;color:var(--accent-dark)}
+.modal .actions{display:flex;gap:.5em;margin-top:.9em}.modal .actions button{flex:1;padding:0 .3em}
+.resIcon{display:flex;justify-content:center;font-size:3.4em;line-height:1.1}.resIcon img,.resIcon svg{width:min(28vw,120px);height:auto;animation:bobp .6s ease-in-out infinite alternate}
+.rstars{font-size:2.2em;letter-spacing:.08em}
+@keyframes bobp{to{transform:translateY(-6px)}}
+.conf{position:fixed;width:10px;height:14px;top:-20px;z-index:55;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(var(--fy)) rotate(600deg);opacity:.3}}
+.toast{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;text-align:center;color:#fff;z-index:60;font-family:var(--title);font-size:clamp(20px,3.8vmin,40px);line-height:1.2;padding:.3em .9em;border-radius:1em;transition:transform .25s,opacity .25s;max-width:92vw;background:var(--tc2,rgba(31,157,143,.96));border:3px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.toast small{display:block;font-family:inherit;font-size:.58em}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cwrap{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.bwrap{display:flex;align-items:center;justify-content:center}
+.note{margin-top:.8em;background:#fff6e6;border:2px dashed #ecc98a;border-radius:14px;padding:.7em .9em;color:#5a3d16;line-height:1.7;word-break:keep-all;font-size:.95em}
+.note b{color:#c0392b}
+#game{--gbg:linear-gradient(165deg,#f6ead6 0,#efe0c6 50%,#e4efe6 100%)}
+.bstack{position:relative}
+.bstack.shake{animation:bshk .45s}@keyframes bshk{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.bstack.slide{animation:bslide .45s cubic-bezier(.3,1.3,.5,1)}@keyframes bslide{from{transform:translateX(60px) scale(.95);opacity:0}}
+#gob{display:block;touch-action:none;user-select:none;cursor:pointer;filter:drop-shadow(0 12px 22px rgba(90,55,20,.3))}
+#fxs{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#gob .ln{stroke:#5b3d16;stroke-width:.04}
+#gob .edge{stroke:#5b3d16;stroke-width:.075}
+#gob .star{fill:#5b3d16}
+#gob .new{transform-box:fill-box;transform-origin:center;animation:drop .42s cubic-bezier(.3,1.5,.5,1) both}@keyframes drop{0%{transform:translate(-.25px,-.7px) scale(1.35);opacity:0}45%{opacity:1}75%{transform:scale(.94,1.05)}100%{transform:none}}
+#gob .shn{animation:shn .42s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes shn{0%{transform:scale(1.6);opacity:0}}
+#gob .last{fill:none;stroke:#ff4d6a;stroke-width:.08;animation:lastp 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes lastp{50%{transform:scale(1.35);opacity:.5}}
+#gob .tg{fill:none;stroke-width:.07;stroke-dasharray:.14 .1;animation:tg 1.2s linear infinite}@keyframes tg{to{stroke-dashoffset:-.48}}
+#gob .ghost{opacity:.45}#gob .pend{opacity:.7}
+#gob .hintc{fill:none;stroke:#ffb02e;stroke-width:.12;animation:hintc .8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes hintc{50%{transform:scale(1.25);opacity:.5}}
+#gob .dead{animation:dead 1s ease-in-out both;transform-box:fill-box;transform-origin:center}@keyframes dead{40%{transform:scale(.85)}100%{opacity:.45}}
+#gob .xm{stroke:#e5384a;stroke-width:.1;stroke-linecap:round;animation:xm .4s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:center}@keyframes xm{from{transform:scale(0)}}
+#gob .eye{fill:#5fd068;opacity:.85;animation:eye 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes eye{50%{transform:scale(1.35);opacity:.45}}
+#gob .alive{animation:alive .6s ease-in-out both;transform-box:fill-box;transform-origin:center bottom}@keyframes alive{40%{transform:translateY(-.18px) scale(1.06)}}
+#fxs .rip{fill:none;stroke-width:.07;animation:rip .65s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes rip{from{transform:scale(.5);opacity:1}to{transform:scale(2.4);opacity:0}}
+#fxs .spk{animation:spk .75s ease-out forwards}@keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+#fxs .gone{animation:gone .6s ease-in forwards;transform-box:fill-box;transform-origin:center}@keyframes gone{30%{transform:scale(1.2)}100%{transform:translateY(-.6px) scale(.2);opacity:0}}
+#fxs .flt{font-family:var(--title);paint-order:stroke;stroke:#fff;stroke-width:.13;stroke-linejoin:round;animation:flt 1.5s ease-out forwards}
+@keyframes flt{0%{opacity:0;transform:translateY(.25px) scale(.6)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-.8px)}}
+#fxs .stamp{font-family:var(--title);paint-order:stroke;stroke:#fff;stroke-width:.18;stroke-linejoin:round;animation:stamp .6s cubic-bezier(.3,1.6,.5,1) both}@keyframes stamp{from{transform:scale(2.2);opacity:0}}
+#fxs .stamp{transform-box:fill-box;transform-origin:center}
+
+/* ---------- 왼쪽 ---------- */
+.tsm{font-size:clamp(14px,2vmin,23px)}
+.tsm #sideT{width:clamp(210px,22vw,310px)}
+.tsm #sideB{width:clamp(210px,22vw,310px)}
+.qcard{border-radius:20px;padding:.8em .7em;text-align:center;font-family:var(--title);background:linear-gradient(180deg,var(--qc2) 0,#fff 60%);border:3px solid var(--qc);position:relative}
+.qcard .no{display:inline-block;background:var(--qc);color:#fff;border-radius:999px;padding:.1em .9em;font-size:.9em}
+.qcard .goal{font-size:1.6em;color:#2b2f3a;line-height:1.25;margin:.35em 0 .2em;word-break:keep-all}
+.qcard .goal b{color:var(--qc);font-weight:400}
+.qcard .stn{display:inline-block;width:.9em;height:.9em;border-radius:50%;vertical-align:-.08em;margin-right:.15em}
+.qcard .stn.b{background:radial-gradient(circle at 35% 30%,#777,#111 60%)}.qcard .stn.w{background:radial-gradient(circle at 35% 30%,#fff,#d5d5d5 70%);box-shadow:inset 0 0 0 1px #999}
+.qcard .lv{font-size:.85em;color:#7a6a55}
+.qcard .shape{margin-top:.4em;font-size:.95em;color:#7a5528;background:#fff6e6;border-radius:10px;padding:.2em .5em}
+.qcard.pop{animation:qpop .5s cubic-bezier(.3,1.5,.5,1)}@keyframes qpop{from{transform:scale(.85);opacity:0}}
+.qlist{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:#fff;border-radius:16px;padding:.45em;border:2px solid #eadcc4;max-height:32vh;overflow:auto}
+.qlist button{min-height:0;height:2.1em;padding:0;font-size:.78em;border-radius:8px;border-width:2px;font-family:var(--title);font-weight:400;position:relative}
+.qlist button.cur{background:#ffb02e;border-color:#e08a00;color:#fff}
+.qlist button.s1{background:#fff3c4}.qlist button.s2{background:#ffe48a}.qlist button.s3{background:#ffd23a;border-color:#e0a800}
+.qlist button.cur.s1,.qlist button.cur.s2,.qlist button.cur.s3{background:#ffb02e}
+.score{text-align:center;font-family:var(--title);background:#fff;border-radius:16px;padding:.45em;border:2px solid #eadcc4;color:#5a4220}
+.score b{font-weight:400;font-size:1.6em;color:#d9770b}.score .bar{height:10px;border-radius:999px;background:#f1e7d6;overflow:hidden;margin-top:.3em}.score .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23a,#ff9f43);transition:width .5s}
+/* ---------- 오른쪽 ---------- */
+.tsm .bubble{font-size:1.15em;display:block;text-align:center;padding:.6em .7em;min-height:3.6em}
+.tsm .bubble.good{background:#e3f8e6;border-color:#8fd69a;color:#1f7a32}.tsm .bubble.bad{background:#ffe8e8;border-color:#f2a3a3;color:#b3262e}
+.tsm .sbtns button{font-family:var(--title);font-weight:400;font-size:1.05em;min-height:max(50px,2.7em)}
+.tsm .sbtns .go{grid-column:1/3;font-size:1.2em}
+.tsm .sbtns .go.glow{animation:glow 1s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 6px rgba(255,159,67,.35);transform:scale(1.03)}}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nav button{font-family:var(--title);font-weight:400;font-size:.95em;min-height:42px}
+.tsm .tipbox{background:#fff6e6;border-color:#ecc98a;color:#5a3d16;font-size:1em;line-height:1.6}.tsm .tipbox b{color:#c0392b}
+/* ---------- 세로 화면 ---------- */
+.main.port.tsm{flex-direction:column}
+.main.port.tsm .pside{width:auto!important;flex-direction:row;flex-wrap:wrap;align-items:stretch;padding:6px 8px;gap:6px}
+.main.port.tsm .qcard{flex:1 1 100%;display:flex;align-items:center;gap:.6em;padding:.35em .6em;text-align:left}.main.port.tsm .qcard .goal{font-size:1.1em;margin:0;flex:1}.main.port.tsm .qcard .shape,.main.port.tsm .qcard .lv{display:none}
+.main.port.tsm .qlist,.main.port.tsm .score{display:none}
+.main.port.tsm #sideB .bubble{flex:1 1 100%;min-height:2.4em;font-size:1em;padding:.35em .5em}
+.main.port.tsm .sbtns{flex:1 1 100%;grid-template-columns:repeat(4,1fr)}.main.port.tsm .sbtns .go{grid-column:auto;font-size:.95em}.main.port.tsm .sbtns button{font-size:.88em;min-height:44px}
+.main.port.tsm .nav{display:none}
+/* ---------- 결과 창 크게 ---------- */
+#resultOv .modal{font-size:clamp(17px,2.5vmin,31px);width:min(100%,30em);padding:1.2em 1.3em}
+#resultOv .modal h2{font-size:2.3em;margin:.05em 0 .25em}
+#resultOv .resIcon{font-size:3.6em}#resultOv .rstars{font-size:2.4em}
+#resInfo{font-size:1.1em;color:#334;line-height:1.55;margin:.3em 0 0}
+#resInfo .how{font-family:var(--title);font-size:1.15em;color:#5a3d16;word-break:keep-all}#resInfo .how b{color:#c0392b;font-weight:400}
+#resInfo .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em;margin-top:.7em}
+#resInfo .chips span{background:#fff6d6;border:2px solid #f2cf62;border-radius:999px;padding:.25em .9em;font-family:var(--title);font-size:.95em;color:#5a4220}
+#resultOv .actions{margin-top:1em}#resultOv .actions button{font-size:1em;min-height:max(52px,2.8em)}
+.copy{text-align:center;color:#8A94A6;font-size:13px;margin:18px 0 6px}
+</style></head>
+<body>
+<div id="lobby"><div class="lwrap">
+  <header class="top"><div class="brand"><img class="dino" alt="티라노"><div><div class="kicker">TyranoMath 퍼즐존</div><h1>티라노 사활 퍼즐</h1></div></div>
+    <div class="top-btns"><a class="zone" id="zoneBtn" href="../puzzlezone.html" hidden>← 퍼즐존</a><button class="icon-btn fsBtn" title="전체 화면" aria-label="전체 화면">⛶</button></div></header>
+  <section class="hero" style="background:linear-gradient(120deg,#7a5230,#c98d4b 45%,#2b2f3a)"><div class="heroI" id="heroI"><svg viewBox='0 0 100 100'><rect x='4' y='4' width='92' height='92' rx='12' fill='#e3b46b'/><g stroke='#6b4a1f' stroke-width='2'><path d='M10,22H96M10,40H96M10,58H96M10,76H96M10,94H96M22,10V94M40,10V94M58,10V94M76,10V94'/></g><circle cx='22' cy='58' r='8' fill='#fff' stroke='#999'/><circle cx='40' cy='58' r='8' fill='#fff' stroke='#999'/><circle cx='58' cy='58' r='8' fill='#fff' stroke='#999'/><circle cx='76' cy='76' r='8' fill='#fff' stroke='#999'/><circle cx='22' cy='40' r='8' fill='#222'/><circle cx='40' cy='40' r='8' fill='#222'/><circle cx='58' cy='40' r='8' fill='#222'/><circle cx='76' cy='58' r='8' fill='#222'/><circle cx='40' cy='76' r='9' fill='none' stroke='#ff3b5c' stroke-width='4'/><text x='40' y='81' font-family='Jua,sans-serif' font-size='13' fill='#ff3b5c' text-anchor='middle'>!</text></svg></div><div><h2>급소를 찾아 잡고, 두 눈을 만들어 살려요!</h2><p>바둑의 <b>사활(죽고 삶)</b> 문제예요. <b>🎯 잡기</b>는 백 돌이 두 눈을 못 만들게 급소에 두고, <b>🛡 살기</b>는 흑 돌이 두 눈을 만들게 둬요. 모든 문제는 컴퓨터가 끝까지 수읽기로 확인한 <b>정답이 있는 문제</b>예요!</p></div></section>
+  <section class="card">
+  <div class="label">어떤 문제를 풀까요?</div>
+  <div class="grid g3" id="kindSeg"><button data-v="kill">🎯 잡기<small>흑이 먼저 두어 백을 잡아요</small></button><button data-v="live">🛡 살기<small>흑이 먼저 두어 흑을 살려요</small></button><button data-v="mix">🔀 섞어서<small>잡기와 살기를 번갈아</small></button></div>
+  <div class="label">단계</div>
+  <div class="grid g4" id="levelSeg"><button data-v="0">🌱 입문<small>3~4칸 눈 모양</small></button><button data-v="1">🌿 초급</button><button data-v="2">🌳 중급</button><button data-v="3">🔥 고급<small>돌·공배가 더 있어요</small></button></div>
+  <div class="grid g2 two">
+    <div><div class="label">도우미</div><div class="grid g2" id="helpSeg"><button data-v="on">🎯 목표 돌 표시<small>잡을·살릴 돌에 테두리</small></button><button data-v="off">끄기</button></div></div>
+    <div><div class="label">돌 놓기</div><div class="grid g2" id="tapSeg"><button data-v="one">👆 한 번에</button><button data-v="two">✌️ 두 번 눌러<small>휴대폰 추천</small></button></div></div>
+  </div>
+  <div class="note">📖 <b>사활이란?</b> 둘러싸인 돌이 <b>두 눈</b>(따로 떨어진 빈 집 2개)을 가지면 절대 잡히지 않아요. 눈을 하나밖에 못 만들면 결국 잡혀요.<br>🎯 <b>잡기</b>: 백이 두 눈을 만들 자리, 곧 <b>급소</b>를 먼저 차지해요.<br>🛡 <b>살기</b>: 흑이 그 급소에 먼저 두어 두 눈을 만들어요.<br>⚫ 언제나 <b>흑(나)</b>이 먼저 두고, 티라노가 백으로 받아요.</div>
+</section>
+
+  <div class="startrow"><button class="go" id="startBtn">⚫ 문제 풀기!</button></div>
+  <p class="copy">© 2026 TyranoMath 백태진 All rights reserved.</p>
+</div></div>
+<div id="game" class="hide">
+  <div class="gbar"><div class="ttl"><img class="dino" alt=""><span>티라노 사활 퍼즐</span></div>
+    <div class="mid"><div class="rnd"><b id="rndT"></b><small id="rndS"></small></div></div>
+    <div class="tbs"><button id="helpBtn" class="tb" aria-label="방법">📖<small>방법</small></button><button id="homeBtn" class="tb home" aria-label="처음으로">🏠<small>처음으로</small></button>
+      <button id="soundBtn" class="tb" aria-label="소리">🔊</button><button class="fsBtn tb" aria-label="전체 화면">⛶<small>전체</small></button></div></div>
+  <div class="guide min" id="guide"><div class="gtitle"><b>📖 이렇게 해요</b><button id="guideBtn" class="gtog">닫기 ✕</button></div><div class="gtxt" id="guideTxt"></div></div>
+  <div class="main tsm" id="mainArea">
+  <div class="side pside" id="sideT">
+    <div class="qcard" id="qcard"></div>
+    <div class="qlist" id="qlist"></div>
+    <div class="score" id="scoreBox"></div>
+  </div>
+  <div class="cwrap"><div class="bwrap" id="bwrap"><div class="bstack" id="bstack"><svg id="gob"></svg><svg id="fxs"></svg></div></div></div>
+  <div class="side pside" id="sideB">
+    <div class="bubble" id="bubble">흑 차례예요!</div>
+    <div class="sbtns"><button id="retryBtn">↺ 다시 하기</button><button id="hintBtn" class="hint">💡 힌트</button><button id="ansBtn">👀 정답 보기</button><button id="nextBtn2" class="go">▶ 다음 문제</button></div>
+    <div class="nav"><button id="prevBtn">◀ 이전</button><button id="skipBtn">건너뛰기 ▶</button></div>
+    <div class="tipbox ponly" id="tipBox"></div>
+  </div>
+</div>
+
+</div>
+<div class="overlay hide" id="homeOv"><div class="modal"><h2>처음으로 갈까요?</h2><p class="help">지금 하던 것은 끝나고 설정 화면으로 돌아가요.</p>
+  <div class="actions"><button id="homeNo">계속하기</button><button class="primary" id="homeYes">🏠 처음으로</button></div></div></div>
+<div class="overlay hide" id="resultOv"><div class="modal"><div class="resIcon" id="resIcon"></div><h2 id="resTitle"></h2><div class="rstars" id="resStars"></div><p class="help" id="resInfo"></p>
+  <div class="actions"><button id="setBtn">⚙️ 설정</button><button id="resClose">🔍 보기</button><button id="againBtn">↺ 다시</button><button class="go hide" id="nextBtn">▶ 다음</button></div></div></div>
+<script>(()=>{
+const DINO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAtCAYAAADsvzj/AAAHgUlEQVR4nMWZbWyT1xXHf49fE7/nBec9AYMhJJg2FLqyri0tRFs3BbWaQIXBtKWdkLYv1cTWqdqHZR/QkLZuk6YC0valpaUTrJuEJmhpmNaVdKRAVJyEBkjiAAnYsZPYjpPYsX33IcTExI4fxwn7S5Fyn3PuOff/+Nxzzr2PJKa8/F/h6RZY66RczSiWYi2y4OkWKZ+3tqSXZYFHR6S1BZwnkxc8O3aezNn8oyEy+8Y7TyWT6Tw1K8/5V1HlMjlbxIGves/QL4LCr9EiqtbPCPItMNIB4TvzyKgkJVZtAWsNVb6K/BXF6WxLj2KzC+dJ8eHd/3C2YAVTOWzrGl0Jeyp3UG+yzbOy7ERuTbrF0b5/cHvSs2Q2m0qfZnflC0lkljW0Bie9Q4d7jhOITmTUjYTCxKaiSEoJtV6LUq1Mq3v63gXC8YjYX/2tBJllJfJn1+myTCREXKAZVvC4wcEmm4NgOMS/ej/lltaNrtiYdt7Hni8ozysW262bJVjG0Drn+UK8c+tsRj2VW3Cgfh9PrdvSMPtsOjY98rtzRwYuxzrJs+gWnH+s4WdFOmXeyLKl3/PDVzLqRKemqVKXJUi889fTHa+89kbHmY8vDDRWb6ckWpjRxkfuiz5YpjoyODnsvSNjc0enpllrXQNAz43+jpbDR3F2Xec733y2/uJ/O9FMqzPa6PDfBJaJyO1JT5EcPYVSQWAyAIDHOwrAVDjC2s1NXSdOnUFImWukK3R3xtZiF7sQxqOTsvQ0xjy+8t3AFxjRPLN1U8OzX38iIXt+ewNetT+jDYFgIjZVuCxZSyC/2xjK8/HW+SMXf/jkHo689aax9dP2oG/SS3u0HWGRkFM/hRBLSMTTLXB3gWOXpFHIN5tv0XEzdIffXjmKNqwOxhH4VGNIxSp0QsXGUTOmaTUB1TQebRiXfn461yjUN5eOiLVOwnlS0NoiSuzbspqq0WsJ6SOEiACgRAPAtnsrsIX0SbrvVd/Gr55OjAvVJtQK1TLsEU839gtvo5IVFAvjuiGIX/Ng0ZcLxhIkxj1BAOpNq4BcKntri8BaB45diRVHN3wXV1s/3qJV2LVFXAvLK7Zu5yAAJY6KpOd9hgn6DMmhNO4J4nYOYrAaMViNbC3akCMRx66ZwxKIy/EgnxmMXB7rQVStnpHLJAGgLzERcgdwOwfnkZkLt3OQcU+QEkcFBquRBosdx/1OOKcWZeDqu+KEv4uufH1mZRmYXWjIE0R//43PhhCAwWpMEDUqdbTUNR9foS3YDzkQafN1iiP9f8+sKEEW2TiBhwnMhUml43X7buz6qkRYZ7fZ7x9TP/d1ySMBiyIBJPbAwyQ2F9Ty67rXDs0lAYvYI4N/+744VmPPqGdR63iupJZ6SwUmdT7B6BRnBr/EOXaH6XhMtj8JibK8ImqNNWwtrKfWWJMyHUpX77UL51gve1c2ysqXf+z4g7gUCy6oU2cuZ5/tG2gU8w9H0XiM4642OkfugASr9GX8qrY5rW+FJC9oFA6LTer09/G+61zGIOgLDWUkUaUrpHnNcylJAKgUSn5ge4Yaw8w9Qn/oLpfGeoRCUpDqTy4UAHtqGjkx8AlN/35DvO86J9KRah/tzmiwqbIhow7AtpLaxP+nXZ/R4e7J6TookbXe/PKYcI71JQkdFhsbzLbEuNV3iYiIpjVWmm/mYN23ZTt/u+ccl129jPoedLnNjiZe3bgz67YgKf2mIjMXZp0BaQEX20vrebFio2znbcM3+MuV1iQiAH/acZCGknVZkUkKwkOPHZAcFls6XTK1T1X6gmx8U6UroqDYjG1dNf/c/ft9zY6mRZGAFHXk0GMHpD01O1JrZ4hioyovK+cmzQN9nVL73qsbd0qLIQFp6sj9VCwATgx8kngei8dQKdPfN8WzXEJczLyZYo0ZjSLz+XwhpC2Is3Vl78rGRGrunRjk+sTttMbGwhOQRds1EgkBUG9aIJxlQlai3ruyUdq7slH60eqdrQvp9Y8PZ+V8YHwm0WwtrM9qXipk1WuVagt3bF/xRFp5b9CdlfMrIy4eN6+h3rTq0X+x2lXxvL1YY0kpc08FaPPckGWnbfgmw1PjvFK5w5ftGlIhayJ6Vf7NH69+iXQXDGeHrtIXXDjEfOFxPhq6yk9sL7PQN49ssKgzu11fJf1i3X6s2vl1YyIW4QPX5/Sl2S/9416O9ZzHEjawpWB97gf7+8jphNg25BS/6X4XsyX1rfl6czm1pjJMah2B6AQ9gXu037rBiHeU6HSMD1863FGiL9y06AXMQU7XQfF4HJ97FL8viNGiR2/IR6PVJOTX/ENc8w8xHYkyEZokGAgRmYok5OFYRF6HKQNLcq8VjUYZ9foZ9fqRJImNZXYOPvk9NApVuFBtWvniydfvRrM4TC0GORGRUnSQQgiUMQmbvnzJ4l8OcrqgW22p7Er1/KnyDUljR/GaeTpmjYFqU+mSkc2JSKm+cMPPv7YfxZxf5oXqLbxs31YzV++nW/aw2lKZGBdojfzy6eZcXM/Dknx6i4k47tBIQKVQtlt1BWlaZ7g77vUK0JQbik05O30I/wNbytLSTe9yZQAAAABJRU5ErkJggg==';
+// ---------- 티라노매스 마스코트 (연필 든 티라노, 벡터) ----------
+function tyrano(p,opt={}){const pose=opt.pose||'pencil',ring=opt.ring===true||pose==='swim',water=opt.water,jer=pose==='soccer'?(opt.jersey||'#ff5a5a'):null;
+ const G='#5cbf6a',GD='#47a85a',GL='#7fd58a',OR='#f7a03c',DK='#2d6b3a';
+ const tri=(x1,y1,x2,y2,x3,y3)=>`<path d="M${x1},${y1} L${x2},${y2} L${x3},${y3}Z" fill="${OR}" stroke="${OR}" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const RB=`<path d="M30,150 A64,20 0 0 1 158,150" fill="none" stroke="#c9d6e2" stroke-width="22"/><path d="M30,150 A64,20 0 0 1 158,150" fill="none" stroke="#ff6b6b" stroke-width="22" stroke-dasharray="26 24" stroke-dashoffset="8"/>`;
+ const RF=`<path d="M30,150 A64,20 0 0 0 158,150" fill="none" stroke="#e8eef4" stroke-width="22"/><path d="M30,150 A64,20 0 0 0 158,150" fill="none" stroke="#ff6b6b" stroke-width="22" stroke-dasharray="26 24" stroke-dashoffset="8"/>
+  <path d="M42,158 A54,14 0 0 0 92,168" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/>`;
+ const body=(fill,dx=0,dy=0)=>`<g transform="translate(${dx},${dy})" fill="${fill}">
+  <path d="M58,116 C42,114 28,112 12,106 C20,122 36,132 58,138Z"/>
+  <ellipse cx="92" cy="135" rx="42" ry="38"/>
+  <path d="M92,82 C88,52 108,38 140,38 L163,38 C177,38 185,48 185,61 L185,87 C185,102 173,111 158,111 L122,111 C104,111 95,100 92,82Z"/>
+  <rect x="66" y="152" width="22" height="26" rx="9"/><rect x="99" y="152" width="22" height="26" rx="9"/></g>`;
+const PEN=` <g transform="rotate(-33 144 120)"><rect x="139" y="98" width="10" height="34" rx="2" fill="#f5c242"/><rect x="144" y="98" width="5" height="34" fill="#e3a92a"/>
+  <rect x="139" y="93" width="10" height="7" rx="2.5" fill="#f4a0b0"/><rect x="139" y="99" width="10" height="2.5" fill="#c9cfd6"/>
+  <path d="M139,132 L149,132 L144,143Z" fill="#f6dfb8"/><path d="M142.3,139 L145.7,139 L144,143Z" fill="#3a3a44"/></g>
+ <ellipse cx="135" cy="121" rx="8" ry="6" fill="${G}"/><path d="M130,118 q6,-4 11,1" stroke="${GD}" stroke-width="2" fill="none"/>
+`;
+ const JER=jer?`<clipPath id="${p}jc"><ellipse cx="92" cy="135" rx="42" ry="38"/></clipPath><g clip-path="url(#${p}jc)"><rect x="40" y="96" width="110" height="56" fill="${jer}"/><rect x="82" y="96" width="7" height="56" fill="#fff" opacity=".85"/><rect x="118" y="96" width="7" height="56" fill="#fff" opacity=".85"/><rect x="40" y="150" width="110" height="30" fill="#1f2f6b"/><rect x="40" y="150" width="110" height="3" fill="#fff" opacity=".6"/><rect x="40" y="96" width="110" height="8" fill="#fff" opacity=".25"/></g><path d="M112,104 l8,10 l8,-10" stroke="#fff" stroke-width="4" fill="none"/><text x="103.5" y="140" font-size="22" stroke="#1f2f6b" stroke-width="3" paint-order="stroke" text-anchor="middle" fill="#fff" font-weight="900" style="font-family:Jua,sans-serif">10</text>`:'';
+ const GOG=pose==='swim'?`<path d="M93,54 C120,46 160,44 184,50" stroke="#2b6fd6" stroke-width="6" fill="none"/><circle cx="121" cy="48" r="10" fill="#7fe0ff" stroke="#2b6fd6" stroke-width="3.5"/><circle cx="147" cy="47" r="10" fill="#7fe0ff" stroke="#2b6fd6" stroke-width="3.5"/><path d="M131,48 h6" stroke="#2b6fd6" stroke-width="3.5"/><path d="M116,45 a5,5 0 0 1 6,-3 M142,44 a5,5 0 0 1 6,-3" stroke="#fff" stroke-width="2" fill="none"/>`:'';
+ return `<g stroke-linecap="round" stroke-linejoin="round">
+ ${ring?RB:''}
+ ${body('#d8efcf',3,4)}
+ ${tri(48,112,51,100,62,108)}${tri(60,96,65,84,76,93)}${tri(76,86,82,74,92,84)}
+ ${tri(100,42,106,29,114,40)}${tri(120,39,127,26,134,38)}
+ ${body(G)}
+ <rect x="66" y="160" width="22" height="18" rx="8" fill="${GD}"/><rect x="99" y="160" width="22" height="18" rx="8" fill="${GD}"/>
+ <ellipse cx="101" cy="135" rx="23" ry="28" fill="#eaf6c6"/>
+ <path d="M86,124 h28 M84,136 h32 M87,148 h26" stroke="#cfe5a8" stroke-width="2.6"/>
+ ${JER}
+ <circle cx="137" cy="65" r="13.5" fill="#fff" stroke="#3f9a52" stroke-width="2.2"/><circle cx="140" cy="67" r="7.5" fill="#2a3060"/><circle cx="143" cy="63.5" r="2.6" fill="#fff"/>
+ ${GOG}
+ <circle cx="172" cy="61" r="2.2" fill="${DK}"/>
+ <ellipse cx="157" cy="83" rx="8.5" ry="4.8" fill="#e8a3a0" opacity=".9"/>
+ <path d="M128,92 Q152,99 175,88" stroke="${DK}" stroke-width="3" fill="none"/>
+ <path d="M140,95 l2.5,5 l3,-4.6Z M158,94.2 l2.6,4.8 l2.8,-5Z" fill="#fff"/>
+ ${pose==='pencil'?PEN:`<path d="M124,124 C138,130 156,128 166,113" stroke="${GD}" stroke-width="15" fill="none"/><path d="M124,124 C138,130 156,128 166,113" stroke="${jer||G}" stroke-width="11" fill="none"/>
+  <circle cx="168" cy="110" r="8" fill="${G}" stroke="${GD}" stroke-width="2"/>${pose==='swim'?'<path d="M178,100 q5,-4 9,0 M180,112 q5,-2 8,2" stroke="#fff" stroke-width="2.5" fill="none"/>':'<path d="M176,98 l6,-6 M180,108 l8,-2 M170,96 l2,-8" stroke="#ffd23f" stroke-width="3"/>'}`}
+ ${water?`<ellipse cx="94" cy="156" rx="88" ry="15" fill="none" stroke="#fff" stroke-width="4" opacity=".75"/>`:''}
+ ${ring?RF:''}
+ </g>`;}
+const DINO_SVG='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 20 190 166">${tyrano('L')}</svg>`);
+
+// ================= 티라노매스 퍼즐존 공통 틀 =================
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>Math.floor(rnd(a,b+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+const TEST=/[?&]test/.test(location.search);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+document.querySelectorAll('img.dino').forEach(i=>i.src=DINO_SVG);
+document.body.insertAdjacentHTML('beforeend','<div class="toast" id="toast"></div>');
+let cfg={},CFG_KEY='';
+function loadCfg(key,def){CFG_KEY=key;cfg=JSON.parse(JSON.stringify(def));try{const o=JSON.parse(localStorage.getItem(key)||'null');if(o)for(const k in def){if(o[k]!==undefined&&typeof o[k]===typeof def[k])cfg[k]=(typeof def[k]==='object'&&!Array.isArray(def[k]))?{...def[k],...o[k]}:o[k];}}catch(e){}}
+const save=()=>{try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg));}catch(e){}};
+// 세그먼트 버튼
+const SEGS=[];
+function bindSeg(id,key,opt={}){SEGS.push([id,key]);document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{const v=b.dataset.v;cfg[key]=typeof cfg[key]==='number'?+v:v;save();syncSegs();opt.after&&opt.after();});}
+function syncSegs(){for(const [id,key] of SEGS)document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',b.dataset.v===String(cfg[key])));GAME.sync&&GAME.sync();}
+// 소리
+let actx=null;const AC=()=>{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();return actx;};
+function beep(f,d,type='sine',v=.1,when=0,f2){if(!cfg.sound||TEST)return;try{const a=AC();const t=a.currentTime+when,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+  if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02);}catch(e){}}
+const SFX={click:()=>beep(600,.05,'triangle',.06),ok:(n=0)=>beep(523+n*40,.1,'triangle',.09,0,700+n*40),bad:()=>beep(180,.16,'sawtooth',.06,0,120),pop:(n=0)=>beep(500+n*60,.08,'triangle',.08,0,800+n*60),
+  slide:()=>beep(300,.08,'sine',.05,0,180),hint:()=>beep(880,.12,'sine',.07,0,1200),undo:()=>beep(700,.1,'sine',.06,0,400),
+  win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>beep(f,.2,'triangle',.11,i*.1)),lose:()=>[440,370,311,262].forEach((f,i)=>beep(f,.2,'sawtooth',.06,i*.13)),
+  star:()=>[784,1047,1319].forEach((f,i)=>beep(f,.14,'triangle',.09,i*.06))};
+const resume=()=>{try{AC().resume&&actx.resume();}catch(e){}};
+// 알림
+function toast(big,small,ms=1300){const t=$('toast');t.innerHTML=big+(small?`<small>${small}</small>`:'');t.classList.remove('show');void t.offsetWidth;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),TEST?60:ms);}
+function say(t){const b=$('bubble');if(!b)return;b.innerHTML=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
+function confetti(cols=['#ff6b8b','#ffd23a','#5fd068','#4fb6ff','#a974ff','#ff9b3d']){if(TEST)return;
+  for(let i=0;i<70;i++){const c=document.createElement('i');c.className='conf';c.style.left=rnd(2,98)+'vw';c.style.background=pick(cols);
+    c.style.setProperty('--fy',innerHeight*rnd(.8,1.1)+'px');c.style.animationDelay=rnd(0,.5)+'s';c.style.borderRadius=Math.random()<.4?'50%':'2px';document.body.appendChild(c);setTimeout(()=>c.remove(),2300);}}
+// 화면 전환
+let playing=false;
+function showGame(){$('lobby').classList.add('hide');$('game').classList.remove('hide');$('resultOv').classList.add('hide');$('homeOv').classList.add('hide');playing=true;requestAnimationFrame(()=>GAME.layout&&GAME.layout());}
+function showLobby(){playing=false;GAME.stop&&GAME.stop();['game','resultOv','homeOv'].forEach(id=>$(id).classList.add('hide'));$('lobby').classList.remove('hide');syncSegs();}
+// 결과 창: {icon,title,stars,info,next:[label,fn],again:[label,fn]}
+function result(o){$('resIcon').innerHTML=o.icon||'';$('resTitle').textContent=o.title||'';$('resStars').textContent=o.stars==null?'':'⭐'.repeat(o.stars)+'☆'.repeat(3-o.stars);$('resStars').classList.toggle('hide',o.stars==null);
+  $('resInfo').innerHTML=o.info||'';const nb=$('nextBtn'),ab=$('againBtn');nb.classList.toggle('hide',!o.next);if(o.next){nb.textContent=o.next[0];nb.onclick=()=>{$('resultOv').classList.add('hide');o.next[1]();};}
+  ab.textContent=(o.again||['↺ 다시'])[0];ab.onclick=()=>{$('resultOv').classList.add('hide');(o.again?o.again[1]:GAME.restart)();};
+  setTimeout(()=>$('resultOv').classList.remove('hide'),TEST?20:(o.delay??900));}
+$('resClose').onclick=()=>$('resultOv').classList.add('hide');
+function setGuide(open){$('guide').classList.toggle('min',!open);$('helpBtn').classList.toggle('on',open);$('guideTxt').innerHTML=(GAME.guide||[]).map(t=>`<span>${t}</span>`).join('');if(playing)requestAnimationFrame(()=>GAME.layout&&GAME.layout());}
+function setPort(){const m=$('mainArea');if(!m)return false;const r=m.getBoundingClientRect();const p=r.height>r.width*.95;m.classList.toggle('port',p);return p;}
+function bootShell(){
+  $('helpBtn').onclick=()=>setGuide($('guide').classList.contains('min'));$('guideBtn').onclick=()=>setGuide(false);
+  $('startBtn').onclick=()=>{resume();GAME.start();};$('setBtn').onclick=showLobby;
+  $('homeBtn').onclick=()=>{if(!playing)return;if(GAME.busy&&!GAME.busy()){showLobby();return;}$('homeOv').classList.remove('hide');};
+  $('homeYes').onclick=showLobby;$('homeNo').onclick=()=>$('homeOv').classList.add('hide');
+  const syncSound=()=>{$('soundBtn').innerHTML=(cfg.sound?'🔊':'🔇')+'<small>소리</small>';};$('soundBtn').onclick=()=>{cfg.sound=!cfg.sound;syncSound();save();};syncSound();
+  const root=document.documentElement,fsOK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+  document.querySelectorAll('.fsBtn').forEach(b=>{if(!fsOK){b.style.display='none';return;}
+    b.onclick=()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else (root.requestFullscreen||root.webkitRequestFullscreen).call(root);}catch(e){}};});
+  try{if(window.top===window)$('zoneBtn').hidden=false;}catch(e){}
+  let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(playing&&GAME.layout)GAME.layout();},80);});
+  document.addEventListener('contextmenu',e=>{if(e.target.tagName!=='INPUT')e.preventDefault();});
+  GAME.lobby&&GAME.lobby();syncSegs();}
+function postDone(type,detail){try{if(window.parent!==window)window.parent.postMessage({type:'tyranomath:'+type,...detail},'*');}catch(e){}}
+
+// ================= 티라노 사활 퍼즐 =================
+// ---------- 사활 엔진 (수읽기로 정답 확인) ----------
+// 사활 엔진: N×N 판, 1=흑 2=백
+const N=9,NN=N*N;const NB=[];for(let i=0;i<NN;i++){const x=i%N,y=(i/N)|0,a=[];if(x>0)a.push(i-1);if(x<N-1)a.push(i+1);if(y>0)a.push(i-N);if(y<N-1)a.push(i+N);NB.push(a);}
+const MK=new Int32Array(NN);let GEN=1;
+function group(b,i){const c=b[i],st=[i],libs=[];GEN++;MK[i]=GEN;const lm=GEN+0.5;const seenL=new Set();
+  for(let k=0;k<st.length;k++)for(const j of NB[st[k]]){if(b[j]===0){if(!seenL.has(j)){seenL.add(j);libs.push(j);}}else if(b[j]===c&&MK[j]!==GEN){MK[j]=GEN;st.push(j);}}return {st,libs};}
+function play(b,i,c,ko){if(b[i]!==0||i===ko)return null;const nb=b.slice();nb[i]=c;const o=3-c,caps=[];
+  for(const j of NB[i])if(nb[j]===o){const g=group(nb,j);if(!g.libs.length)for(const s of g.st)if(nb[s]){nb[s]=0;caps.push(s);}}
+  const me=group(nb,i);if(!me.libs.length)return null;let nk=-1;if(caps.length===1&&me.st.length===1&&me.libs.length===1)nk=caps[0];return {b:nb,caps,ko:nk};}
+// 벤슨 알고리즘: c 색 돌 중 무조건 사는 돌
+function benson(b,c){const chains=[],cid=new Int32Array(NN).fill(-1);for(let i=0;i<NN;i++)if(b[i]===c&&cid[i]<0){const g=group(b,i);g.st.forEach(s=>cid[s]=chains.length);chains.push({st:g.st,libs:new Set(g.libs),alive:true});}
+  const rid=new Int32Array(NN).fill(-1),regs=[];for(let i=0;i<NN;i++)if(b[i]!==c&&rid[i]<0){const q=[i];rid[i]=regs.length;const pts=[];for(let k=0;k<q.length;k++){pts.push(q[k]);for(const j of NB[q[k]])if(b[j]!==c&&rid[j]<0){rid[j]=regs.length;q.push(j);}}
+    const adjC=new Set();for(const p of pts)for(const j of NB[p])if(b[j]===c)adjC.add(cid[j]);regs.push({pts,adjC,alive:true});}
+  let changed=true;while(changed){changed=false;
+    for(const ch of chains){if(!ch.alive)continue;let v=0;for(const r of regs){if(!r.alive||!r.adjC.has(chains.indexOf(ch)))continue;if(r.pts.every(p=>b[p]!==0||ch.libs.has(p)))v++;}if(v<2){ch.alive=false;changed=true;}}
+    for(const r of regs){if(!r.alive)continue;for(const k of r.adjC)if(!chains[k].alive){r.alive=false;changed=true;break;}}}
+  const alive=new Uint8Array(NN);chains.forEach(ch=>{if(ch.alive)ch.st.forEach(s=>alive[s]=1);});return alive;}
+// 풀이: 공격(att)이 목표 돌을 따내면 공격 승. 수비가 무조건 살면 수비 승.
+function makeSolver(P,noKo){const {att,def,target,region}=P;const memo=new Map();
+  function key(b,tm,ko){return b.join('')+tm+ko;}
+  function attWin(b,tm,ko,d,passed){for(const t of target)if(b[t]!==def)return true;
+    const al=benson(b,def);if(al[target[0]])return false;if(d<=0)return false;
+    const k=key(b,tm,ko)+(passed?'p':'');const m=memo.get(k);if(m!==undefined&&m.d>=d)return m.v;if(m!==undefined&&m.v===true)return true;
+    let v;if(tm===att){v=false;for(const i of region){const r=play(b,i,att,ko);if(r&&!(noKo&&r.ko>=0)&&attWin(r.b,def,r.ko,d-1,false)){v=true;break;}}}
+    else{v=true;let any=false;for(const i of region){const r=play(b,i,def,ko);if(!r||(noKo&&r.ko>=0))continue;any=true;if(!attWin(r.b,att,r.ko,d-1,false)){v=false;break;}}
+      if(v&&!passed){if(!attWin(b,att,-1,d-1,true))v=false;}}
+    memo.set(k,{v,d});return v;}
+  return {attWin,memo};}
+
+
+const PROBS=[{"kind":"kill","name":"굽은 3","where":"귀","tag":"+흑","level":0,"b":"000000000000000000000000000000000000000000000111000000221100000122100000002100000","t":[54,55,64,65,74],"r":[72,73],"ans":[73],"depth":2},{"kind":"kill","name":"굽은 3","where":"귀","tag":"+흑","level":0,"b":"000000000000000000000000000000000000000000000111000000221100000022100000012100000","t":[54,55,64,65,74],"r":[63,72],"ans":[63],"depth":2},{"kind":"kill","name":"일자 3","where":"귀","tag":"","level":0,"b":"000000000000000000000000000000000000000000000000000000111110000222210000000210000","t":[63,64,65,66,75],"r":[72,73,74],"ans":[73],"depth":7},{"kind":"kill","name":"일자 3","where":"귀","tag":"","level":0,"b":"000000000000000000000000000000000000111000000221000000021000000021000000021000000","t":[45,46,55,64,73],"r":[54,63,72],"ans":[63],"depth":7},{"kind":"kill","name":"굽은 3","where":"귀","tag":"","level":0,"b":"000000000000000000000000000000000000000000000111100000222100000002100000022100000","t":[54,55,73,56,65,74],"r":[63,72,64],"ans":[63],"depth":7},{"kind":"kill","name":"굽은 3","where":"귀","tag":"","level":0,"b":"000000000000000000000000000000000000000000000111000000221100000022100000002100000","t":[54,55,64,65,74],"r":[63,72,73],"ans":[72],"depth":7},{"kind":"kill","name":"일자 3","where":"변","tag":"","level":0,"b":"000000000000000000000000000000000000000000000000000000111111100122222100120002100","t":[64,65,66,73,67,68,77],"r":[74,75,76],"ans":[75],"depth":7},{"kind":"kill","name":"일자 3","where":"변","tag":"","level":0,"b":"000000000000000000000000000000000000111110000122210000120210000120210000120210000","t":[46,47,48,55,57,64,66,73,75],"r":[56,65,74],"ans":[65],"depth":7},{"kind":"kill","name":"굽은 3","where":"변","tag":"","level":0,"b":"000000000000000000000000000000000000000000000111111000122221000120021000122021000","t":[55,56,57,64,73,74,58,67,76],"r":[65,66,75],"ans":[66],"depth":7},{"kind":"kill","name":"굽은 3","where":"변","tag":"","level":0,"b":"000000000000000000000000000000000000000000000111111000122221000120021000120221000","t":[55,56,57,64,73,75,58,67,76],"r":[65,74,66],"ans":[65],"depth":7},{"kind":"kill","name":"네모 4","where":"귀","tag":"+흑","level":0,"b":"000000000000000000000000000000000000000000000111100000222100000102100000002100000","t":[54,55,56,65,74],"r":[72,64,73],"ans":[64,73],"depth":3},{"kind":"kill","name":"네모 4","where":"귀","tag":"+흑","level":0,"b":"000000000000000000000000000000000000000000000111100000222100000012100000002100000","t":[54,55,56,65,74],"r":[63,72,73],"ans":[63,73],"depth":3},{"kind":"kill","name":"굽은 3","where":"귀","tag":"+공배","level":0,"b":"000000000000000000000000000000000000000000000111000000220100000022100000002100000","t":[54,55,64,65,74],"r":[63,72,73,56],"ans":[72],"depth":8},{"kind":"kill","name":"일자 3","where":"변","tag":"+공배","level":0,"b":"000000000000000000000000000000000000000000000000000000111111100122222100020002100","t":[64,65,66,73,67,68,77],"r":[74,75,76,72],"ans":[75],"depth":8},{"kind":"kill","name":"일자 3","where":"변","tag":"+공배","level":0,"b":"000000000000000000000000000000000000111110000122210000120210000120210000020210000","t":[46,47,48,55,57,64,66,73,75],"r":[56,65,74,72],"ans":[65],"depth":8},{"kind":"kill","name":"굽은 3","where":"변","tag":"+공배","level":0,"b":"000000000000000000000000000000000000000000000111111000122221000120021000022021000","t":[55,56,57,64,73,74,58,67,76],"r":[65,66,75,72],"ans":[66],"depth":8},{"kind":"kill","name":"굽은 3","where":"변","tag":"+공배","level":0,"b":"000000000000000000000000000000000000000000000111111000122221000120021000020221000","t":[55,56,57,64,73,75,58,67,76],"r":[65,74,66,72],"ans":[65],"depth":8},{"kind":"kill","name":"삿갓 4","where":"귀","tag":"","level":0,"b":"000000000000000000000000000000000000111000000221100000022100000002100000022100000","t":[45,46,55,73,56,65,74],"r":[54,63,72,64],"ans":[63],"depth":10},{"kind":"kill","name":"삿갓 4","where":"귀","tag":"","level":0,"b":"000000000000000000000000000000000000000000000111100000222110000202210000000210000","t":[63,54,55,56,65,66,75],"r":[72,64,73,74],"ans":[73],"depth":10},{"kind":"kill","name":"일자 4","where":"귀","tag":"+백","level":0,"b":"000000000000000000000000000000000000000000000000000000111111000222221000200021000","t":[72,63,64,65,66,67,76],"r":[73,74,75],"ans":[74],"depth":7},{"kind":"kill","name":"일자 4","where":"귀","tag":"+백","level":0,"b":"000000000000000000000000000000000000000000000000000000111111000222221000000221000","t":[75,76,66,67,65,64,63],"r":[72,73,74],"ans":[73],"depth":7},{"kind":"kill","name":"굽은 4","where":"귀","tag":"+백","level":0,"b":"000000000000000000000000000000000000111100000222100000002100000022100000221100000","t":[72,73,64,65,56,47,46,45],"r":[54,63,55],"ans":[54],"depth":7},{"kind":"kill","name":"굽은 4","where":"귀","tag":"+백","level":0,"b":"000000000000000000000000000000000000111100000222100000022100000022100000021100000","t":[55,56,46,64,47,65,45,73],"r":[54,63,72],"ans":[63],"depth":7},{"kind":"kill","name":"삿갓 4","where":"귀","tag":"+백","level":1,"b":"000000000000000000000000000000000000111000000221100000222100000002100000022100000","t":[54,55,45,56,46,65,74,73],"r":[63,72,64],"ans":[63],"depth":7},{"kind":"kill","name":"삿갓 4","where":"귀","tag":"+백","level":1,"b":"000000000000000000000000000000000000111000000221100000022100000002100000222100000","t":[72,73,74,65,56,55,46,45],"r":[54,63,64],"ans":[63],"depth":7},{"kind":"kill","name":"네모 4","where":"귀","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000111100000222100000022100000002100000","t":[64,65,55,56,74,54],"r":[63,72,73],"ans":[72],"depth":7},{"kind":"kill","name":"구부러진 4","where":"귀","tag":"+백","level":1,"b":"000000000000000000000000000000000000111100000222100000202100000002100000222100000","t":[72,73,74,65,56,47,46,45,54],"r":[63,55,64],"ans":[64],"depth":7},{"kind":"kill","name":"구부러진 4","where":"귀","tag":"+백","level":1,"b":"000000000000000000000000000000000000111100000222100000222100000002100000022100000","t":[55,54,56,46,45,47,65,74,73],"r":[63,72,64],"ans":[63],"depth":7},{"kind":"kill","name":"삿갓 4","where":"변","tag":"","level":1,"b":"000000000000000000000000000000000000000000000111111100122222100120002100122022100","t":[55,56,57,64,73,74,58,76,59,68,77],"r":[65,66,75,67],"ans":[66],"depth":10},{"kind":"kill","name":"삿갓 4","where":"변","tag":"","level":1,"b":"000000000000000000000000000000000000111110000122211000120221000120021000120221000","t":[46,47,48,55,57,64,73,75,58,67,76],"r":[56,65,74,66],"ans":[65],"depth":10},{"kind":"kill","name":"오궁도화 5","where":"귀","tag":"+흑","level":1,"b":"000000000000000000000000000000000000111000000221100000022100000012100000002100000","t":[45,46,55,56,65,74],"r":[54,63,72,73],"ans":[73],"depth":3},{"kind":"kill","name":"오궁도화 5","where":"귀","tag":"+흑","level":1,"b":"000000000000000000000000000000000000000000000111100000222110000012210000000210000","t":[54,55,56,65,66,75],"r":[63,72,73,74],"ans":[63],"depth":3},{"kind":"kill","name":"일자 4","where":"변","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000000000000111111110122222210122000210","t":[74,73,65,64,66,67,68,69,78],"r":[75,76,77],"ans":[76],"depth":7},{"kind":"kill","name":"일자 4","where":"변","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000000000000111111110122222210120002210","t":[77,78,68,69,67,66,65,64,73],"r":[74,75,76],"ans":[75],"depth":7},{"kind":"kill","name":"굽은 4","where":"변","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000111111100122222100122002100122202100","t":[65,64,56,74,55,73,57,75,58,59,68,77],"r":[66,67,76],"ans":[67],"depth":7},{"kind":"kill","name":"굽은 4","where":"변","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000111111100122222100120002100122222100","t":[76,75,77,74,68,73,59,64,58,55,57,56],"r":[65,66,67],"ans":[66],"depth":7},{"kind":"kill","name":"삿갓 4","where":"변","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000111111100122222100122002100122022100","t":[65,64,56,74,55,73,57,58,59,68,77,76],"r":[66,75,67],"ans":[66],"depth":7},{"kind":"kill","name":"삿갓 4","where":"변","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000111111100122222100120022100122022100","t":[67,68,58,76,59,77,57,56,55,64,73,74],"r":[65,66,75],"ans":[66],"depth":7},{"kind":"kill","name":"네모 4","where":"변","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000111111000122221000122021000120021000","t":[65,64,56,55,73,57,58,67,76],"r":[74,66,75],"ans":[75],"depth":7},{"kind":"kill","name":"네모 4","where":"변","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000111111000122221000120221000120021000","t":[66,67,57,58,76,56,55,64,73],"r":[65,74,75],"ans":[74],"depth":7},{"kind":"kill","name":"구부러진 4","where":"변","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000111111000122221100122022100122002100","t":[65,64,56,74,55,73,57,58,67,68,77],"r":[66,75,76],"ans":[75],"depth":7},{"kind":"kill","name":"구부러진 4","where":"변","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000111111000122221100120022100122022100","t":[76,77,67,68,58,57,56,55,64,73,74],"r":[65,66,75],"ans":[66],"depth":7},{"kind":"kill","name":"네모 4","where":"귀","tag":"+공배","level":1,"b":"000000000000000000000000000000000000000000000011100000222100000002100000002100000","t":[54,55,56,65,74],"r":[63,72,64,73,45],"ans":[45],"depth":9},{"kind":"kill","name":"네모 4","where":"귀","tag":"+공배","level":1,"b":"000000000000000000000000000000000000000000000101100000222100000002100000002100000","t":[54,55,56,65,74],"r":[63,72,64,73,46],"ans":[46],"depth":9},{"kind":"kill","name":"네모 4","where":"변","tag":"+공배","level":1,"b":"000000000000000000000000000000000000000000000101111000122221000120021000120021000","t":[55,56,57,64,73,58,67,76],"r":[65,74,66,75,46],"ans":[46],"depth":9},{"kind":"kill","name":"네모 4","where":"변","tag":"+공배","level":2,"b":"000000000000000000000000000000000000000000000110111000122221000120021000120021000","t":[55,56,57,64,73,58,67,76],"r":[65,74,66,75,47],"ans":[47],"depth":9},{"kind":"kill","name":"삿갓 4","where":"귀","tag":"+공배","level":2,"b":"000000000000000000000000000000000000111000000220100000022100000002100000022100000","t":[45,46,55,73,56,65,74],"r":[54,63,72,64,47],"ans":[63],"depth":13},{"kind":"kill","name":"삿갓 4","where":"귀","tag":"+공배","level":2,"b":"000000000000000000000000000000000000000000000111100000222010000202210000000210000","t":[63,54,55,56,65,66,75],"r":[72,64,73,74,57],"ans":[73],"depth":13},{"kind":"kill","name":"삿갓 4","where":"변","tag":"+공배","level":2,"b":"000000000000000000000000000000000000000000000111111100122222100120002100022022100","t":[55,56,57,64,73,74,58,76,59,68,77],"r":[65,66,75,67,72],"ans":[66],"depth":13},{"kind":"kill","name":"삿갓 4","where":"변","tag":"+공배","level":2,"b":"000000000000000000000000000000000000111110000122201000120221000120021000120221000","t":[46,47,48,55,57,64,73,75,58,67,76],"r":[56,65,74,66,49],"ans":[65],"depth":13},{"kind":"kill","name":"유가 6","where":"귀","tag":"+흑","level":2,"b":"000000000000000000000000000000000000000000000111110000222210000100210000000210000","t":[54,55,56,57,66,75],"r":[72,64,73,65,74],"ans":[64],"depth":5},{"kind":"kill","name":"유가 6","where":"귀","tag":"+흑","level":2,"b":"000000000000000000000000000000000000000000000111110000222210000010210000000210000","t":[54,55,56,57,66,75],"r":[63,72,73,65,74],"ans":[63],"depth":5},{"kind":"kill","name":"오궁도화 5","where":"귀","tag":"","level":2,"b":"000000000000000000000000000000000000000000000111110000222210000000210000002210000","t":[54,55,56,74,57,66,75],"r":[63,72,64,73,65],"ans":[64],"depth":13},{"kind":"kill","name":"오궁도화 5","where":"귀","tag":"","level":2,"b":"000000000000000000000000000000000000111000000221100000022100000002100000002100000","t":[45,46,55,56,65,74],"r":[54,63,72,64,73],"ans":[63],"depth":13},{"kind":"kill","name":"오궁도화 5","where":"귀","tag":"+백","level":2,"b":"000000000000000000000000000000000000000000000111110000222210000202210000000210000","t":[65,66,56,57,75,55,54,63],"r":[72,64,73,74],"ans":[73],"depth":10},{"kind":"kill","name":"오궁도화 5","where":"귀","tag":"+백","level":2,"b":"000000000000000000000000000000000000111100000222100000022100000002100000022100000","t":[55,56,46,47,65,45,74,73],"r":[54,63,72,64],"ans":[63],"depth":10},{"kind":"kill","name":"T자 5","where":"귀","tag":"+백","level":2,"b":"000000000000000000000000000111000000221000000221100000022100000002100000022100000","t":[45,46,36,37,55,56,65,74,73],"r":[54,63,72,64],"ans":[63],"depth":10},{"kind":"kill","name":"T자 5","where":"귀","tag":"+백","level":2,"b":"000000000000000000000000000000000000000000000111110000122211000220221000200021000","t":[72,63,64,55,56,57,66,67,76],"r":[73,65,74,75],"ans":[74],"depth":10},{"kind":"kill","name":"매화 5","where":"변","tag":"","level":2,"b":"000000000000000000000000000000000000011111000112221100122022100120002100122022100","t":[55,56,64,73,74,47,48,49,58,76,59,68,77],"r":[65,57,66,75,67],"ans":[66],"depth":13},{"kind":"kill","name":"오궁도화 5","where":"변","tag":"","level":2,"b":"000000000000000000000000000000000000000000000111111100122222100120002100120022100","t":[55,56,57,64,73,58,76,59,68,77],"r":[65,74,66,75,67],"ans":[66],"depth":13},{"kind":"kill","name":"오궁도화 5","where":"변","tag":"","level":2,"b":"000000000000000000000000000000000000111110000122211000120221000120021000120021000","t":[46,47,48,55,57,64,73,58,67,76],"r":[56,65,74,66,75],"ans":[65],"depth":13},{"kind":"kill","name":"매화 5","where":"변","tag":"+백","level":2,"b":"000000000000000000000000000000000000011111000112221100122022100122002100122022100","t":[65,64,56,74,55,73,47,48,49,58,59,68,77,76],"r":[57,66,75,67],"ans":[66],"depth":10},{"kind":"kill","name":"매화 5","where":"변","tag":"+백","level":2,"b":"000000000000000000000000000000000000011111000112221100122222100120002100122022100","t":[57,56,58,48,55,47,59,49,64,68,73,77,74,76],"r":[65,66,75,67],"ans":[66],"depth":10},{"kind":"kill","name":"오궁도화 5","where":"변","tag":"+백","level":2,"b":"000000000000000000000000000000000000000000000011111100112222100122022100120002100","t":[67,68,58,59,77,57,56,65,64,73],"r":[74,66,75,76],"ans":[75],"depth":10},{"kind":"kill","name":"오궁도화 5","where":"변","tag":"+백","level":2,"b":"000000000000000000000000000000000000111111000122221000122021000120021000122021000","t":[56,55,47,46,64,48,73,49,74,58,67,76],"r":[65,57,66,75],"ans":[66],"depth":10},{"kind":"kill","name":"T자 5","where":"변","tag":"+백","level":2,"b":"000000000000000000000000000000000000000000000111111110122222210120002210122022210","t":[68,69,59,77,60,78,58,76,57,56,55,64,73,74],"r":[65,66,75,67],"ans":[66],"depth":10},{"kind":"kill","name":"T자 5","where":"변","tag":"+백","level":2,"b":"000000000000000000000000000111110000122210000122211000120221000120021000120221000","t":[47,46,48,38,37,55,39,57,64,58,73,67,76,75],"r":[56,65,74,66],"ans":[65],"depth":10},{"kind":"kill","name":"오궁도화 5","where":"귀","tag":"+공배","level":2,"b":"000000000000000000000000000000000000111000000220100000022100000002100000002100000","t":[45,46,55,56,65,74],"r":[54,63,72,64,73,47],"ans":[63],"depth":12},{"kind":"kill","name":"오궁도화 5","where":"귀","tag":"+공배","level":3,"b":"000000000000000000000000000000000000000000000111100000222010000002210000000210000","t":[54,55,56,65,66,75],"r":[63,72,64,73,74,57],"ans":[73],"depth":12},{"kind":"kill","name":"유가 6","where":"귀","tag":"","level":3,"b":"000000000000000000000000000000000000111100000222100000002100000002100000002100000","t":[45,46,47,56,65,74],"r":[54,63,72,55,64,73],"ans":[63,64],"depth":14},{"kind":"kill","name":"유가 6","where":"귀","tag":"","level":3,"b":"000000000000000000000000000000000000000000000111110000222210000000210000000210000","t":[54,55,56,57,66,75],"r":[63,72,64,73,65,74],"ans":[64,73],"depth":15},{"kind":"kill","name":"매화 6","where":"귀","tag":"","level":3,"b":"000000000000000000000000000000000000111100000222110000202210000000210000002210000","t":[54,45,46,47,56,74,57,66,75],"r":[63,72,55,64,73,65],"ans":[64],"depth":15},{"kind":"kill","name":"매화 5","where":"변","tag":"+공배","level":3,"b":"000000000000000000000000000000000000011111000102221100122022100120002100122022100","t":[55,56,64,73,74,47,48,49,58,76,59,68,77],"r":[65,57,66,75,67,46],"ans":[66],"depth":16},{"kind":"kill","name":"매화 5","where":"변","tag":"+공배","level":3,"b":"000000000000000000000000000000000000011111000112220100122022100120002100122022100","t":[55,56,64,73,74,47,48,49,58,76,59,68,77],"r":[65,57,66,75,67,50],"ans":[66],"depth":16},{"kind":"kill","name":"오궁도화 5","where":"변","tag":"+공배","level":3,"b":"000000000000000000000000000000000000000000000111111100122222100120002100020022100","t":[55,56,57,64,73,58,76,59,68,77],"r":[65,74,66,75,67,72],"ans":[66],"depth":16},{"kind":"kill","name":"오궁도화 5","where":"변","tag":"+공배","level":3,"b":"000000000000000000000000000000000000111110000122201000120221000120021000120021000","t":[46,47,48,55,57,64,73,58,67,76],"r":[56,65,74,66,75,49],"ans":[65],"depth":16},{"kind":"kill","name":"매화 6","where":"변","tag":"","level":3,"b":"000000000000000000000000000000000000011111000112221100122022100120002100122002100","t":[55,56,64,73,74,47,48,49,58,59,68,77],"r":[65,57,66,75,67,76],"ans":[66],"depth":15},{"kind":"kill","name":"매화 6","where":"변","tag":"","level":3,"b":"000000000000000000000000000000000000011111100112222100122002100120002100122022100","t":[55,56,64,73,74,47,48,49,76,50,59,68,77],"r":[65,57,66,75,58,67],"ans":[66],"depth":15},{"kind":"kill","name":"매화 6","where":"귀","tag":"+백","level":3,"b":"000000000000000000000000000000000000111100000222110000222210000000210000002210000","t":[55,54,56,46,45,57,47,66,75,74],"r":[63,72,64,73,65],"ans":[64],"depth":13},{"kind":"kill","name":"매화 6","where":"귀","tag":"+백","level":3,"b":"000000000000000000000000000000000000111100000222110000202210000002210000002210000","t":[65,66,56,74,57,75,47,46,45,54],"r":[63,72,55,64,73],"ans":[64],"depth":13},{"kind":"kill","name":"유가 6","where":"귀","tag":"+백","level":3,"b":"000000000000000000000000000000000000000000000111110000222210000002210000000210000","t":[65,66,56,57,75,55,54],"r":[63,72,64,73,74],"ans":[73],"depth":13},{"kind":"kill","name":"유가 6","where":"귀","tag":"+백","level":3,"b":"000000000000000000000000000000000000111100000222100000022100000002100000002100000","t":[55,56,46,47,65,45,74],"r":[54,63,72,64,73],"ans":[63],"depth":13},{"kind":"kill","name":"굽은 6","where":"귀","tag":"+백","level":3,"b":"000000000000000000000000000000000000000000000111111000222221000000221000002221000","t":[66,67,57,75,58,76,56,74,55,54],"r":[63,72,64,73,65],"ans":[64],"depth":13},{"kind":"kill","name":"굽은 6","where":"귀","tag":"+백","level":3,"b":"000000000000000000000000000111000000221000000221100000022100000002100000002100000","t":[45,46,36,37,55,56,65,74],"r":[54,63,72,64,73],"ans":[63],"depth":13},{"kind":"kill","name":"매화 6","where":"변","tag":"+백","level":3,"b":"000000000000000000000000000000000000011111000112221100122022100122002100122002100","t":[65,64,56,74,55,73,47,48,49,58,59,68,77],"r":[57,66,75,67,76],"ans":[66],"depth":13},{"kind":"kill","name":"매화 6","where":"변","tag":"+백","level":3,"b":"000000000000000000000000000000000000011111000112221100122222100120002100122002100","t":[57,56,58,48,55,47,59,49,64,68,73,77,74],"r":[65,66,75,67,76],"ans":[66],"depth":13},{"kind":"kill","name":"유가 6","where":"변","tag":"+백","level":3,"b":"000000000000000000000000000000000000000000000111111100122222100122002100120002100","t":[65,64,56,55,73,57,58,59,68,77],"r":[74,66,75,67,76],"ans":[75],"depth":13},{"kind":"kill","name":"유가 6","where":"변","tag":"+백","level":3,"b":"000000000000000000000000000000000000000000000111111100122222100120022100120002100","t":[67,68,58,59,77,57,56,55,64,73],"r":[65,74,66,75,76],"ans":[75],"depth":13},{"kind":"kill","name":"굽은 6","where":"변","tag":"+백","level":3,"b":"000000000000000000000000000000000000000000000111111110122222210120002210120022210","t":[68,69,59,77,60,78,58,76,57,56,55,64,73],"r":[65,74,66,75,67],"ans":[66],"depth":13},{"kind":"kill","name":"굽은 6","where":"변","tag":"+백","level":3,"b":"000000000000000000000000000111110000122210000122211000120221000120021000120021000","t":[47,46,48,38,37,55,39,57,64,58,73,67,76],"r":[56,65,74,66,75],"ans":[65],"depth":13},{"kind":"live","name":"굽은 3","where":"귀","tag":"+흑","level":0,"b":"000000000000000000000000000000000000000000000222000000112200000211200000001200000","t":[54,55,64,65,74],"r":[72,73],"ans":[72],"depth":2},{"kind":"live","name":"굽은 3","where":"귀","tag":"+흑","level":0,"b":"000000000000000000000000000000000000000000000222000000112200000011200000021200000","t":[54,55,64,65,74],"r":[63,72],"ans":[72],"depth":2},{"kind":"live","name":"일자 3","where":"귀","tag":"","level":0,"b":"000000000000000000000000000000000000000000000000000000222220000111120000000120000","t":[63,64,65,66,75],"r":[72,73,74],"ans":[73],"depth":7},{"kind":"live","name":"일자 3","where":"귀","tag":"","level":0,"b":"000000000000000000000000000000000000222000000112000000012000000012000000012000000","t":[45,46,55,64,73],"r":[54,63,72],"ans":[63],"depth":7},{"kind":"live","name":"굽은 3","where":"귀","tag":"","level":0,"b":"000000000000000000000000000000000000000000000222200000111200000001200000011200000","t":[54,55,73,56,65,74],"r":[63,72,64],"ans":[63],"depth":7},{"kind":"live","name":"굽은 3","where":"귀","tag":"","level":0,"b":"000000000000000000000000000000000000000000000222000000112200000011200000001200000","t":[54,55,64,65,74],"r":[63,72,73],"ans":[72],"depth":7},{"kind":"live","name":"일자 3","where":"변","tag":"","level":0,"b":"000000000000000000000000000000000000000000000000000000222222200211111200210001200","t":[64,65,66,73,67,68,77],"r":[74,75,76],"ans":[75],"depth":7},{"kind":"live","name":"일자 3","where":"변","tag":"","level":0,"b":"000000000000000000000000000000000000222220000211120000210120000210120000210120000","t":[46,47,48,55,57,64,66,73,75],"r":[56,65,74],"ans":[65],"depth":7},{"kind":"live","name":"굽은 3","where":"변","tag":"","level":0,"b":"000000000000000000000000000000000000000000000222222000211112000210012000211012000","t":[55,56,57,64,73,74,58,67,76],"r":[65,66,75],"ans":[66],"depth":7},{"kind":"live","name":"굽은 3","where":"변","tag":"","level":0,"b":"000000000000000000000000000000000000000000000222222000211112000210012000210112000","t":[55,56,57,64,73,75,58,67,76],"r":[65,74,66],"ans":[65],"depth":7},{"kind":"live","name":"네모 4","where":"귀","tag":"+흑","level":0,"b":"000000000000000000000000000000000000000000000222200000111200000201200000001200000","t":[54,55,56,65,74],"r":[72,64,73],"ans":[73],"depth":3},{"kind":"live","name":"네모 4","where":"귀","tag":"+흑","level":0,"b":"000000000000000000000000000000000000000000000222200000111200000001200000021200000","t":[54,55,56,65,74],"r":[63,72,64],"ans":[63],"depth":3},{"kind":"live","name":"굽은 3","where":"귀","tag":"+공배","level":0,"b":"000000000000000000000000000000000000000000000222000000110200000011200000001200000","t":[54,55,64,65,74],"r":[63,72,73,56],"ans":[72],"depth":8},{"kind":"live","name":"일자 3","where":"변","tag":"+공배","level":0,"b":"000000000000000000000000000000000000000000000000000000222222200211111200010001200","t":[64,65,66,73,67,68,77],"r":[74,75,76,72],"ans":[75],"depth":8},{"kind":"live","name":"일자 3","where":"변","tag":"+공배","level":0,"b":"000000000000000000000000000000000000222220000211120000210120000210120000010120000","t":[46,47,48,55,57,64,66,73,75],"r":[56,65,74,72],"ans":[65],"depth":8},{"kind":"live","name":"굽은 3","where":"변","tag":"+공배","level":0,"b":"000000000000000000000000000000000000000000000222222000211112000210012000011012000","t":[55,56,57,64,73,74,58,67,76],"r":[65,66,75,72],"ans":[66],"depth":8},{"kind":"live","name":"굽은 3","where":"변","tag":"+공배","level":0,"b":"000000000000000000000000000000000000000000000222222000211112000210012000010112000","t":[55,56,57,64,73,75,58,67,76],"r":[65,74,66,72],"ans":[65],"depth":8},{"kind":"live","name":"삿갓 4","where":"귀","tag":"","level":0,"b":"000000000000000000000000000000000000222000000112200000011200000001200000011200000","t":[45,46,55,73,56,65,74],"r":[54,63,72,64],"ans":[63],"depth":10},{"kind":"live","name":"삿갓 4","where":"귀","tag":"","level":0,"b":"000000000000000000000000000000000000000000000222200000111220000101120000000120000","t":[63,54,55,56,65,66,75],"r":[72,64,73,74],"ans":[73],"depth":10},{"kind":"live","name":"일자 4","where":"귀","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000000000000222222000111112000100012000","t":[72,63,64,65,66,67,76],"r":[73,74,75],"ans":[74],"depth":7},{"kind":"live","name":"일자 4","where":"귀","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000000000000222222000111112000000112000","t":[75,76,66,67,65,64,63],"r":[72,73,74],"ans":[73],"depth":7},{"kind":"live","name":"굽은 4","where":"귀","tag":"+백","level":1,"b":"000000000000000000000000000000000000222200000111200000001200000011200000112200000","t":[72,73,64,65,56,47,46,45],"r":[54,63,55],"ans":[54],"depth":7},{"kind":"live","name":"굽은 4","where":"귀","tag":"+백","level":1,"b":"000000000000000000000000000000000000222200000111200000011200000011200000012200000","t":[55,56,46,64,47,65,45,73],"r":[54,63,72],"ans":[63],"depth":7},{"kind":"live","name":"삿갓 4","where":"귀","tag":"+백","level":1,"b":"000000000000000000000000000000000000222000000112200000111200000001200000011200000","t":[54,55,45,56,46,65,74,73],"r":[63,72,64],"ans":[63],"depth":7},{"kind":"live","name":"삿갓 4","where":"귀","tag":"+백","level":1,"b":"000000000000000000000000000000000000222000000112200000011200000001200000111200000","t":[72,73,74,65,56,55,46,45],"r":[54,63,64],"ans":[63],"depth":7},{"kind":"live","name":"네모 4","where":"귀","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000222200000111200000011200000001200000","t":[64,65,55,56,74,54],"r":[63,72,73],"ans":[72],"depth":7},{"kind":"live","name":"구부러진 4","where":"귀","tag":"+백","level":1,"b":"000000000000000000000000000000000000222200000111200000101200000001200000111200000","t":[72,73,74,65,56,47,46,45,54],"r":[63,55,64],"ans":[64],"depth":7},{"kind":"live","name":"구부러진 4","where":"귀","tag":"+백","level":1,"b":"000000000000000000000000000000000000222200000111200000111200000001200000011200000","t":[55,54,56,46,45,47,65,74,73],"r":[63,72,64],"ans":[63],"depth":7},{"kind":"live","name":"삿갓 4","where":"변","tag":"","level":1,"b":"000000000000000000000000000000000000000000000222222200211111200210001200211011200","t":[55,56,57,64,73,74,58,76,59,68,77],"r":[65,66,75,67],"ans":[66],"depth":10},{"kind":"live","name":"삿갓 4","where":"변","tag":"","level":1,"b":"000000000000000000000000000000000000222220000211122000210112000210012000210112000","t":[46,47,48,55,57,64,73,75,58,67,76],"r":[56,65,74,66],"ans":[65],"depth":10},{"kind":"live","name":"오궁도화 5","where":"귀","tag":"+흑","level":1,"b":"000000000000000000000000000000000000222000000112200000011200000001200000021200000","t":[45,46,55,56,65,74],"r":[54,63,72,64],"ans":[63],"depth":3},{"kind":"live","name":"오궁도화 5","where":"귀","tag":"+흑","level":1,"b":"000000000000000000000000000000000000000000000222200000111220000201120000000120000","t":[54,55,56,65,66,75],"r":[72,64,73,74],"ans":[73],"depth":3},{"kind":"live","name":"일자 4","where":"변","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000000000000222222220211111120211000120","t":[74,73,65,64,66,67,68,69,78],"r":[75,76,77],"ans":[76],"depth":7},{"kind":"live","name":"일자 4","where":"변","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000000000000222222220211111120210001120","t":[77,78,68,69,67,66,65,64,73],"r":[74,75,76],"ans":[75],"depth":7},{"kind":"live","name":"굽은 4","where":"변","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000222222200211111200211001200211101200","t":[65,64,56,74,55,73,57,75,58,59,68,77],"r":[66,67,76],"ans":[67],"depth":7},{"kind":"live","name":"굽은 4","where":"변","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000222222200211111200210001200211111200","t":[76,75,77,74,68,73,59,64,58,55,57,56],"r":[65,66,67],"ans":[66],"depth":7},{"kind":"live","name":"삿갓 4","where":"변","tag":"+백","level":1,"b":"000000000000000000000000000000000000000000000222222200211111200211001200211011200","t":[65,64,56,74,55,73,57,58,59,68,77,76],"r":[66,75,67],"ans":[66],"depth":7},{"kind":"live","name":"삿갓 4","where":"변","tag":"+백","level":2,"b":"000000000000000000000000000000000000000000000222222200211111200210011200211011200","t":[67,68,58,76,59,77,57,56,55,64,73,74],"r":[65,66,75],"ans":[66],"depth":7},{"kind":"live","name":"네모 4","where":"변","tag":"+백","level":2,"b":"000000000000000000000000000000000000000000000222222000211112000211012000210012000","t":[65,64,56,55,73,57,58,67,76],"r":[74,66,75],"ans":[75],"depth":7},{"kind":"live","name":"네모 4","where":"변","tag":"+백","level":2,"b":"000000000000000000000000000000000000000000000222222000211112000210112000210012000","t":[66,67,57,58,76,56,55,64,73],"r":[65,74,75],"ans":[74],"depth":7},{"kind":"live","name":"구부러진 4","where":"변","tag":"+백","level":2,"b":"000000000000000000000000000000000000000000000222222000211112200211011200211001200","t":[65,64,56,74,55,73,57,58,67,68,77],"r":[66,75,76],"ans":[75],"depth":7},{"kind":"live","name":"구부러진 4","where":"변","tag":"+백","level":2,"b":"000000000000000000000000000000000000000000000222222000211112200210011200211011200","t":[76,77,67,68,58,57,56,55,64,73,74],"r":[65,66,75],"ans":[66],"depth":7},{"kind":"live","name":"삿갓 4","where":"귀","tag":"+공배","level":2,"b":"000000000000000000000000000000000000222000000110200000011200000001200000011200000","t":[45,46,55,73,56,65,74],"r":[54,63,72,64,47],"ans":[63],"depth":13},{"kind":"live","name":"삿갓 4","where":"귀","tag":"+공배","level":2,"b":"000000000000000000000000000000000000000000000222200000111020000101120000000120000","t":[63,54,55,56,65,66,75],"r":[72,64,73,74,57],"ans":[73],"depth":13},{"kind":"live","name":"삿갓 4","where":"변","tag":"+공배","level":2,"b":"000000000000000000000000000000000000000000000222222200211111200210001200011011200","t":[55,56,57,64,73,74,58,76,59,68,77],"r":[65,66,75,67,72],"ans":[66],"depth":13},{"kind":"live","name":"삿갓 4","where":"변","tag":"+공배","level":2,"b":"000000000000000000000000000000000000222220000211102000210112000210012000210112000","t":[46,47,48,55,57,64,73,75,58,67,76],"r":[56,65,74,66,49],"ans":[65],"depth":13},{"kind":"live","name":"유가 6","where":"귀","tag":"+흑","level":2,"b":"000000000000000000000000000000000000000000000222220000111120000200120000000120000","t":[54,55,56,57,66,75],"r":[72,64,73,65,74],"ans":[73],"depth":5},{"kind":"live","name":"유가 6","where":"귀","tag":"+흑","level":2,"b":"000000000000000000000000000000000000222200000111200000001200000001200000021200000","t":[45,46,47,56,65,74],"r":[54,63,72,55,64],"ans":[63],"depth":5},{"kind":"live","name":"오궁도화 5","where":"귀","tag":"","level":2,"b":"000000000000000000000000000000000000222000000112200000011200000001200000001200000","t":[45,46,55,56,65,74],"r":[54,63,72,64,73],"ans":[63],"depth":13},{"kind":"live","name":"오궁도화 5","where":"귀","tag":"","level":2,"b":"000000000000000000000000000000000000000000000222200000111220000001120000000120000","t":[54,55,56,65,66,75],"r":[63,72,64,73,74],"ans":[73],"depth":13},{"kind":"live","name":"오궁도화 5","where":"귀","tag":"+백","level":2,"b":"000000000000000000000000000000000000000000000222220000111120000101120000000120000","t":[65,66,56,57,75,55,54,63],"r":[72,64,73,74],"ans":[73],"depth":10},{"kind":"live","name":"오궁도화 5","where":"귀","tag":"+백","level":2,"b":"000000000000000000000000000000000000222200000111200000011200000001200000011200000","t":[55,56,46,47,65,45,74,73],"r":[54,63,72,64],"ans":[63],"depth":10},{"kind":"live","name":"T자 5","where":"귀","tag":"+백","level":2,"b":"000000000000000000000000000222000000112000000112200000011200000001200000011200000","t":[45,46,36,37,55,56,65,74,73],"r":[54,63,72,64],"ans":[63],"depth":10},{"kind":"live","name":"T자 5","where":"귀","tag":"+백","level":2,"b":"000000000000000000000000000000000000000000000222220000211122000110112000100012000","t":[72,63,64,55,56,57,66,67,76],"r":[73,65,74,75],"ans":[74],"depth":10},{"kind":"live","name":"매화 5","where":"변","tag":"","level":2,"b":"000000000000000000000000000000000000022222000221112200211011200210001200211011200","t":[55,56,64,73,74,47,48,49,58,76,59,68,77],"r":[65,57,66,75,67],"ans":[66],"depth":13},{"kind":"live","name":"매화 5","where":"변","tag":"+백","level":3,"b":"000000000000000000000000000000000000022222000221112200211011200211001200211011200","t":[65,64,56,74,55,73,47,48,49,58,59,68,77,76],"r":[57,66,75,67],"ans":[66],"depth":10},{"kind":"live","name":"매화 5","where":"변","tag":"+백","level":3,"b":"000000000000000000000000000000000000022222000221112200211111200210001200211011200","t":[57,56,58,48,55,47,59,49,64,68,73,77,74,76],"r":[65,66,75,67],"ans":[66],"depth":10},{"kind":"live","name":"오궁도화 5","where":"변","tag":"+백","level":3,"b":"000000000000000000000000000000000000000000000022222200221111200211011200210001200","t":[67,68,58,59,77,57,56,65,64,73],"r":[74,66,75,76],"ans":[75],"depth":10},{"kind":"live","name":"오궁도화 5","where":"변","tag":"+백","level":3,"b":"000000000000000000000000000000000000222222000211112000211012000210012000211012000","t":[56,55,47,46,64,48,73,49,74,58,67,76],"r":[65,57,66,75],"ans":[66],"depth":10},{"kind":"live","name":"T자 5","where":"변","tag":"+백","level":3,"b":"000000000000000000000000000000000000000000000222222220211111120210001120211011120","t":[68,69,59,77,60,78,58,76,57,56,55,64,73,74],"r":[65,66,75,67],"ans":[66],"depth":10},{"kind":"live","name":"T자 5","where":"변","tag":"+백","level":3,"b":"000000000000000000000000000222220000211120000211122000210112000210012000210112000","t":[47,46,48,38,37,55,39,57,64,58,73,67,76,75],"r":[56,65,74,66],"ans":[65],"depth":10},{"kind":"live","name":"오궁도화 5","where":"귀","tag":"+공배","level":3,"b":"000000000000000000000000000000000000222000000110200000011200000001200000001200000","t":[45,46,55,56,65,74],"r":[54,63,72,64,73,47],"ans":[63],"depth":12},{"kind":"live","name":"오궁도화 5","where":"귀","tag":"+공배","level":3,"b":"000000000000000000000000000000000000000000000222200000111020000001120000000120000","t":[54,55,56,65,66,75],"r":[63,72,64,73,74,57],"ans":[73],"depth":12},{"kind":"live","name":"유가 6","where":"귀","tag":"","level":3,"b":"000000000000000000000000000000000000222200000111200000001200000001200000001200000","t":[45,46,47,56,65,74],"r":[54,63,72,55,64,73],"ans":[63,64],"depth":14},{"kind":"live","name":"유가 6","where":"귀","tag":"","level":3,"b":"000000000000000000000000000000000000000000000222220000111120000000120000000120000","t":[54,55,56,57,66,75],"r":[63,72,64,73,65,74],"ans":[64,73],"depth":15},{"kind":"live","name":"매화 5","where":"변","tag":"+공배","level":3,"b":"000000000000000000000000000000000000022222000201112200211011200210001200211011200","t":[55,56,64,73,74,47,48,49,58,76,59,68,77],"r":[65,57,66,75,67,46],"ans":[66],"depth":16},{"kind":"live","name":"매화 5","where":"변","tag":"+공배","level":3,"b":"000000000000000000000000000000000000022222000221110200211011200210001200211011200","t":[55,56,64,73,74,47,48,49,58,76,59,68,77],"r":[65,57,66,75,67,50],"ans":[66],"depth":16},{"kind":"live","name":"유가 6","where":"귀","tag":"+백","level":3,"b":"000000000000000000000000000000000000000000000222220000111120000001120000000120000","t":[65,66,56,57,75,55,54],"r":[63,72,64,73,74],"ans":[73],"depth":13},{"kind":"live","name":"유가 6","where":"귀","tag":"+백","level":3,"b":"000000000000000000000000000000000000222200000111200000011200000001200000001200000","t":[55,56,46,47,65,45,74],"r":[54,63,72,64,73],"ans":[63],"depth":13},{"kind":"live","name":"굽은 6","where":"귀","tag":"+백","level":3,"b":"000000000000000000000000000222000000112000000112200000011200000001200000001200000","t":[45,46,36,37,55,56,65,74],"r":[54,63,72,64,73],"ans":[63],"depth":13},{"kind":"live","name":"굽은 6","where":"귀","tag":"+백","level":3,"b":"000000000000000000000000000000000000000000000222200000111222000001112000000112000","t":[75,76,66,67,65,56,55,54],"r":[63,72,64,73,74],"ans":[73],"depth":13},{"kind":"live","name":"매화 6","where":"변","tag":"+백","level":3,"b":"000000000000000000000000000000000000022222200221111200211011200210001200211011200","t":[58,59,49,50,68,48,77,47,76,56,55,64,73,74],"r":[65,57,66,75,67],"ans":[66],"depth":13},{"kind":"live","name":"매화 6","where":"변","tag":"+백","level":3,"b":"000000000000000000000000000000000000222222000211112200211011200210001200211011200","t":[56,55,47,46,64,48,73,49,74,58,59,68,77,76],"r":[65,57,66,75,67],"ans":[66],"depth":13}];
+// ---------- 게임 ----------
+loadCfg('tyranomath-tsumego-v1',{kind:'kill',level:0,help:'on',tap:'one',solved:{},sound:true});
+const DEP=18,LVN=['🌱 입문','🌿 초급','🌳 중급','🔥 고급'],CN=c=>c===1?'흑':'백';
+let S=null;
+const GAME={guide:['⚫ 언제나 흑(나)이 먼저 둬요. 티라노가 백으로 받아요.','🎯 잡기: 백이 <b>두 눈</b>을 못 만들게 <b>급소</b>를 먼저 차지해요. 백이 살 수 없게 되면 성공!','🛡 살기: 흑이 <b>두 눈</b>을 만들 수 있게 급소에 둬요. 두 눈이 생기면 성공!','틀리면 티라노가 바로 받아쳐요. ↺ 다시 하기로 몇 번이든 다시 풀 수 있어요.','별 3개: 한 번에 성공 · 별 2개: 다시 해서 성공 · 별 1개: 힌트를 보고 성공'],
+  lobby(){['kindSeg:kind','levelSeg:level','helpSeg:help','tapSeg:tap'].forEach(s=>{const [a,b]=s.split(':');bindSeg(a,b);});
+    $('retryBtn').onclick=()=>{if(S){SFX.undo();load(S.pos,true);}};$('hintBtn').onclick=hint;$('ansBtn').onclick=showAnswer;$('nextBtn2').onclick=()=>go(1);$('prevBtn').onclick=()=>go(-1);$('skipBtn').onclick=()=>go(1);
+    const g=$('gob');g.addEventListener('pointerdown',down);g.addEventListener('pointermove',hover);g.addEventListener('pointerleave',()=>{if(S&&S.hover>=0){S.hover=-1;draw();}});
+    let lw=0,lh=0;try{new ResizeObserver(()=>{const r=$('bwrap').getBoundingClientRect();if(Math.abs(r.width-lw)+Math.abs(r.height-lh)<2)return;lw=r.width;lh=r.height;if(playing&&S)GAME.layout();}).observe($('bwrap'));}catch(e){}},
+  start(){const lv=+cfg.level,kind=cfg.kind;let list;
+    if(kind==='mix'){const a=PROBS.map((p,i)=>i).filter(i=>PROBS[i].kind==='kill'&&PROBS[i].level===lv),b=PROBS.map((p,i)=>i).filter(i=>PROBS[i].kind==='live'&&PROBS[i].level===lv);list=[];for(let k=0;k<Math.max(a.length,b.length);k++){if(a[k]!=null)list.push(a[k]);if(b[k]!=null)list.push(b[k]);}}
+    else list=PROBS.map((p,i)=>i).filter(i=>PROBS[i].kind===kind&&PROBS[i].level===lv);
+    S={list,lv,kind,pos:0,tok:(S?S.tok:0)+1,allDone:false};const first=list.findIndex(i=>!cfg.solved[i]);
+    $('rndT').textContent=`${kind==='kill'?'🎯 잡기':kind==='live'?'🛡 살기':'🔀 섞어서'} · ${LVN[lv]}`;$('rndS').textContent=`문제 ${list.length}개`;
+    showGame();load(first<0?0:first);},
+  restart(){GAME.start();},stop(){if(S)S.tok++;},busy:()=>false,
+  layout(){if(!S||!S.W)return;setPort();const r=$('bwrap').getBoundingClientRect(),W=S.W;const u=Math.max(30,Math.min((r.width-10)/W.w,(r.height-10)/W.h,110));
+    const g=$('gob');g.style.width=W.w*u+'px';g.style.height=W.h*u+'px';}};
+// ---------- 문제 불러오기 ----------
+function load(pos,retry){const id=S.list[pos],P=PROBS[id],flip=id%2===1;S.tok++;
+  const fx=i=>flip?((i/9)|0)*9+(8-i%9):i;const b=new Int8Array(81);for(let i=0;i<81;i++)b[fx(i)]=+P.b[i];
+  const kind=P.kind,att=kind==='kill'?1:2,def=3-att;
+  Object.assign(S,{pos,id,P,pk:kind,att,def,b,ko:-1,turn:1,region:P.r.map(fx),target:P.t.map(fx),ans:P.ans.map(fx),over:false,busy:false,hover:-1,pend:-1,last:-1,newAt:0,hintI:-1,
+    lock:false,eyes:null,fails:retry?S.fails:0,hinted:retry?S.hinted:false,answered:retry?S.answered:false,result:null,marks:[]});
+  if(!retry){S.fails=0;S.hinted=false;S.answered=false;}
+  S.solver=makeSolver({att,def,target:S.target,region:S.region});
+  // 보이는 창
+  let xs=[],ys=[];for(let i=0;i<81;i++)if(b[i]){xs.push(i%9);ys.push((i/9)|0);}
+  let x0=Math.max(0,Math.min(...xs)-1),x1=Math.min(8,Math.max(...xs)+1),y0=Math.max(0,Math.min(...ys)-1),y1=8;
+  while(x1-x0<5){if(x0>0&&(x1===8||flip))x0--;else if(x1<8)x1++;else break;}while(y1-y0<4&&y0>0)y0--;
+  S.W={x0,x1,y0,y1,w:x1-x0+1.9,h:y1-y0+1.9};
+  qcard(true);qlist();score();$('nextBtn2').classList.remove('glow');
+  $('tipBox').innerHTML=kind==='kill'?'💡 백이 눈을 <b>두 개로 나눌 수 있는 가운데 자리</b>가 급소! 그곳을 흑이 먼저 차지하면 백은 한 눈뿐이에요.':'💡 흑의 집 안을 <b>둘로 나눌 수 있는 자리</b>가 급소! 그곳에 두면 두 눈이 생겨요.';
+  sayc(kind==='kill'?`🎯 흑 차례! <b>백 돌</b>을 잡아 보세요.`:`🛡 흑 차례! <b>흑 돌</b>을 살려 보세요.`);
+  if(!TEST){const bs=$('bstack');bs.classList.remove('slide','shake');void bs.offsetWidth;bs.classList.add('slide');}
+  $('fxs').innerHTML='';GAME.layout();draw();btns();}
+function sayc(t,cls){say(t);const b=$('bubble');b.classList.remove('good','bad');if(cls)b.classList.add(cls);}
+function qcard(pop){const P=S.P,kill=S.pk==='kill',st=cfg.solved[S.id]||0,e=$('qcard');
+  e.style.setProperty('--qc',kill?'#e5384a':'#1f9d5c');e.style.setProperty('--qc2',kill?'#ffe1e4':'#dcf7e6');
+  e.innerHTML=`<div class="no">문제 ${S.pos+1} / ${S.list.length}</div><div class="goal">${kill?'<span class="stn b"></span>흑 차례<br><b>백을 잡아라!</b>':'<span class="stn b"></span>흑 차례<br><b>흑을 살려라!</b>'}</div><div class="lv">${LVN[P.level]} · ${P.where} ${st?'· '+'⭐'.repeat(st):''}</div>${st||S.over?`<div class="shape">모양: <b>${P.name}</b>${P.tag?' '+P.tag:''}</div>`:''}`;
+  if(pop&&!TEST){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');}}
+function qlist(){$('qlist').innerHTML=S.list.map((id,k)=>`<button class="${k===S.pos?'cur':''} ${cfg.solved[id]?'s'+cfg.solved[id]:''}" data-k="${k}">${k+1}</button>`).join('');
+  $('qlist').querySelectorAll('button').forEach(b=>b.onclick=()=>{SFX.click();load(+b.dataset.k);});const c=$('qlist').querySelector('.cur');if(c&&c.scrollIntoView&&!TEST)c.scrollIntoView({block:'nearest'});}
+function score(){const n=S.list.length,s=S.list.filter(i=>cfg.solved[i]).length,st=S.list.reduce((a,i)=>a+(cfg.solved[i]||0),0);
+  $('scoreBox').innerHTML=`🏅 푼 문제 <b>${s}</b> / ${n} · ⭐ ${st}<div class="bar"><i style="width:${100*s/n}%"></i></div>`;}
+function btns(){$('hintBtn').disabled=S.over||S.busy;$('ansBtn').disabled=S.busy;$('prevBtn').disabled=S.pos===0;$('skipBtn').disabled=S.pos>=S.list.length-1;$('nextBtn2').disabled=S.pos>=S.list.length-1&&!S.over;}
+function go(d){if(!S)return;const p=S.pos+d;if(p<0||p>=S.list.length){if(d>0)levelDone();return;}SFX.click();load(p);}
+// ---------- 수읽기 도우미 ----------
+const attWin=(b,tm,ko,d=DEP)=>S.solver.attWin(b,tm,ko,d,false);
+function playerWins(b,tm,ko){const a=attWin(b,tm,ko);return S.pk==='kill'?a:!a;}
+function legal(b,c,ko){return S.region.filter(i=>{const r=play(b,i,c,ko);return !!r;});}
+function capturedTarget(b){return S.target.some(t=>b[t]!==S.def);}
+function doneState(b,ko){// 컴퓨터 차례인 자리에서 이미 끝났는지
+  if(S.pk==='kill'){if(capturedTarget(b))return 'cap';
+    for(const m1 of [...S.region,-1]){const r1=m1<0?{b,ko:-1}:play(b,m1,S.def,ko);if(!r1)continue;for(const m2 of [...S.region,-1]){const r2=m2<0?{b:r1.b,ko:-1}:play(r1.b,m2,S.def,r1.ko);if(!r2)continue;if(!attWin(r2.b,S.att,r2.ko))return null;}}return 'dead';}
+  const al=benson(b,S.def);if(al[S.target[0]])return 'alive';
+  for(const m1 of S.region){const r1=play(b,m1,S.att,ko);if(!r1)continue;if(capturedTarget(r1.b))return null;for(const m2 of S.region){const r2=play(r1.b,m2,S.att,r1.ko);if(!r2)continue;if(attWin(r2.b,S.def,r2.ko))return null;}}return 'alive';}
+function minDepth(b,tm,ko){for(let d=1;d<=DEP;d++)if(S.solver.attWin(b,tm,ko,d,false))return d;return 99;}
+function cpuMove(){const b=S.b,ko=S.ko,me=2,winning=playerWins(b,me,ko);// 사람이 이기고 있는지
+  const cand=[];for(const i of S.region){const r=play(b,i,me,ko);if(r)cand.push([i,r]);}
+  if(S.pk==='kill'){// 컴퓨터 = 수비
+    if(!winning){const live=cand.filter(([i,r])=>!attWin(r.b,S.att,r.ko));if(live.length){const al=live.find(([i,r])=>benson(r.b,S.def)[S.target[0]]);return (al||pick(live))[0];}}
+    let best=null,bd=-1;for(const [i,r] of shuffle(cand)){const d=minDepth(r.b,S.att,r.ko);if(d>bd){bd=d;best=i;}}return best==null?-1:best;}
+  // 컴퓨터 = 공격
+  if(!cand.length)return -1;
+  if(!winning){let best=null,bd=1e9;for(const [i,r] of shuffle(cand)){if(!attWin(r.b,S.def,r.ko))continue;const d=minDepth(r.b,S.def,r.ko);if(d<bd){bd=d;best=i;}}if(best!=null)return best;}
+  let best=null,bc=1e9;for(const [i,r] of shuffle(cand)){const good=legal(r.b,S.def,r.ko).filter(j=>{const q=play(r.b,j,S.def,r.ko);return q&&!attWin(q.b,S.att,q.ko);}).length;if(good<bc){bc=good;best=i;}}return best;}
+// ---------- 두기 ----------
+function down(e){if(!S||S.over||S.busy)return;e.preventDefault();resume();if(S.lock){SFX.bad();sayc('<b>↺ 다시 하기</b>를 눌러 다시 풀어요!','bad');return;}const i=ptAt(e);if(i<0)return;
+  if(S.b[i]){SFX.bad();return;}if(!S.region.includes(i)){SFX.bad();sayc('이 문제는 <b>둘러싸인 안쪽</b>에서 둬요!');flashRegion();return;}
+  if(cfg.tap==='two'&&e.pointerType!=='mouse'&&S.pend!==i){S.pend=i;SFX.click();draw();sayc('같은 자리를 한 번 더 누르면 놓아요.');return;}
+  S.pend=-1;userPlay(i);}
+function hover(e){if(!S||S.over||e.pointerType==='touch')return;const i=ptAt(e);if(i!==S.hover){S.hover=i;draw();}}
+function userPlay(i){const r=play(S.b,i,1,S.ko);if(!r){SFX.bad();sayc(i===S.ko?'패! 바로 다시 따낼 수 없어요.':'거기는 놓자마자 잡히는 자리라 둘 수 없어요.');return;}
+  S.hintI=-1;apply(i,1,r);const ok=playerWins(S.b,2,S.ko);
+  if(!ok){S.fails++;SFX.bad();shake();fxText(i,'앗!','#e5384a');S.marks=[i];draw();sayc(S.pk==='kill'?'😮 그 자리가 아니에요! 티라노가 살아나요…':'😮 그 자리가 아니에요! 티라노가 잡으러 와요…','bad');
+    S.busy=true;btns();const tok=S.tok;setTimeout(()=>{if(!S||S.tok!==tok)return;const m=cpuMove();if(m>=0){const q=play(S.b,m,2,S.ko);apply(m,2,q);fxRing(m,'#e5384a');}S.busy=false;fail();},TEST?5:750);return;}
+  const dn=doneState(S.b,S.ko);if(dn){success(dn);return;}
+  fxRing(i,'#5fd068');fxText(i,pick(['좋아요!','급소!','정확해요!']),'#1f9d5c');SFX.ok(3);sayc('👍 좋아요! 티라노가 받아요…','good');
+  S.busy=true;btns();const tok=S.tok;setTimeout(()=>{if(!S||S.tok!==tok)return;const m=cpuMove();S.busy=false;
+    if(m<0){sayc('티라노가 둘 곳이 없어 쉬었어요. 흑 차례!');const dn2=doneState(S.b,S.ko);if(dn2){success(dn2);return;}btns();return;}
+    const q=play(S.b,m,2,S.ko);apply(m,2,q);
+    if(S.pk==='live'&&capturedTarget(S.b)){fail();return;}
+    if(S.pk==='live'&&!attWin(S.b,S.att,-1)){success('alive');return;}
+    sayc(S.pk==='kill'?'백이 버텨요. 계속 몰아붙여요!':'백이 들어왔어요. 흑을 지켜요!');btns();},TEST?5:650);}
+function apply(i,c,r){S.b=r.b;S.ko=r.ko;S.last=i;S.newAt=performance.now();S.pend=-1;S.hover=-1;c===1?SFX.click():SFX.pop(2);draw();fxRing(i,c===1?'#2b2f3a':'#ffffff');
+  if(r.caps.length){SFX.pop(5);capFx(r.caps,c);}}
+function fail(){S.over=false;S.result='fail';draw();btns();sayc(S.pk==='kill'?'💦 백이 살았어요! <b>↺ 다시 하기</b>로 다른 자리를 찾아봐요.':'💦 흑이 잡혔어요! <b>↺ 다시 하기</b>로 다른 자리를 찾아봐요.','bad');S.busy=true;$('retryBtn').disabled=false;$('hintBtn').disabled=false;$('ansBtn').disabled=false;
+  S.busy=false;S.lock=true;}
+function success(how){S.over=true;S.result=how;const stars=S.answered?0:S.hinted?1:S.fails?2:3;
+  if(stars>(cfg.solved[S.id]||0)){cfg.solved[S.id]=stars;save();}
+  SFX.win();if(!TEST&&stars)confetti(['#222','#fff','#e0b26a','#ffd23a','#5fd068']);
+  // 판 위 표시
+  if(how==='alive'){S.eyes=S.region.filter(i=>!S.b[i]);}else S.eyes=null;
+  draw();stamp(how==='alive'?'살았다!':how==='cap'?'잡았다!':'잡았다!',how==='alive'?'#1f9d5c':'#e5384a');
+  const msg=how==='alive'?'🎉 두 눈이 생겼어요! 흑은 이제 절대 잡히지 않아요.':how==='cap'?'🎉 백 돌을 따냈어요!':'🎉 성공! 백은 이제 두 눈을 만들 수 없어요. 잡힌 돌이에요!';
+  sayc(msg+(stars?` ${'⭐'.repeat(stars)}`:' (정답 보기)'),'good');qcard();qlist();score();$('nextBtn2').classList.add('glow');btns();
+  if(S.list.every(i=>cfg.solved[i])&&!S.allDone){S.allDone=true;setTimeout(()=>levelDone(),TEST?5:1600);}
+  postDone('tsumego-solve',{id:S.id,stars});}
+function levelDone(){const n=S.list.length,s=S.list.filter(i=>cfg.solved[i]).length,st=S.list.reduce((a,i)=>a+(cfg.solved[i]||0),0);
+  result({icon:'🏆',title:s===n?`${LVN[S.lv]} 단계 완성!`:'마지막 문제예요!',stars:s===n?Math.max(1,Math.round(st/n)):null,info:`<div class="how">문제 <b>${s}</b> / ${n}개를 풀었어요!</div><div class="chips"><span>⭐ 별 ${st}개</span><span>${s===n?'다음 단계에 도전해요!':'못 푼 문제는 목록에서 골라 풀어요'}</span></div>`,again:['↺ 처음부터',GAME.start],delay:300});}
+// ---------- 힌트 · 정답 ----------
+function goodMoves(){return legal(S.b,1,S.ko).filter(i=>{const r=play(S.b,i,1,S.ko);return r&&playerWins(r.b,2,r.ko);});}
+function hint(){if(!S||S.over||S.busy)return;if(S.lock){load(S.pos,true);}const g=goodMoves();if(!g.length)return;S.hinted=true;const i=S.ans.find(a=>g.includes(a))??g[0];S.hintI=i;SFX.hint();draw();sayc('💡 반짝이는 자리가 급소예요!');}
+async function showAnswer(){if(!S||S.busy)return;S.answered=true;load(S.pos,true);S.answered=true;S.busy=true;btns();const tok=S.tok;const W=ms=>new Promise(r=>setTimeout(r,TEST?5:ms));sayc('👀 정답을 보여 줄게요!');
+  for(let k=0;k<10&&S.tok===tok&&!S.over;k++){await W(700);if(S.tok!==tok)return;const g=goodMoves();if(!g.length)break;const i=S.ans.find(a=>g.includes(a))??g[0];const r=play(S.b,i,1,S.ko);apply(i,1,r);fxText(i,'여기!','#ff8a00');
+    const dn=doneState(S.b,S.ko);if(dn){S.busy=false;success(dn);return;}await W(700);if(S.tok!==tok)return;const m=cpuMove();if(m<0)continue;apply(m,2,play(S.b,m,2,S.ko));}
+  S.busy=false;btns();}
+// ---------- 그리기 ----------
+function P2(i){const W=S.W;return [(i%9)-W.x0+.95,((i/9)|0)-W.y0+.95];}
+function ptAt(e){const g=$('gob'),pt=g.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(g.getScreenCTM().inverse());const W=S.W;
+  const x=Math.round(q.x-.95)+W.x0,y=Math.round(q.y-.95)+W.y0;if(x<W.x0||x>W.x1||y<W.y0||y>W.y1)return -1;return y*9+x;}
+function draw(){if(!S)return;const W=S.W,b=S.b;const w=W.w,h=W.h;let o=`<defs><radialGradient id="gB" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#777"/><stop offset=".55" stop-color="#151515"/><stop offset="1" stop-color="#000"/></radialGradient><radialGradient id="gW" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#eaeaea"/><stop offset="1" stop-color="#bdbdbd"/></radialGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecc583"/><stop offset=".5" stop-color="#e0b26a"/><stop offset="1" stop-color="#d6a35a"/></linearGradient>
+  <linearGradient id="fadeL" x1="1" x2="0"><stop offset="0" stop-color="#5b3d16"/><stop offset="1" stop-color="#5b3d16" stop-opacity="0"/></linearGradient><linearGradient id="fadeR" x1="0" x2="1"><stop offset="0" stop-color="#5b3d16"/><stop offset="1" stop-color="#5b3d16" stop-opacity="0"/></linearGradient><linearGradient id="fadeT" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5b3d16"/><stop offset="1" stop-color="#5b3d16" stop-opacity="0"/></linearGradient></defs>
+  <rect x="0" y="0" width="${w}" height="${h}" rx=".35" fill="url(#wood)"/>`;
+  const xa=W.x0===0?.95:.15,xb=W.x1===8?W.x1-W.x0+.95:w-.15,ya=W.y0===0?.95:.15,yb=W.y1-W.y0+.95;
+  for(let y=W.y0;y<=W.y1;y++){const yy=y-W.y0+.95;o+=`<line class="ln" x1="${W.x0===0?.95:.95}" y1="${yy}" x2="${W.x1===8?xb:W.x1-W.x0+.95}" y2="${yy}"/>`;if(W.x0>0)o+=`<rect x=".1" y="${yy-.02}" width=".85" height=".04" fill="url(#fadeL)"/>`;if(W.x1<8)o+=`<rect x="${W.x1-W.x0+.95}" y="${yy-.02}" width="${w-.1-(W.x1-W.x0+.95)}" height=".04" fill="url(#fadeR)"/>`;}
+  for(let x=W.x0;x<=W.x1;x++){const xx=x-W.x0+.95;o+=`<line class="ln" x1="${xx}" y1="${.95}" x2="${xx}" y2="${yb}"/>`;if(W.y0>0)o+=`<rect x="${xx-.02}" y=".1" width=".04" height=".85" fill="url(#fadeT)"/>`;}
+  if(W.x0===0)o+=`<line class="edge" x1=".95" y1="${W.y0===0?.95:.95}" x2=".95" y2="${yb}"/>`;if(W.x1===8)o+=`<line class="edge" x1="${xb}" y1=".95" x2="${xb}" y2="${yb}"/>`;o+=`<line class="edge" x1="${W.x0===0?.95:.95}" y1="${yb}" x2="${W.x1===8?xb:W.x1-W.x0+.95}" y2="${yb}"/>`;
+  for(const [sx,sy] of [[2,6],[6,6],[4,4],[2,2],[6,2]])if(sx>=W.x0&&sx<=W.x1&&sy>=W.y0)o+=`<circle class="star" cx="${sx-W.x0+.95}" cy="${sy-W.y0+.95}" r=".09"/>`;
+  if(S.eyes)S.eyes.forEach((i,k)=>{const [x,y]=P2(i);o+=`<circle class="eye" cx="${x}" cy="${y}" r=".2" style="animation-delay:${k*.15}s"/>`;});
+  const el=performance.now()-S.newAt,fresh=el<450;const tset=new Set(S.target);
+  for(let i=0;i<81;i++)if(b[i]){const x=i%9,y=(i/9)|0;if(x<W.x0||x>W.x1||y<W.y0)continue;const [cx,cy]=P2(i),nw=i===S.last&&fresh,dl=nw?`style="animation-delay:-${Math.round(el)}ms"`:'';
+    const deadW=S.over&&S.result==='dead'&&b[i]===S.def&&S.pk==='kill',alv=S.over&&S.result==='alive'&&b[i]===S.def;
+    o+=`<circle class="${nw?'shn':''}" ${dl} cx="${cx+.05}" cy="${cy+.08}" r=".46" fill="rgba(60,35,10,.3)"/><circle class="${nw?'new':''} ${deadW?'dead':''} ${alv?'alive':''}" ${dl} cx="${cx}" cy="${cy}" r=".47" fill="url(#g${b[i]===1?'B':'W'})" ${b[i]===2?'stroke="#9a9a9a" stroke-width=".03"':''}/>`;
+    if(deadW)o+=`<path class="xm" d="M${cx-.17},${cy-.17}L${cx+.17},${cy+.17}M${cx+.17},${cy-.17}L${cx-.17},${cy+.17}"/>`;
+    if(cfg.help==='on'&&tset.has(i)&&b[i]===S.def&&!S.over)o+=`<circle class="tg" cx="${cx}" cy="${cy}" r=".55" stroke="${S.pk==='kill'?'#e5384a':'#1f9d5c'}"/>`;}
+  if(S.last>=0&&b[S.last]){const [x,y]=P2(S.last);o+=`<circle class="last" cx="${x}" cy="${y}" r=".18" ${b[S.last]===1?'style="stroke:#ff6b81"':''}/>`;}
+  S.marks.forEach(i=>{const [x,y]=P2(i);o+=`<path class="xm" d="M${x-.2},${y-.2}L${x+.2},${y+.2}M${x+.2},${y-.2}L${x-.2},${y+.2}"/>`;});
+  if(S.hintI>=0){const [x,y]=P2(S.hintI);o+=`<circle class="hintc" cx="${x}" cy="${y}" r=".45"/>`;}
+  const gi=S.pend>=0?S.pend:S.hover;if(gi>=0&&!b[gi]&&!S.over&&!S.busy&&!S.lock&&S.region.includes(gi)){const [x,y]=P2(gi);o+=`<circle class="${S.pend>=0?'pend':'ghost'}" cx="${x}" cy="${y}" r=".47" fill="url(#gB)"/>`;}
+  const g=$('gob');g.setAttribute('viewBox',`0 0 ${w} ${h}`);g.innerHTML=o;$('fxs').setAttribute('viewBox',`0 0 ${w} ${h}`);}
+// ---------- 효과 ----------
+function fxAdd(svg,ms=1500){if(TEST)return;const f=$('fxs');const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=svg;f.appendChild(g);setTimeout(()=>g.remove(),ms);}
+function fxRing(i,col){const [x,y]=P2(i);fxAdd(`<circle class="rip" cx="${x}" cy="${y}" r=".5" stroke="${col}"/>`,800);}
+function fxText(i,t,col){const [x,y]=P2(i);fxAdd(`<text class="flt" x="${x}" y="${y-.7}" font-size=".55" text-anchor="middle" fill="${col}">${t}</text>`);}
+function sparks(x,y,n,cols,sp){let h='';for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=sp*(.5+Math.random()*.7);h+=`<circle class="spk" cx="${x}" cy="${y}" r="${.05+Math.random()*.05}" fill="${pick(cols)}" style="--dx:${(Math.cos(a)*v).toFixed(2)}px;--dy:${(Math.sin(a)*v).toFixed(2)}px"/>`;}return h;}
+function capFx(caps,c){let h='';caps.forEach((k,n)=>{const [x,y]=P2(k);h+=`<circle class="gone" style="animation-delay:${n*.06}s" cx="${x}" cy="${y}" r=".47" fill="url(#g${c===1?'W':'B'})"/>`+sparks(x,y,6,['#ffd23a','#ff9f43','#fff'],1);});
+  const [x,y]=P2(caps[0]);h+=`<text class="flt" x="${x}" y="${y-.7}" font-size=".55" text-anchor="middle" fill="#e9852a">+${caps.length} 따냄!</text>`;
+  // 사라지는 돌 그림을 판에 함께 그리기 위해 원래 무늬 정의 복사
+  fxAdd(`<defs><radialGradient id="fgB" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#777"/><stop offset="1" stop-color="#000"/></radialGradient><radialGradient id="fgW" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bdbdbd"/></radialGradient></defs>`+h.replace(/url\(#g([BW])\)/g,'url(#fg$1)'),1100);}
+function stamp(t,col){const W=S.W;fxAdd(`<text class="stamp" x="${W.w/2}" y="${W.h*.42}" font-size="1.3" text-anchor="middle" fill="${col}">${t}</text>`+sparks(W.w/2,W.h*.4,24,['#ffd23a','#fff',col],2.4),2200);}
+function shake(){if(TEST)return;const bs=$('bstack');bs.classList.remove('shake','slide');void bs.offsetWidth;bs.classList.add('shake');}
+function flashRegion(){let h='';S.region.forEach(i=>{if(!S.b[i]){const [x,y]=P2(i);h+=`<circle class="rip" cx="${x}" cy="${y}" r=".35" stroke="#ffb02e"/>`;}});fxAdd(h,800);}
+if(TEST){window.__gm=goodMoves;window.__up=userPlay;}if(TEST)window.__t={get S(){return S},PROBS,
+  setup:n=>{cfg.kind=n==='tab'?'live':n==='phone'?'mix':'kill';cfg.level=n==='board'?3:n==='tab'?2:n==='phone'?1:0;cfg.solved={};syncSegs();},
+  real:async()=>{const g=goodMoves()[0];const [x,y]=P2(g),gob=$('gob'),m=gob.getScreenCTM();gob.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,clientX:m.a*x+m.e,clientY:m.d*y+m.f,pointerId:2,pointerType:'mouse'}));await new Promise(r=>setTimeout(r,60));return S.last===g||S.over;},
+  solve:async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));let solved=0,failed=[];for(let k=0;k<S.list.length;k++){load(k);for(let s=0;s<12&&!S.over;s++){while(S.busy)await W(5);if(S.over)break;const g=goodMoves();if(!g.length){failed.push(S.id);break;}userPlay(S.ans.find(a=>g.includes(a))??g[0]);await W(15);while(S.busy)await W(5);}if(S.over)solved++;else failed.push(S.id);}
+    await W(50);return {n:S.list.length,solved,failed};}};
+
+bootShell();
+})();</script></body></html>
