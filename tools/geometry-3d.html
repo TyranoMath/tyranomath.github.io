@@ -203,6 +203,9 @@ table.parts tr:last-child td{border-bottom:0}
 .editor{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;max-width:230px}
 .editor button{aspect-ratio:1;border:1px dashed var(--line);background:var(--soft);border-radius:4px;cursor:pointer;padding:0}
 .editor button.on{background:var(--accent);border:1px solid var(--accent)}
+.fsz{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fsz .x{font-weight:800;color:var(--muted)}
+.fq .chip{cursor:pointer;font-weight:700;padding:3px 10px}.fq .chip.on{background:var(--accent-soft);border-color:var(--accent);color:#21753D}
+.editor button{font:700 11px var(--f-mono);color:#2A2F45;font-variant-numeric:tabular-nums}
 .status{font-weight:600;font-size:13.5px;padding:8px 10px;border-radius:8px;background:var(--soft)}
 .status.ok{background:var(--accent-soft);color:#21753D}
 .status.bad{background:var(--pen-soft);color:var(--pen)}
@@ -394,12 +397,12 @@ a.pill[hidden]{display:none!important}
           <div class="sl"><span>펼침</span><input type="range" id="ntFold" min="0" max="100" value="55" aria-label="접은 정도"><output id="ntFoldOut">55%</output></div>
           <div class="row"><button class="btn primary" id="ntPlay">▶ 접기</button><button class="btn" id="ntFlat">펼치기</button><button class="btn" id="ntShut">다 접기</button></div>
         </div>
+        <div class="sec" id="ntDimSec"></div>
         <div class="sec" id="ntCubeSec">
-          <h3>정육면체 전개도 직접 만들기 · 칸을 눌러 정사각형을 놓아요</h3>
+          <h3 id="ntEdTitle">정육면체 전개도 직접 만들기 · 칸을 눌러 정사각형을 놓아요</h3>
           <div class="editor" id="ntEditor"></div>
           <div class="status" id="ntStatus"></div>
         </div>
-        <div class="sec" id="ntDimSec"></div>
         <div class="sec">
           <div class="checks"><label id="ntPairWrap"><input type="checkbox" id="ntPair"> 마주 보는 면끼리 같은 색으로</label></div>
           <div class="info" id="ntInfo"></div>
@@ -771,7 +774,7 @@ const SNAP={
   volume:()=>({shape:VO.shape,d:VO.d}),
   build:()=>({pieces:BD.pieces}),
   sketch:()=>({shape:SK.shape,lines:SK.lines}),
-  net:()=>({type:NT.type,t:Math.round(NT.t*1000)/1000,cells:NT.cells,pick:NT.pick,pair:NT.pair,a:NT.a,b:NT.b,c:NT.c,n:NT.n,pn:NT.pn,r:NT.r,h:NT.h}),
+  net:()=>({type:NT.type,t:Math.round(NT.t*1000)/1000,cells:NT.cells,ccells:NT.ccells,fw:NT.fw,fh:NT.fh,pick:NT.pick,pair:NT.pair,a:NT.a,b:NT.b,c:NT.c,n:NT.n,pn:NT.pn,r:NT.r,h:NT.h}),
   measure:()=>({type:M.type,d:M.d,pi:M.pi,u:Math.round(M.u*1000)/1000}),
 };
 function commit(tab){
@@ -1445,16 +1448,102 @@ const CUBE_NETS=[
   [[0,0],[1,0],[1,1],[2,1],[3,1],[1,2]],[[0,0],[1,0],[1,1],[2,1],[3,1],[2,2]],[[0,0],[1,0],[1,1],[2,1],[3,1],[3,2]],
   [[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],[[0,0],[1,0],[2,0],[2,1],[3,1],[4,1]],
 ];
-const NT={type:'cube',t:0.55,cells:CUBE_NETS[3].map(p=>p.slice()),pick:'3',pair:false,a:4,b:3,c:2,n:5,pn:4,r:2,h:5,anim:null};
+const NT={type:'cube',t:0.55,cells:CUBE_NETS[3].map(p=>p.slice()),ccells:[[1,0,4,2],[0,1,2,3],[1,1,4,3],[2,1,2,3],[3,1,4,3],[1,2,4,2]],fw:4,fh:3,pick:'3',pair:false,a:4,b:3,c:2,n:5,pn:4,r:2,h:5,anim:null};
 const NT_DEF=JSON.parse(JSON.stringify(NT));
 const net=makeTab('net',[0,8.2,7.2],[0,0.6,0]);
 const ntG=new THREE.Group(); net.scene.add(ntG);
 let ntNet=null;
+/* ---------- 교과서 전개도 ---------- */
+/* 교과서 전개도 (직육면체 찾기): 직사각형 [x, y, 가로, 세로] · y는 아래로 */
+function tbAdj(R){
+  const adj=R.map(()=>[]), E=1e-6, ov=(a0,a1,b0,b1)=>[Math.max(a0,b0),Math.min(a1,b1)];
+  for(let i=0;i<R.length;i++) for(let j=i+1;j<R.length;j++){ const A=R[i],B=R[j]; let seg=null;
+    if(Math.abs(A[0]+A[2]-B[0])<E||Math.abs(B[0]+B[2]-A[0])<E){ const x=Math.abs(A[0]+A[2]-B[0])<E?B[0]:A[0], [y0,y1]=ov(A[1],A[1]+A[3],B[1],B[1]+B[3]); if(y1-y0>E) seg=[[x,y0],[x,y1]]; }
+    else if(Math.abs(A[1]+A[3]-B[1])<E||Math.abs(B[1]+B[3]-A[1])<E){ const y=Math.abs(A[1]+A[3]-B[1])<E?B[1]:A[1], [x0,x1]=ov(A[0],A[0]+A[2],B[0],B[0]+B[2]); if(x1-x0>E) seg=[[x0,y],[x1,y]]; }
+    if(seg){ adj[i].push({j,seg}); adj[j].push({j:i,seg}); } }
+  return adj;
+}
+function tbFaces(R,S){
+  const adj=tbAdj(R); let root=0; R.forEach((r,i)=>{ if(r[2]*r[3]>R[root][2]*R[root][3]+1e-9) root=i; });
+  const par=new Map([[root,null]]), order=[root], q=[root];
+  while(q.length){ const i=q.shift(); adj[i].forEach(a=>{ if(!par.has(a.j)){ par.set(a.j,{p:i,seg:a.seg}); order.push(a.j); q.push(a.j); } }); }
+  const fi=new Map(order.map((r,k)=>[r,k])), P=([x,y])=>[x*S,-y*S];
+  const faces=order.map(ri=>{ const [x,y,w,h]=R[ri], f={pts:rect(x*S,-(y+h)*S,(x+w)*S,-y*S),parent:-1,rect:ri}, pp=par.get(ri);
+    if(pp){ f.parent=fi.get(pp.p); f.edge=[P(pp.seg[0]),P(pp.seg[1])]; f.angle=PI/2; } return f; });
+  return {faces,connected:order.length===R.length,adj};
+}
+function foldEdges(faces,t){ return faces.map((f,i)=>{ let P=f.pts.map(p=>[p[0],p[1],0]); let j=i;
+  while(faces[j].parent>=0){ const [a,b]=faces[j].edge, u=vnorm([b[0]-a[0],b[1]-a[1],0]), c=centroid2(faces[j].pts);
+    const side=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]); P=P.map(p=>rotAbout(p,[a[0],a[1],0],u,faces[j].angle*t*(side>=0?1:-1))); j=faces[j].parent; }
+  return P; }); }
+
 const NET_TYPES=[['cube','정육면체'],['cuboid','직육면체'],['prism','각기둥'],['pyramid','각뿔'],['cyl','원기둥'],['cone','원뿔']];
 $('#ntTypes').innerHTML=NET_TYPES.map(([k,n])=>`<button class="chipbtn" data-v="${k}">${n}</button>`).join('');
 const ED_C=5, ED_R=4;
 $('#ntEditor').innerHTML=Array.from({length:ED_C*ED_R},(_,i)=>`<button data-c="${i%ED_C}" data-r="${Math.floor(i/ED_C)}" aria-label="${Math.floor(i/ED_C)+1}행 ${i%ED_C+1}열"></button>`).join('');
 const NSC=0.4;
+/* 직육면체 전개도: 칸 배치(정육면체와 같은 모양) → 실제 직사각형 크기로 펼치기 */
+function cuboidCells(cells,A,B,C,S){
+  const key=(c,r)=>c+','+r, idx=new Map(cells.map((p,i)=>[key(p[0],p[1]),i])), L={X:A,Y:B,Z:C};
+  let cx=0,cy=0; cells.forEach(p=>{cx+=p[0];cy+=p[1];}); cx/=cells.length; cy/=cells.length;
+  let root=0,best=1e9; cells.forEach((p,i)=>{ const d=(p[0]-cx)**2+(p[1]-cy)**2; if(d<best-1e-9){best=d;root=i;} });
+  const st=new Map([[root,{ax:{x:'X',y:'Y',v:'Z'},o:{d:0,u:1,n:2,s:3,e:4,w:5},x0:0,y0:0,par:-1,dir:null}]]), order=[root], q=[root];
+  while(q.length){ const i=q.shift(), P=st.get(i), [c,r]=cells[i];
+    [[1,0,'E'],[-1,0,'W'],[0,1,'S'],[0,-1,'N']].forEach(([dc,dr,dir])=>{ const j=idx.get(key(c+dc,r+dr)); if(j==null||st.has(j)) return;
+      const ax=Object.assign({},P.ax), o=P.o; let no;
+      if(dir==='E'||dir==='W'){ [ax.x,ax.v]=[ax.v,ax.x]; no=dir==='E'?{d:o.e,e:o.u,u:o.w,w:o.d,n:o.n,s:o.s}:{d:o.w,w:o.u,u:o.e,e:o.d,n:o.n,s:o.s}; }
+      else { [ax.y,ax.v]=[ax.v,ax.y]; no=dir==='S'?{d:o.s,s:o.u,u:o.n,n:o.d,e:o.e,w:o.w}:{d:o.n,n:o.u,u:o.s,s:o.d,e:o.e,w:o.w}; }
+      const pw=L[P.ax.x]*S, ph=L[P.ax.y]*S, w=L[ax.x]*S, h=L[ax.y]*S;
+      const x0=dir==='E'?P.x0+pw:dir==='W'?P.x0-w:P.x0, y0=dir==='S'?P.y0+ph:dir==='N'?P.y0-h:P.y0;
+      st.set(j,{ax,o:no,x0,y0,par:i,dir}); order.push(j); q.push(j); }); }
+  const fi=new Map(order.map((ci,k)=>[ci,k]));
+  const faces=order.map(ci=>{ const s0=st.get(ci), w=L[s0.ax.x]*S, h=L[s0.ax.y]*S, x0=s0.x0, y0=s0.y0;
+    const f={pts:rect(x0,-(y0+h),x0+w,-y0),parent:-1,cell:ci};
+    if(s0.par>=0){ f.parent=fi.get(s0.par); f.angle=PI/2;
+      f.edge=s0.dir==='E'?[[x0,-(y0+h)],[x0,-y0]]:s0.dir==='W'?[[x0+w,-(y0+h)],[x0+w,-y0]]:s0.dir==='S'?[[x0,-y0],[x0+w,-y0]]:[[x0,-(y0+h)],[x0+w,-(y0+h)]]; }
+    return f; });
+  const info=cells.map((_,i)=>{ const s0=st.get(i); return s0?{w:L[s0.ax.x],h:L[s0.ax.y],axis:s0.ax.v,bottom:s0.o.d}:null; });
+  const connected=order.length===cells.length, valid=connected&&cells.length===6&&new Set(info.map(x=>x&&x.bottom)).size===6;
+  return {faces,connected,valid,info};
+}
+/* 직육면체 전개도: 칸마다 사용자가 고른 크기(가로×세로)로 펼치고 접기 */
+function cuboidFree(cells,S){
+  const key=(c,r)=>c+','+r, idx=new Map(cells.map((p,i)=>[key(p[0],p[1]),i]));
+  const W=i=>cells[i][2]||2, H=i=>cells[i][3]||2;
+  let cx=0,cy=0; cells.forEach(p=>{cx+=p[0];cy+=p[1];}); cx/=cells.length; cy/=cells.length;
+  let root=0,best=1e9; cells.forEach((p,i)=>{ const d=(p[0]-cx)**2+(p[1]-cy)**2; if(d<best-1e-9){best=d;root=i;} });
+  const L=new Map([[root,{x:0,y:0,par:-1}]]), order=[root], q=[root], gadj=cells.map(()=>[]), mism=[];
+  cells.forEach((p,i)=>[[1,0],[0,1]].forEach(([dc,dr])=>{ const j=idx.get(key(p[0]+dc,p[1]+dr)); if(j==null) return; gadj[i].push(j); gadj[j].push(i);
+    const a=dc?H(i):W(i), b=dc?H(j):W(j); if(a!==b) mism.push([a,b]); }));
+  while(q.length){ const i=q.shift(), P=L.get(i), [c,r]=cells[i];
+    [[1,0,'E'],[-1,0,'W'],[0,1,'S'],[0,-1,'N']].forEach(([dc,dr,dir])=>{ const j=idx.get(key(c+dc,r+dr)); if(j==null||L.has(j)) return;
+      const x=dir==='E'?P.x+W(i):dir==='W'?P.x-W(j):P.x, y=dir==='S'?P.y+H(i):dir==='N'?P.y-H(j):P.y;
+      L.set(j,{x,y,par:i,dir}); order.push(j); q.push(j); }); }
+  const fi=new Map(order.map((ci,k)=>[ci,k])), rects=[];
+  const faces=order.map(ci=>{ const l=L.get(ci), w=W(ci), h=H(ci), x0=l.x, y0=l.y; rects[ci]=[x0,y0,w,h];
+    const f={pts:rect(x0*S,-(y0+h)*S,(x0+w)*S,-y0*S),parent:-1,cell:ci};
+    if(l.par>=0){ const P=L.get(l.par), pw=W(l.par), ph=H(l.par); f.parent=fi.get(l.par); f.angle=PI/2;
+      if(l.dir==='E'||l.dir==='W'){ const xx=l.dir==='E'?x0:x0+w, a0=Math.max(y0,P.y), a1=Math.min(y0+h,P.y+ph); f.edge=[[xx*S,-a1*S],[xx*S,-a0*S]]; }
+      else { const yy=l.dir==='S'?y0:y0+h, a0=Math.max(x0,P.x), a1=Math.min(x0+w,P.x+pw); f.edge=[[a0*S,-yy*S],[a1*S,-yy*S]]; } }
+    return f; });
+  const connected=order.length===cells.length;
+  let ok=false, why='';
+  const same=(i,j)=>(W(i)===W(j)&&H(i)===H(j))||(W(i)===H(j)&&H(i)===W(j));
+  if(!cells.length) why='칸을 눌러 면을 놓아 보세요.';
+  else if(!connected) why='떨어져 있는 면이 있어요. 모든 면이 변으로 이어져야 해요.';
+  else if(cells.length!==6) why=`직육면체는 면이 6개예요. 지금은 ${cells.length}개예요.`;
+  else if(mism.length) why=`맞닿은 변의 길이가 달라요 (${mism[0][0]}${'0136781'.includes(String(mism[0][0]).slice(-1))?'과':'와'} ${mism[0][1]}). 접었을 때 만나는 모서리의 길이는 같아야 해요.`;
+  else { ok=isClosed(foldEdges(faces.map(f=>Object.assign({},f,{pts:f.pts.map(p=>[p[0]/S,p[1]/S]),edge:f.edge&&f.edge.map(p=>[p[0]/S,p[1]/S])})),1));
+    if(ok) why='마주 보는 면 3쌍의 모양과 크기가 같고, 접었을 때 만나는 모서리의 길이가 같아요.';
+    else { const grp=[]; cells.forEach((_,i)=>{ const g=grp.find(g=>same(g[0],i)); if(g) g.push(i); else grp.push([i]); });
+      if(grp.length>1&&!grp.every(g=>g.length%2===0)) why='모양과 크기가 같은 면이 2개씩 3쌍 있어야 해요.';
+      else if(grp.length>1&&gadj.some((l,i)=>l.some(j=>same(i,j)))) why='모양과 크기가 같은 면(마주 보아야 할 면)이 서로 이웃해 있어서, 접으면 겹치는 면과 비는 곳이 생겨요.';
+      else why='접으면 겹치는 면이 생기거나 닫히지 않아요. 면을 놓은 자리와 크기를 다시 살펴보세요.'; } }
+  return {faces,connected,ok,why,rects};
+}
+function edCells(){ return NT.type==='cuboid'?NT.ccells:NT.cells; }
+const SIZE_COLS=['#F2B07E','#93BFE6','#A6CF8A','#F7D46A','#C7A2DC','#F09F9F'];
+function sizeColor(c){ const w=c[2]||2,h=c[3]||2, k=Math.min(w,h)*10+Math.max(w,h); const keys=[...new Set(NT.ccells.map(x=>Math.min(x[2]||2,x[3]||2)*10+Math.max(x[2]||2,x[3]||2)))].sort((a,b)=>a-b); return SIZE_COLS[keys.indexOf(k)%SIZE_COLS.length]; }
 function netRebuild(){
   clearGroup(ntG); ntNet=null;
   const lmat=lineMat(T.objEdge,{width:1.8});
@@ -1474,9 +1563,13 @@ function netRebuild(){
     }
     info='';
   } else if(NT.type==='cuboid'){
-    isBox=true; const {a,b,c}=NT;
-    built=assemble(facesCuboid(a*NSC,b*NSC,c*NSC),i=>FACE_COLORS[i],lmat);
-    info=`<p>가로 <b>${a}</b>, 세로 <b>${b}</b>, 높이 <b>${c}</b>인 직육면체의 전개도예요.</p><p>모양과 크기가 같은 직사각형이 <b>3쌍</b> 있고, 접었을 때 만나는 모서리의 길이는 서로 같아요.</p>`;
+    isBox=true; const cells=NT.ccells;
+    const R=cuboidFree(cells,0.3);
+    if(cells.length) built=assemble(R.faces,i=>sizeColor(cells[R.faces[i].cell]),lmat);
+    if(!cells.length||cells.length!==6||!R.connected){ st.className=R.connected||!cells.length?'status':'status bad'; st.textContent=R.why; }
+    else if(R.ok){ st.className='status ok'; st.textContent='✓ 접으면 직육면체가 돼요. '+R.why; }
+    else { st.className='status bad'; st.textContent='✕ 직육면체가 되지 않아요. '+R.why; }
+    info='<p>직육면체의 전개도가 되려면</p><p>· 모양과 크기가 같은 면이 <b>3쌍</b> 있어야 하고</p><p>· 마주 보는 면끼리는 이웃하지 않아야 하며</p><p>· 접었을 때 만나는 모서리의 길이가 같아야 해요.</p>';
   } else if(NT.type==='prism'){
     const n=NT.n; built=assemble(facesPrism(n,1.1,2),i=>i===0||i===n+1?FACE_COLORS[0]:FACE_COLORS[1+(i%2)],lmat);
     info=`<p><b>${POLY[n]}기둥</b>의 전개도: 밑면 ${POLY[n]}형 <b>2개</b>와 옆면 직사각형 <b>${n}개</b>.</p><p>옆면 직사각형의 가로를 모두 더하면 밑면의 둘레와 같고, 세로는 각기둥의 높이와 같아요.</p>`;
@@ -1493,7 +1586,8 @@ function netRebuild(){
   }
   if(built){ ntNet=built; ntG.add(wrapNet(built)); built.setT(NT.t); }
   if(built&&isBox) netCheckBox();
-  $('#ntCubeSec').hidden=NT.type!=='cube';
+  $('#ntCubeSec').hidden=!(NT.type==='cube'||NT.type==='cuboid');
+  $('#ntEdTitle').textContent=NT.type==='cuboid'?'직육면체 전개도 직접 만들기 · 칸을 눌러 면을 놓아요':'정육면체 전개도 직접 만들기 · 칸을 눌러 정사각형을 놓아요';
   $('#ntPairWrap').hidden=!isBox;
   $('#ntInfo').innerHTML=info;
   ntDims(); syncNetUI();
@@ -1501,8 +1595,10 @@ function netRebuild(){
 }
 function syncNetUI(){
   document.querySelectorAll('#ntTypes button').forEach(x=>x.classList.toggle('on',x.dataset.v===NT.type));
-  const set=new Set(NT.cells.map(p=>p.join(',')));
-  document.querySelectorAll('#ntEditor button').forEach(b=>b.classList.toggle('on',set.has(b.dataset.c+','+b.dataset.r)));
+  const cells=edCells(), at=new Map(cells.map((p,i)=>[p[0]+','+p[1],i])), cub=NT.type==='cuboid';
+  document.querySelectorAll('#ntEditor button').forEach(b=>{ const i=at.get(b.dataset.c+','+b.dataset.r), on=i!=null; b.classList.toggle('on',on);
+    const c=on&&cub?cells[i]:null;
+    b.textContent=c?(c[2]||2)+'×'+(c[3]||2):''; b.style.background=c?sizeColor(c):''; b.style.borderColor=c?'#2A2F45':''; });
   $('#ntPair').checked=NT.pair;
 }
 function netCheckBox(){
@@ -1514,7 +1610,7 @@ function netCheckBox(){
     const n=new V3(0,0,1).transformDirection(cg.matrixWorld); const ab=[Math.abs(n.x),Math.abs(n.y),Math.abs(n.z)]; axes.push(ab.indexOf(Math.max(...ab)));
   });
   b.setT(t0);
-  const valid=b.contents.length===6&&keys.size===6;
+  const valid=NT.type==='cube'?cuboidCells(NT.cells,1,1,1,1).valid:(b.contents.length===6&&keys.size===6);
   if(NT.pair) b.meshes.forEach((m,i)=>m.material.color.set(PAIR_COLORS[axes[i]]));
   if(NT.type==='cube'){
     const st=$('#ntStatus');
@@ -1526,20 +1622,23 @@ function netCheckBox(){
 function slRow(id,label,min,max,step,val,unit){ return `<div class="sl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${label}"><output id="${id}Out">${val}${unit}</output></div>`; }
 function ntDims(){
   const el=$('#ntDimSec'); let h='';
-  if(NT.type==='cuboid') h='<h3>크기</h3>'+slRow('ntA','가로',1,6,1,NT.a,'')+slRow('ntB','세로',1,6,1,NT.b,'')+slRow('ntC','높이',1,6,1,NT.c,'');
+  if(NT.type==='cuboid') h=`<h3>놓을 면의 크기 (가로 × 세로)</h3><div class="fsz"><div class="stepper"><button data-fs="w-" aria-label="가로 줄이기">−</button><span class="val" id="fsW">${NT.fw}</span><button data-fs="w+" aria-label="가로 늘리기">+</button></div><span class="x">×</span><div class="stepper"><button data-fs="h-" aria-label="세로 줄이기">−</button><span class="val" id="fsH">${NT.fh}</span><button data-fs="h+" aria-label="세로 늘리기">+</button></div><button class="btn" data-fs="sw" title="가로와 세로 바꾸기">↔ 바꾸기</button></div><div class="chips fq">${[[4,3],[3,4],[4,2],[2,4],[3,2],[2,3]].map(([w,hh])=>`<button class="chip${w===NT.fw&&hh===NT.fh?' on':''}" data-q="${w},${hh}">${w}×${hh}</button>`).join('')}</div><p class="note">크기를 고르고 칸을 누르면 그 크기의 면이 놓여요. 놓인 면을 다른 크기로 누르면 크기가 바뀌고, 같은 크기로 누르면 지워져요.</p>`;
   else if(NT.type==='prism') h=`<h3>밑면의 변의 수</h3><div class="stepper"><button data-d="-1" aria-label="줄이기">−</button><span class="val">${NT.n}</span><button data-d="1" aria-label="늘리기">+</button><span class="name">${POLY[NT.n]}기둥</span></div>`;
   else if(NT.type==='pyramid') h=`<h3>밑면의 변의 수</h3><div class="stepper"><button data-d="-1" aria-label="줄이기">−</button><span class="val">${NT.pn}</span><button data-d="1" aria-label="늘리기">+</button><span class="name">${POLY[NT.pn]}뿔</span></div>`;
   else if(NT.type==='cyl'||NT.type==='cone') h='<h3>크기</h3>'+slRow('ntR','반지름',1,4,1,NT.r,'')+slRow('ntH','높이',1,8,1,NT.h,'');
-  const key=NT.type+'|'+(NT.type==='prism'?NT.n:NT.type==='pyramid'?NT.pn:'');
+  const key=NT.type+'|'+(NT.type==='prism'?NT.n:NT.type==='pyramid'?NT.pn:NT.type==='cuboid'?NT.fw+'x'+NT.fh:'');
   if(el.dataset.key!==key){ el.innerHTML=h; el.dataset.key=key; }
   else { [['ntA','a'],['ntB','b'],['ntC','c'],['ntR','r'],['ntH','h']].forEach(([id,k])=>{ const s=document.getElementById(id); if(s&&+s.value!==NT[k]){ s.value=NT[k]; document.getElementById(id+'Out').textContent=NT[k]; } }); }
   el.hidden=!h;
 }
 $('#ntDimSec').addEventListener('input',e=>{ const id=e.target.id, v=+e.target.value; const map={ntA:'a',ntB:'b',ntC:'c',ntR:'r',ntH:'h'}; if(!map[id]) return; NT[map[id]]=v; const o=document.getElementById(id+'Out'); if(o) o.textContent=v; held(netRebuild); });
 $('#ntDimSec').addEventListener('change',()=>commit('net'));
-$('#ntDimSec').addEventListener('click',e=>{ const b=e.target.closest('button[data-d]'); if(!b) return; const k=NT.type==='prism'?'n':'pn'; NT[k]=Math.min(8,Math.max(3,NT[k]+ +b.dataset.d)); netRebuild(); });
+$('#ntDimSec').addEventListener('click',e=>{ const f=e.target.closest('[data-fs],[data-q]'); if(f){ if(f.dataset.q){ [NT.fw,NT.fh]=f.dataset.q.split(',').map(Number); } else { const v=f.dataset.fs; if(v==='sw') [NT.fw,NT.fh]=[NT.fh,NT.fw]; else { const k=v[0]==='w'?'fw':'fh'; NT[k]=Math.min(8,Math.max(1,NT[k]+(v[1]==='+'?1:-1))); } } ntDims(); return; }
+  const b=e.target.closest('button[data-d]'); if(!b) return; const k=NT.type==='prism'?'n':'pn'; NT[k]=Math.min(8,Math.max(3,NT[k]+ +b.dataset.d)); netRebuild(); });
 $('#ntTypes').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; NT.type=b.dataset.v; netRebuild(); });
-$('#ntEditor').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const c=+b.dataset.c, r=+b.dataset.r; const k=NT.cells.findIndex(p=>p[0]===c&&p[1]===r); if(k>=0) NT.cells.splice(k,1); else NT.cells.push([c,r]); NT.pick=null; netRebuild(); });
+$('#ntEditor').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const c=+b.dataset.c, r=+b.dataset.r, cells=edCells(); const k=cells.findIndex(p=>p[0]===c&&p[1]===r);
+  if(NT.type==='cuboid'){ if(k>=0&&(cells[k][2]!==NT.fw||cells[k][3]!==NT.fh)){ cells[k]=[c,r,NT.fw,NT.fh]; } else if(k>=0) cells.splice(k,1); else cells.push([c,r,NT.fw,NT.fh]); }
+  else { if(k>=0) cells.splice(k,1); else cells.push([c,r]); } NT.pick=null; netRebuild(); });
 $('#ntPair').addEventListener('change',e=>{ NT.pair=e.target.checked; netRebuild(); });
 function setNetT(t){ NT.t=t; if(ntNet) ntNet.setT(t); $('#ntFold').value=Math.round(t*100); $('#ntFoldOut').textContent=Math.round(t*100)+'%'; $('#ntPlay').textContent=t>=0.999?'▶ 펼치기':'▶ 접기'; }
 $('#ntFold').addEventListener('input',e=>{ NT.anim=null; setNetT(+e.target.value/100); });
@@ -2088,12 +2187,12 @@ ICO.sqpyr=ICO.pyramid;
 const FLY={
   stack:[['st-add','쌓기',ICO.stAdd,()=>{ setTab('stack'); setMode('add'); }],['st-remove','빼기',ICO.stRemove,()=>{ setTab('stack'); setMode('remove'); }],['st-paint','칠하기',ICO.stPaint,()=>{ setTab('stack'); setMode('paint'); }]],
   solid:SOLID_TYPES.map(([k,l])=>['so-'+k,l,ICO[k],()=>{ SO.type=k; solidRebuild(); setTab('solid'); }]),
-  net:[['pl','다각형으로 만들기',ICO.pl,()=>setTab('poly')],['nt-cube','정육면체 전개도 그리기',ICO.ntCube,()=>{ NT.type='cube'; NT.anim=null; netRebuild(); setTab('net'); }],['nt','입체도형 전개도 접기',ICO.nt,()=>{ if(NT.type==='cube') NT.type='cuboid'; NT.anim=null; netRebuild(); setNetT(NT.t); setTab('net'); }]],
+  net:[['pl','다각형으로 만들기',ICO.pl,()=>setTab('poly')],['nt-cube','정육면체 전개도 그리기',ICO.ntCube,()=>{ NT.type='cube'; NT.anim=null; netRebuild(); setTab('net'); }],['nt-cuboid','직육면체 전개도 그리기',ICO.cuboid,()=>{ NT.type='cuboid'; NT.anim=null; netRebuild(); setTab('net'); }],['nt','입체도형 전개도 접기',ICO.nt,()=>{ if(NT.type==='cube'||NT.type==='cuboid') NT.type='prism'; NT.anim=null; netRebuild(); setNetT(NT.t); setTab('net'); }]],
   measure:MS_TYPES.map(([k,l])=>['ms-'+k,l,ICO[k],()=>{ M.type=k; M.fill=false; M.fillN=0; M.picked=[]; msDimsUI(); msRebuild(); setTab('measure'); }]),
 };
 function curItem(){
   if(active==='stack') return 'st-'+ST.mode; if(active==='solid') return 'so-'+SO.type; if(active==='section') return 'sec';
-  if(active==='poly') return 'pl'; if(active==='lathe') return 'lt'; if(active==='net') return NT.type==='cube'?'nt-cube':'nt';
+  if(active==='poly') return 'pl'; if(active==='lathe') return 'lt'; if(active==='net') return NT.type==='cube'?'nt-cube':NT.type==='cuboid'?'nt-cuboid':'nt';
   if(active==='measure') return 'ms-'+M.type; if(active==='volume') return 'vol'; if(active==='build') return 'bd'; if(active==='sketch') return 'sk'; return '';
 }
 const flyEl=$('#flyout'); let flyGroup=null;
@@ -2957,7 +3056,6 @@ let start='stack'; try{ start=localStorage.getItem('geo3d-tab')||'stack'; }catch
 setTab(start);
 requestAnimationFrame(loop);
 })();
-
 </script>
 </body>
 </html>
