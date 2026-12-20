@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="tm-keep-esc" content="1">
+<title>주산 문제 생성기 · TyranoMath 수학 도구존</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: TyranoMath — 연보라·모래색 띠 아래, 둥근 카드에 설정과 문제지, 맨 아래 티라노 꼬리말 */
+:root{
+  --bg:#f6f4fb; --paper:#ffffff; --ink:#2e3a31; --muted:#6f7b73; --line:#e2dcf0;
+  --accent:#2e8b47; --accent-ink:#ffffff; --soft:#e9f6da; --lav:#dccbf5; --sand:#ecdfc8;
+  --spike:#ef9f64; --minus:#d2453c; --ok:#2e8b47;
+  --f-display:"Jua","Gowun Dodum",system-ui,sans-serif;
+  --f-body:"Gowun Dodum","Malgun Gothic",system-ui,sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1a1d21; --paper:#23272b; --ink:#edf2ee; --muted:#9aa59d; --line:#383447;
+  --accent:#6ccb7f; --accent-ink:#10251a; --soft:#26362a; --lav:#4a3f66; --sand:#4a4234;
+  --spike:#f0a877; --minus:#ff8a80; --ok:#7fd19b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1d21; --paper:#23272b; --ink:#edf2ee; --muted:#9aa59d; --line:#383447;
+  --accent:#6ccb7f; --accent-ink:#10251a; --soft:#26362a; --lav:#4a3f66; --sand:#4a4234;
+  --spike:#f0a877; --minus:#ff8a80; --ok:#7fd19b; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+.pagesrow{display:flex;gap:6px}
+.pagesrow input{text-align:center;font-weight:600;min-width:0}
+.step{flex:none;width:38px;font:inherit;font-size:1.1rem;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--accent);cursor:pointer}
+.step:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pagehead{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;padding:8px 12px;background:var(--soft);border-bottom:1px solid var(--line);font-family:var(--f-display);color:var(--accent)}
+.pagehead small{font-family:var(--f-body);color:var(--muted);font-size:.82rem}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:20px}
+.band{height:10px;background:linear-gradient(var(--lav) 0 55%,var(--sand) 55% 100%)}
+header{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap}
+header .dino{width:57px;height:50px;flex:none}
+.brand{display:flex;flex-direction:column;gap:2px}
+.chip{align-self:flex-start;font-family:var(--f-display);font-size:.85rem;color:var(--accent);background:var(--soft);
+  border-radius:999px;padding:2px 10px;letter-spacing:.03em}
+h1{font-family:var(--f-display);font-weight:400;font-size:2.1rem;margin:0;line-height:1.2;text-wrap:balance}
+.sub{color:var(--muted);margin:0;flex-basis:100%}
+.foot{border-top:2px dashed var(--line);padding-top:18px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.foot img{width:57px;height:50px;flex:none}
+.foot p{margin:0;display:flex;flex-direction:column;gap:2px;text-align:right;font-size:.95rem}
+.foot .tag{color:var(--accent);font-family:var(--f-display);font-size:1rem}
+@media (max-width:480px){.foot p{text-align:center}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px 18px}
+.panel h2{grid-column:1/-1;margin:0;font-size:.95rem;font-weight:600;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.panel h2 small{font-weight:400;color:var(--muted);font-size:.82rem}
+.fit{grid-column:1/-1;margin:0;font-size:.88rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.fit b{color:var(--accent)}
+.margins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.margins .field label{font-weight:400}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.lbl{font-size:.78rem;color:var(--muted);letter-spacing:.04em;font-weight:600}
+select,input[type=number]{font:inherit;font-size:.95rem;padding:7px 9px;border:1px solid var(--line);
+  border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1;font:inherit;font-size:.9rem;padding:7px 6px;white-space:nowrap;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:600;padding:9px 18px;border-radius:999px;border:1px solid var(--accent);
+  background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible,.seg button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.meta{margin-left:auto;color:var(--muted);font-size:.85rem}
+.sheetwrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.sheet{display:grid;grid-template-columns:repeat(var(--per,10),minmax(54px,1fr))}
+.pagebreak{grid-column:1/-1;text-align:center;font-size:.78rem;color:var(--muted);padding:6px 0;background:var(--bg);
+  border-bottom:1px solid var(--line);border-top:1px dashed var(--muted);letter-spacing:.06em}
+.prob{border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;margin:0 -1px -1px 0}
+.prob .no{text-align:center;font-family:var(--f-num);font-size:.8rem;color:var(--muted);padding:5px 0;border-bottom:1px solid var(--line);background:var(--soft);min-height:1.9em}
+.prob ol{list-style:none;margin:0;padding:6px 4px;flex:1;display:flex;flex-direction:column;gap:2px}
+.prob li{font-family:var(--f-num);font-size:1.12rem;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prob li.neg{color:var(--minus)}
+.prob .ans{border-top:2px solid var(--accent);min-height:2.2em;display:flex;align-items:center;justify-content:center;
+  padding:4px 10px;font-family:var(--f-num);font-weight:600;font-size:1.12rem;color:var(--ok)}
+.sheet.hide-ans .ans span{visibility:hidden}
+.hprob{display:grid;grid-template-columns:2.2em 1fr minmax(4.5em,auto);align-items:stretch;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0;min-height:2.6em}
+.hprob .no{display:flex;align-items:center;justify-content:center;font-family:var(--f-num);font-size:.8rem;color:var(--muted);background:var(--soft);border-right:1px solid var(--line)}
+.hprob .ex{display:flex;align-items:center;justify-content:center;font-family:var(--f-num);font-size:1.08rem;white-space:nowrap;padding:0 8px;font-variant-numeric:tabular-nums}
+.hprob .ans{display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line);font-family:var(--f-num);font-weight:600;color:var(--ok);padding:0 8px;white-space:nowrap}
+.sheet.md{grid-template-columns:repeat(var(--per,3),minmax(220px,1fr))}
+.wide{grid-column:span 2}
+@media (max-width:420px){.wide{grid-column:auto}}
+/* flash */
+.flash{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 16px;
+  display:flex;flex-direction:column;align-items:center;gap:16px}
+.screen{width:100%;max-width:520px;aspect-ratio:16/8;max-height:260px;border-radius:16px;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:400;
+  font-size:6.5rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;line-height:1}
+.screen.neg{color:var(--minus)}
+.screen .hint{font-family:var(--f-body);font-size:1rem;font-weight:400;color:var(--muted);text-align:center;padding:0 16px}
+.check{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.check input{width:160px;font-family:var(--f-num);font-size:1.1rem;text-align:right}
+.result{min-height:1.5em;font-weight:600}
+.result.good{color:var(--ok)}.result.bad{color:var(--minus)}
+.export{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;
+  display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.export .tt{flex:1 1 220px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.export input[type=text]{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.export label.ck{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.92rem}
+.export .note{flex-basis:100%;margin:0;color:var(--muted);font-size:.82rem}
+.toast{min-height:1.2em;font-size:.88rem;color:var(--ok);font-weight:600}
+@media (max-width:480px){h1{font-size:1.6rem}.meta{margin-left:0;flex-basis:100%}}
+.zone-back{margin-left:auto;align-self:flex-start;font-family:var(--f-display);font-size:1rem;text-decoration:none;color:var(--accent);background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.zone-back:hover{filter:brightness(.97)}
+@media print{.zone-back{display:none!important}}
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <img class="dino" src="data:image/png;base64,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" alt="">
+    <div class="brand"><span class="chip">TyranoMath</span><h1>주산 문제 생성기</h1></div>
+    <a class="zone-back" id="btnZone" href="../toolzone.html" hidden>← 도구존</a>
+    <p class="sub">덧셈·가감산·곱셈·나눗셈 문제를 바로 만들어 줍니다. 시트로 풀거나 플래시 암산으로 연습하세요.</p>
+  </header>
+
+  <section class="panel" aria-label="문제 설정">
+    <div class="field">
+      <span class="lbl">모드</span>
+      <div class="seg" id="modeSeg">
+        <button type="button" data-v="sheet" aria-pressed="true">문제지</button>
+        <button type="button" data-v="flash" aria-pressed="false">플래시 암산</button>
+      </div>
+    </div>
+    <div class="field wide">
+      <span class="lbl">연산</span>
+      <div class="seg" id="opSeg">
+        <button type="button" data-v="add" aria-pressed="false">덧셈</button>
+        <button type="button" data-v="mix" aria-pressed="true">가감산</button>
+        <button type="button" data-v="mul" aria-pressed="false">곱셈</button>
+        <button type="button" data-v="div" aria-pressed="false">나눗셈</button>
+      </div>
+    </div>
+    <div class="field" id="mdAField" hidden>
+      <label for="mdA" id="mdALbl">피승수 자릿수</label>
+      <select id="mdA"><option value="1">1자리</option><option value="2" selected>2자리</option><option value="3">3자리</option><option value="4">4자리</option><option value="5">5자리</option></select>
+    </div>
+    <div class="field" id="mdBField" hidden>
+      <label for="mdB" id="mdBLbl">승수 자릿수</label>
+      <select id="mdB"><option value="1" selected>1자리</option><option value="2">2자리</option><option value="3">3자리</option></select>
+    </div>
+    <div class="field" id="digitsField">
+      <label for="digits">자릿수</label>
+      <select id="digits">
+        <option value="1">1자리</option><option value="2" selected>2자리</option>
+        <option value="3">3자리</option><option value="4">4자리</option><option value="5">5자리</option>
+        <option value="1-2">1~2자리 섞기</option><option value="2-3">2~3자리 섞기</option>
+      </select>
+    </div>
+    <div class="field" id="rowsField">
+      <label for="rows">구수 (줄 수)</label>
+      <select id="rows"></select>
+    </div>
+    <div class="field" id="countField">
+      <label for="count">문제 수</label>
+      <select id="count"><option value="pages" selected>쪽 수로 만들기</option><option value="10">10문제</option><option value="20">20문제</option><option value="30">30문제</option><option value="50">50문제</option></select>
+    </div>
+    <div class="field" id="pagesField">
+      <label for="pages">쪽 수 (1~100)</label>
+      <div class="pagesrow">
+        <button type="button" class="step" id="pagesMinus" aria-label="한 쪽 줄이기">−</button>
+        <input type="number" id="pages" min="1" max="100" step="1" value="5" inputmode="numeric">
+        <button type="button" class="step" id="pagesPlus" aria-label="한 쪽 늘리기">+</button>
+      </div>
+    </div>
+    <div class="field" id="speedField" hidden>
+      <label for="speed">표시 간격</label>
+      <select id="speed">
+        <option value="1500">1.5초 (입문)</option><option value="1000" selected>1.0초</option>
+        <option value="700">0.7초</option><option value="500">0.5초</option><option value="350">0.35초 (상급)</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="panel" id="pagePanel" aria-label="용지 설정">
+    <h2>용지 설정 <small>한글의 [쪽 → 편집 용지] 값과 똑같이 맞추면 문제가 여백 안에 꼭 맞게 만들어집니다</small></h2>
+    <div class="field">
+      <label for="paper">용지 종류</label>
+      <select id="paper">
+        <option value="210x297" selected>A4 (210×297)</option><option value="257x364">B4 (257×364)</option>
+        <option value="182x257">B5 (182×257)</option><option value="297x420">A3 (297×420)</option>
+        <option value="215.9x279.4">Letter (216×279)</option><option value="custom">직접 입력</option>
+      </select>
+    </div>
+    <div class="field">
+      <span class="lbl">폭 × 길이 (mm)</span>
+      <div class="margins" style="grid-template-columns:1fr 1fr">
+        <input type="number" id="pw" min="50" max="600" step="0.1" value="210" aria-label="용지 폭 (mm)">
+        <input type="number" id="ph" min="50" max="900" step="0.1" value="297" aria-label="용지 길이 (mm)">
+      </div>
+    </div>
+    <div class="field">
+      <span class="lbl">용지 방향</span>
+      <div class="seg" id="orientSeg">
+        <button type="button" data-v="p" aria-pressed="true">세로</button>
+        <button type="button" data-v="l" aria-pressed="false">가로</button>
+      </div>
+    </div>
+    <div class="field" style="grid-column:span 2;min-width:min(100%,320px)">
+      <span class="lbl">용지 여백 (mm)</span>
+      <div class="margins">
+        <div class="field"><label for="mTop">위쪽</label><input type="number" id="mTop" min="0" max="100" step="0.5" value="10"></div>
+        <div class="field"><label for="mHeader">머리말</label><input type="number" id="mHeader" min="0" max="100" step="0.5" value="10"></div>
+        <div class="field"><label for="mLeft">왼쪽</label><input type="number" id="mLeft" min="0" max="100" step="0.5" value="20"></div>
+        <div class="field"><label for="mRight">오른쪽</label><input type="number" id="mRight" min="0" max="100" step="0.5" value="20"></div>
+        <div class="field"><label for="mFooter">꼬리말</label><input type="number" id="mFooter" min="0" max="100" step="0.5" value="10"></div>
+        <div class="field"><label for="mBottom">아래쪽</label><input type="number" id="mBottom" min="0" max="100" step="0.5" value="10"></div>
+      </div>
+    </div>
+    <p class="fit" id="fitInfo"></p>
+  </section>
+
+  <div class="actions" id="sheetActions">
+    <button class="btn" id="gen" type="button">새 문제 만들기</button>
+    <button class="btn ghost" id="toggleAns" type="button">정답 보기</button>
+    <span class="meta" id="meta"></span>
+  </div>
+
+  <section class="export" id="exportBox" aria-label="한글 파일로 저장">
+    <div class="tt">
+      <label class="lbl" for="docTitle">문제지 제목</label>
+      <input type="text" id="docTitle" value="주산 연산 문제">
+    </div>
+    <label class="ck"><input type="checkbox" id="optNo" checked> 문제 번호</label>
+    <label class="ck"><input type="checkbox" id="optName" checked> 이름·날짜·점수 칸</label>
+    <label class="ck"><input type="checkbox" id="optKey" checked> 정답지 (다음 쪽)</label>
+    <label class="ck"><input type="checkbox" id="optFoot" checked> 꼬리말에 TyranoMath 표시</label>
+    <button class="btn" id="saveHwp" type="button">한글 파일로 저장 (.hwpx)</button>
+    <span class="toast" id="toast" aria-live="polite"></span>
+    <p class="note">지금 화면에 보이는 문제가 위 용지 설정 그대로 저장됩니다. 한글 2014 이상, 한컴오피스 한글 뷰어, 한컴독스에서 열 수 있어요.</p>
+  </section>
+
+  <div class="sheetwrap" id="sheetWrap"><section class="sheet hide-ans" id="sheet" aria-label="문제지"></section></div>
+
+  <section class="flash" id="flash" hidden aria-label="플래시 암산">
+    <div class="screen" id="screen" aria-live="polite"><span class="hint">시작을 누르면 숫자가 하나씩 나타납니다</span></div>
+    <div class="check">
+      <button class="btn" id="start" type="button">시작</button>
+      <input type="number" id="answer" inputmode="numeric" placeholder="답 입력" aria-label="답 입력">
+      <button class="btn ghost" id="submit" type="button">채점</button>
+    </div>
+    <div class="result" id="result" aria-live="polite"></div>
+  </section>
+  <footer class="foot">
+    <img src="data:image/png;base64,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" alt="티라노매스 공룡">
+    <p><span>© 2026 TyranoMath 백태진 All rights reserved.</span></p>
+  </footer>
+</div>
+
+<script>
+var TPL={"version.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\" ?><hv:HCFVersion xmlns:hv=\"http://www.hancom.co.kr/hwpml/2011/version\" tagetApplication=\"WORDPROCESSOR\" major=\"5\" minor=\"1\" micro=\"1\" buildNumber=\"0\" os=\"1\" xmlVersion=\"1.5\" application=\"Hancom Office Hangul\" appVersion=\"13, 0, 0, 1408 WIN32LEWindows_10\"/>", "META-INF/container.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\" ?><ocf:container xmlns:ocf=\"urn:oasis:names:tc:opendocument:xmlns:container\" xmlns:hpf=\"http://www.hancom.co.kr/schema/2011/hpf\"><ocf:rootfiles><ocf:rootfile full-path=\"Contents/content.hpf\" media-type=\"application/hwpml-package+xml\"/><ocf:rootfile full-path=\"Preview/PrvText.txt\" media-type=\"text/plain\"/><ocf:rootfile full-path=\"META-INF/container.rdf\" media-type=\"application/rdf+xml\"/><\/ocf:rootfiles><\/ocf:container>", "META-INF/manifest.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\" ?><odf:manifest xmlns:odf=\"urn:oasis:names:tc:opendocument:xmlns:manifest:1.0\"/>", "META-INF/container.rdf": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\" ?><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"><rdf:Description rdf:about=\"\"><ns0:hasPart xmlns:ns0=\"http://www.hancom.co.kr/hwpml/2016/meta/pkg#\" rdf:resource=\"Contents/header.xml\"/><\/rdf:Description><rdf:Description rdf:about=\"Contents/header.xml\"><rdf:type rdf:resource=\"http://www.hancom.co.kr/hwpml/2016/meta/pkg#HeaderFile\"/><\/rdf:Description><rdf:Description rdf:about=\"\"><ns0:hasPart xmlns:ns0=\"http://www.hancom.co.kr/hwpml/2016/meta/pkg#\" rdf:resource=\"Contents/section0.xml\"/><\/rdf:Description><rdf:Description rdf:about=\"Contents/section0.xml\"><rdf:type rdf:resource=\"http://www.hancom.co.kr/hwpml/2016/meta/pkg#SectionFile\"/><\/rdf:Description><rdf:Description rdf:about=\"\"><rdf:type rdf:resource=\"http://www.hancom.co.kr/hwpml/2016/meta/pkg#Document\"/><\/rdf:Description><\/rdf:RDF>", "Contents/content.hpf": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\" ?><opf:package xmlns:ha=\"http://www.hancom.co.kr/hwpml/2011/app\" xmlns:hp=\"http://www.hancom.co.kr/hwpml/2011/paragraph\" xmlns:hp10=\"http://www.hancom.co.kr/hwpml/2016/paragraph\" xmlns:hs=\"http://www.hancom.co.kr/hwpml/2011/section\" xmlns:hc=\"http://www.hancom.co.kr/hwpml/2011/core\" xmlns:hh=\"http://www.hancom.co.kr/hwpml/2011/head\" xmlns:hhs=\"http://www.hancom.co.kr/hwpml/2011/history\" xmlns:hm=\"http://www.hancom.co.kr/hwpml/2011/master-page\" xmlns:hpf=\"http://www.hancom.co.kr/schema/2011/hpf\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:opf=\"http://www.idpf.org/2007/opf/\" xmlns:ooxmlchart=\"http://www.hancom.co.kr/hwpml/2016/ooxmlchart\" xmlns:hwpunitchar=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\" xmlns:epub=\"http://www.idpf.org/2007/ops\" xmlns:config=\"urn:oasis:names:tc:opendocument:xmlns:config:1.0\" version=\"\" unique-identifier=\"\" id=\"\"><opf:metadata><opf:title/><opf:language>ko<\/opf:language><opf:meta name=\"creator\" content=\"text\">주산 문제 생성기<\/opf:meta><opf:meta name=\"subject\" content=\"text\"/><opf:meta name=\"description\" content=\"text\"/><opf:meta name=\"lastsaveby\" content=\"text\">주산 문제 생성기<\/opf:meta><opf:meta name=\"CreatedDate\" content=\"text\">2025-09-17T04:32:50Z<\/opf:meta><opf:meta name=\"ModifiedDate\" content=\"text\">2025-09-17T04:33:13Z<\/opf:meta><opf:meta name=\"date\" content=\"text\">2025년 9월 17일 수요일 오후 1:32:50<\/opf:meta><opf:meta name=\"keyword\" content=\"text\"/><\/opf:metadata><opf:manifest><opf:item id=\"header\" href=\"Contents/header.xml\" media-type=\"application/xml\"/><opf:item id=\"section0\" href=\"Contents/section0.xml\" media-type=\"application/xml\"/><opf:item id=\"settings\" href=\"settings.xml\" media-type=\"application/xml\"/><\/opf:manifest><opf:spine><opf:itemref idref=\"header\" linear=\"yes\"/><opf:itemref idref=\"section0\" linear=\"yes\"/><\/opf:spine><\/opf:package>", "settings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\" ?><ha:HWPApplicationSetting xmlns:ha=\"http://www.hancom.co.kr/hwpml/2011/app\" xmlns:config=\"urn:oasis:names:tc:opendocument:xmlns:config:1.0\"><ha:CaretPosition listIDRef=\"0\" paraIDRef=\"0\" pos=\"16\"/><\/ha:HWPApplicationSetting>", "Preview/PrvText.txt": "\n", "Contents/header.xml": "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>\n<hh:head xmlns:ha=\"http://www.hancom.co.kr/hwpml/2011/app\" xmlns:hp=\"http://www.hancom.co.kr/hwpml/2011/paragraph\" xmlns:hp10=\"http://www.hancom.co.kr/hwpml/2016/paragraph\" xmlns:hs=\"http://www.hancom.co.kr/hwpml/2011/section\" xmlns:hc=\"http://www.hancom.co.kr/hwpml/2011/core\" xmlns:hh=\"http://www.hancom.co.kr/hwpml/2011/head\" xmlns:hhs=\"http://www.hancom.co.kr/hwpml/2011/history\" xmlns:hm=\"http://www.hancom.co.kr/hwpml/2011/master-page\" xmlns:hpf=\"http://www.hancom.co.kr/schema/2011/hpf\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:opf=\"http://www.idpf.org/2007/opf/\" xmlns:ooxmlchart=\"http://www.hancom.co.kr/hwpml/2016/ooxmlchart\" xmlns:hwpunitchar=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\" xmlns:epub=\"http://www.idpf.org/2007/ops\" xmlns:config=\"urn:oasis:names:tc:opendocument:xmlns:config:1.0\" version=\"1.5\" secCnt=\"1\"><hh:beginNum page=\"1\" footnote=\"1\" endnote=\"1\" pic=\"1\" tbl=\"1\" equation=\"1\"/><hh:refList><hh:fontfaces itemCnt=\"7\"><hh:fontface lang=\"HANGUL\" fontCnt=\"2\"><hh:font id=\"0\" face=\"함초롬돋움\" type=\"TTF\" isEmbedded=\"0\"><hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/><\/hh:font><hh:font id=\"1\" face=\"함초롬바탕\" type=\"TTF\" isEmbedded=\"0\"><hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/><\/hh:font><\/hh:fontface><hh:fontface lang=\"LATIN\" fontCnt=\"2\"><hh:font id=\"0\" face=\"함초롬돋움\" type=\"TTF\" isEmbedded=\"0\"><hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/><\/hh:font><hh:font id=\"1\" face=\"함초롬바탕\" type=\"TTF\" isEmbedded=\"0\"><hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/><\/hh:font><\/hh:fontface><hh:fontface lang=\"HANJA\" fontCnt=\"2\"><hh:font id=\"0\" face=\"함초롬돋움\" type=\"TTF\" isEmbedded=\"0\"><hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/><\/hh:font><hh:font id=\"1\" face=\"함초롬바탕\" type=\"TTF\" isEmbedded=\"0\"><hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/><\/hh:font><\/hh:fontface><hh:fontface lang=\"JAPANESE\" fontCnt=\"2\"><hh:font id=\"0\" face=\"함초롬돋움\" type=\"TTF\" isEmbedded=\"0\"><hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/><\/hh:font><hh:font id=\"1\" face=\"함초롬바탕\" type=\"TTF\" isEmbedded=\"0\"><hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/><\/hh:font><\/hh:fontface><hh:fontface lang=\"OTHER\" fontCnt=\"2\"><hh:font id=\"0\" face=\"함초롬돋움\" type=\"TTF\" isEmbedded=\"0\"><hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/><\/hh:font><hh:font id=\"1\" face=\"함초롬바탕\" type=\"TTF\" isEmbedded=\"0\"><hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/><\/hh:font><\/hh:fontface><hh:fontface lang=\"SYMBOL\" fontCnt=\"2\"><hh:font id=\"0\" face=\"함초롬돋움\" type=\"TTF\" isEmbedded=\"0\"><hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/><\/hh:font><hh:font id=\"1\" face=\"함초롬바탕\" type=\"TTF\" isEmbedded=\"0\"><hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/><\/hh:font><\/hh:fontface><hh:fontface lang=\"USER\" fontCnt=\"2\"><hh:font id=\"0\" face=\"함초롬돋움\" type=\"TTF\" isEmbedded=\"0\"><hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/><\/hh:font><hh:font id=\"1\" face=\"함초롬바탕\" type=\"TTF\" isEmbedded=\"0\"><hh:typeInfo familyType=\"FCAT_GOTHIC\" weight=\"6\" proportion=\"4\" contrast=\"0\" strokeVariation=\"1\" armStyle=\"1\" letterform=\"1\" midline=\"1\" xHeight=\"1\"/><\/hh:font><\/hh:fontface><\/hh:fontfaces><hh:borderFills itemCnt=\"6\"><hh:borderFill id=\"1\" threeD=\"0\" shadow=\"0\" centerLine=\"NONE\" breakCellSeparateLine=\"0\"><hh:slash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/><hh:backSlash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/><hh:leftBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/><hh:rightBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/><hh:topBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/><hh:bottomBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/><hh:diagonal type=\"SOLID\" width=\"0.1 mm\" color=\"#000000\"/><\/hh:borderFill><hh:borderFill id=\"2\" threeD=\"0\" shadow=\"0\" centerLine=\"NONE\" breakCellSeparateLine=\"0\"><hh:slash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/><hh:backSlash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/><hh:leftBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/><hh:rightBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/><hh:topBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/><hh:bottomBorder type=\"NONE\" width=\"0.1 mm\" color=\"#000000\"/><hh:diagonal type=\"SOLID\" width=\"0.1 mm\" color=\"#000000\"/><hc:fillBrush><hc:winBrush faceColor=\"none\" hatchColor=\"#999999\" alpha=\"0\"/><\/hc:fillBrush><\/hh:borderFill><hh:borderFill id=\"3\" threeD=\"0\" shadow=\"0\" centerLine=\"NONE\" breakCellSeparateLine=\"0\"><hh:slash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/><hh:backSlash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/><hh:leftBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hh:rightBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hh:topBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hh:bottomBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hh:diagonal type=\"SOLID\" width=\"0.1 mm\" color=\"#000000\"/><\/hh:borderFill><hh:borderFill id=\"4\" threeD=\"0\" shadow=\"0\" centerLine=\"NONE\" breakCellSeparateLine=\"0\"><hh:slash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/><hh:backSlash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/><hh:leftBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hh:rightBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hh:topBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hh:bottomBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hh:diagonal type=\"SOLID\" width=\"0.1 mm\" color=\"#000000\"/><hc:fillBrush><hc:winBrush faceColor=\"#FFF2CC\" hatchColor=\"#999999\" alpha=\"0\"/><\/hc:fillBrush><\/hh:borderFill><hh:borderFill id=\"5\" threeD=\"0\" shadow=\"0\" centerLine=\"NONE\" breakCellSeparateLine=\"0\"><hh:slash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/><hh:backSlash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/><hh:leftBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hh:rightBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hh:topBorder type=\"SOLID\" width=\"0.5 mm\" color=\"#000000\"/><hh:bottomBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hh:diagonal type=\"SOLID\" width=\"0.1 mm\" color=\"#000000\"/><\/hh:borderFill><hh:borderFill id=\"6\" threeD=\"0\" shadow=\"0\" centerLine=\"NONE\" breakCellSeparateLine=\"0\"><hh:slash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/><hh:backSlash type=\"NONE\" Crooked=\"0\" isCounter=\"0\"/><hh:leftBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hh:rightBorder type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hh:topBorder type=\"NONE\" width=\"0.12 mm\" color=\"#000000\"/><hh:bottomBorder type=\"NONE\" width=\"0.12 mm\" color=\"#000000\"/><hh:diagonal type=\"SOLID\" width=\"0.1 mm\" color=\"#000000\"/><\/hh:borderFill><\/hh:borderFills><hh:charProperties itemCnt=\"15\"><hh:charPr id=\"0\" height=\"1000\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"1\" latin=\"1\" hanja=\"1\" japanese=\"1\" other=\"1\" symbol=\"1\" user=\"1\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/><hh:strikeout shape=\"NONE\" color=\"#000000\"/><hh:outline type=\"NONE\"/><hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/><\/hh:charPr><hh:charPr id=\"1\" height=\"1000\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/><hh:strikeout shape=\"NONE\" color=\"#000000\"/><hh:outline type=\"NONE\"/><hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/><\/hh:charPr><hh:charPr id=\"2\" height=\"900\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/><hh:strikeout shape=\"NONE\" color=\"#000000\"/><hh:outline type=\"NONE\"/><hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/><\/hh:charPr><hh:charPr id=\"3\" height=\"900\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"1\" latin=\"1\" hanja=\"1\" japanese=\"1\" other=\"1\" symbol=\"1\" user=\"1\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/><hh:strikeout shape=\"NONE\" color=\"#000000\"/><hh:outline type=\"NONE\"/><hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/><\/hh:charPr><hh:charPr id=\"4\" height=\"900\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:spacing hangul=\"-5\" latin=\"-5\" hanja=\"-5\" japanese=\"-5\" other=\"-5\" symbol=\"-5\" user=\"-5\"/><hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/><hh:strikeout shape=\"NONE\" color=\"#000000\"/><hh:outline type=\"NONE\"/><hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/><\/hh:charPr><hh:charPr id=\"5\" height=\"1600\" textColor=\"#2E74B5\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/><hh:strikeout shape=\"NONE\" color=\"#000000\"/><hh:outline type=\"NONE\"/><hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/><\/hh:charPr><hh:charPr id=\"6\" height=\"1100\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/><hh:strikeout shape=\"NONE\" color=\"#000000\"/><hh:outline type=\"NONE\"/><hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/><\/hh:charPr><hh:charPr id=\"7\" height=\"1700\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:bold/><hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/><hh:strikeout shape=\"NONE\" color=\"#000000\"/><hh:outline type=\"NONE\"/><hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/><\/hh:charPr><hh:charPr id=\"8\" height=\"1200\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:bold/><hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/><hh:strikeout shape=\"NONE\" color=\"#000000\"/><hh:outline type=\"NONE\"/><hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/><\/hh:charPr><hh:charPr id=\"9\" height=\"1200\" textColor=\"#C00000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:bold/><hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/><hh:strikeout shape=\"NONE\" color=\"#000000\"/><hh:outline type=\"NONE\"/><hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/><\/hh:charPr><hh:charPr id=\"10\" height=\"1000\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:bold/><hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/><hh:strikeout shape=\"NONE\" color=\"#000000\"/><hh:outline type=\"NONE\"/><hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/><\/hh:charPr><hh:charPr id=\"11\" height=\"1000\" textColor=\"#444444\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/><hh:strikeout shape=\"NONE\" color=\"#000000\"/><hh:outline type=\"NONE\"/><hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/><\/hh:charPr><hh:charPr id=\"12\" height=\"1150\" textColor=\"#1F5FA8\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:bold/><hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/><hh:strikeout shape=\"NONE\" color=\"#000000\"/><hh:outline type=\"NONE\"/><hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/><\/hh:charPr><hh:charPr id=\"13\" height=\"800\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/><hh:strikeout shape=\"NONE\" color=\"#000000\"/><hh:outline type=\"NONE\"/><hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/><\/hh:charPr><hh:charPr id=\"14\" height=\"850\" textColor=\"#5E7D66\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:spacing hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:relSz hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/><hh:offset hangul=\"0\" latin=\"0\" hanja=\"0\" japanese=\"0\" other=\"0\" symbol=\"0\" user=\"0\"/><hh:underline type=\"NONE\" shape=\"SOLID\" color=\"#000000\"/><hh:strikeout shape=\"NONE\" color=\"#000000\"/><hh:outline type=\"NONE\"/><hh:shadow type=\"NONE\" color=\"#C0C0C0\" offsetX=\"10\" offsetY=\"10\"/><\/hh:charPr><\/hh:charProperties><hh:tabProperties itemCnt=\"3\"><hh:tabPr id=\"0\" autoTabLeft=\"0\" autoTabRight=\"0\"/><hh:tabPr id=\"1\" autoTabLeft=\"1\" autoTabRight=\"0\"/><hh:tabPr id=\"2\" autoTabLeft=\"0\" autoTabRight=\"1\"/><\/hh:tabProperties><hh:numberings itemCnt=\"1\"><hh:numbering id=\"1\" start=\"0\"><hh:paraHead start=\"1\" level=\"1\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"DIGIT\" charPrIDRef=\"4294967295\" checkable=\"0\">^1.<\/hh:paraHead><hh:paraHead start=\"1\" level=\"2\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"HANGUL_SYLLABLE\" charPrIDRef=\"4294967295\" checkable=\"0\">^2.<\/hh:paraHead><hh:paraHead start=\"1\" level=\"3\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"DIGIT\" charPrIDRef=\"4294967295\" checkable=\"0\">^3)<\/hh:paraHead><hh:paraHead start=\"1\" level=\"4\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"HANGUL_SYLLABLE\" charPrIDRef=\"4294967295\" checkable=\"0\">^4)<\/hh:paraHead><hh:paraHead start=\"1\" level=\"5\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"DIGIT\" charPrIDRef=\"4294967295\" checkable=\"0\">(^5)<\/hh:paraHead><hh:paraHead start=\"1\" level=\"6\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"HANGUL_SYLLABLE\" charPrIDRef=\"4294967295\" checkable=\"0\">(^6)<\/hh:paraHead><hh:paraHead start=\"1\" level=\"7\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"CIRCLED_DIGIT\" charPrIDRef=\"4294967295\" checkable=\"1\">^7<\/hh:paraHead><hh:paraHead start=\"1\" level=\"8\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"CIRCLED_HANGUL_SYLLABLE\" charPrIDRef=\"4294967295\" checkable=\"1\">^8<\/hh:paraHead><hh:paraHead start=\"1\" level=\"9\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"HANGUL_JAMO\" charPrIDRef=\"4294967295\" checkable=\"0\"/><hh:paraHead start=\"1\" level=\"10\" align=\"LEFT\" useInstWidth=\"1\" autoIndent=\"1\" widthAdjust=\"0\" textOffsetType=\"PERCENT\" textOffset=\"50\" numFormat=\"ROMAN_SMALL\" charPrIDRef=\"4294967295\" checkable=\"1\"/><\/hh:numbering><\/hh:numberings><hh:paraProperties itemCnt=\"24\"><hh:paraPr id=\"0\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"1\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"1500\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"3000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"2\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"0\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"1000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"2000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"3\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"1\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"2000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"4000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"4\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"2\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"3000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"6000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"5\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"3\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"4000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"8000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"6\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"4\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"5000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"10000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"7\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"5\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"6000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"12000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"8\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"6\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"7000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"14000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"9\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"150\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"150\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"10\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"-1310\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"130\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"-2620\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"130\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"11\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"130\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"130\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"12\" tabPrIDRef=\"1\" condense=\"20\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"1200\" unit=\"HWPUNIT\"/><hc:next value=\"300\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"2400\" unit=\"HWPUNIT\"/><hc:next value=\"600\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"13\" tabPrIDRef=\"2\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"700\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"1400\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"14\" tabPrIDRef=\"2\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"1100\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"700\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"2200\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"1400\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"15\" tabPrIDRef=\"2\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"2200\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"700\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"4400\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"1400\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"16\" tabPrIDRef=\"1\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/paragraph\"><hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"8\"/><\/hp:case><hp:default><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><\/hp:default><\/hp:switch><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"9000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"18000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"17\" tabPrIDRef=\"1\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/paragraph\"><hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"9\"/><\/hp:case><hp:default><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><\/hp:default><\/hp:switch><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"10000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"20000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"18\" tabPrIDRef=\"1\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/paragraph\"><hh:heading type=\"OUTLINE\" idRef=\"0\" level=\"7\"/><\/hp:case><hp:default><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><\/hp:default><\/hp:switch><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"8000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"16000\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"19\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"KEEP_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"800\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"150\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"1600\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"150\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"20\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"RIGHT\" vertical=\"BASELINE\"/><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"100\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"100\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"21\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"CENTER\" vertical=\"BASELINE\"/><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"100\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"100\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"22\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"150\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"150\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><hh:paraPr id=\"23\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\" textDir=\"LTR\"><hh:align horizontal=\"CENTER\" vertical=\"BASELINE\"/><hh:heading type=\"NONE\" idRef=\"0\" level=\"0\"/><hh:breakSetting breakLatinWord=\"KEEP_WORD\" breakNonLatinWord=\"BREAK_WORD\" widowOrphan=\"0\" keepWithNext=\"0\" keepLines=\"0\" pageBreakBefore=\"0\" lineWrap=\"BREAK\"/><hh:autoSpacing eAsianEng=\"0\" eAsianNum=\"0\"/><hp:switch><hp:case hp:required-namespace=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\"><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"130\" unit=\"HWPUNIT\"/><\/hp:case><hp:default><hh:margin><hc:intent value=\"0\" unit=\"HWPUNIT\"/><hc:left value=\"0\" unit=\"HWPUNIT\"/><hc:right value=\"0\" unit=\"HWPUNIT\"/><hc:prev value=\"0\" unit=\"HWPUNIT\"/><hc:next value=\"0\" unit=\"HWPUNIT\"/><\/hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"130\" unit=\"HWPUNIT\"/><\/hp:default><\/hp:switch><hh:border borderFillIDRef=\"2\" offsetLeft=\"0\" offsetRight=\"0\" offsetTop=\"0\" offsetBottom=\"0\" connect=\"0\" ignoreMargin=\"0\"/><\/hh:paraPr><\/hh:paraProperties><hh:styles itemCnt=\"23\"><hh:style id=\"0\" type=\"PARA\" name=\"바탕글\" engName=\"Normal\" paraPrIDRef=\"0\" charPrIDRef=\"0\" nextStyleIDRef=\"0\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"1\" type=\"PARA\" name=\"본문\" engName=\"Body\" paraPrIDRef=\"1\" charPrIDRef=\"0\" nextStyleIDRef=\"1\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"2\" type=\"PARA\" name=\"개요 1\" engName=\"Outline 1\" paraPrIDRef=\"2\" charPrIDRef=\"0\" nextStyleIDRef=\"2\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"3\" type=\"PARA\" name=\"개요 2\" engName=\"Outline 2\" paraPrIDRef=\"3\" charPrIDRef=\"0\" nextStyleIDRef=\"3\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"4\" type=\"PARA\" name=\"개요 3\" engName=\"Outline 3\" paraPrIDRef=\"4\" charPrIDRef=\"0\" nextStyleIDRef=\"4\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"5\" type=\"PARA\" name=\"개요 4\" engName=\"Outline 4\" paraPrIDRef=\"5\" charPrIDRef=\"0\" nextStyleIDRef=\"5\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"6\" type=\"PARA\" name=\"개요 5\" engName=\"Outline 5\" paraPrIDRef=\"6\" charPrIDRef=\"0\" nextStyleIDRef=\"6\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"7\" type=\"PARA\" name=\"개요 6\" engName=\"Outline 6\" paraPrIDRef=\"7\" charPrIDRef=\"0\" nextStyleIDRef=\"7\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"8\" type=\"PARA\" name=\"개요 7\" engName=\"Outline 7\" paraPrIDRef=\"8\" charPrIDRef=\"0\" nextStyleIDRef=\"8\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"9\" type=\"PARA\" name=\"개요 8\" engName=\"Outline 8\" paraPrIDRef=\"18\" charPrIDRef=\"0\" nextStyleIDRef=\"9\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"10\" type=\"PARA\" name=\"개요 9\" engName=\"Outline 9\" paraPrIDRef=\"16\" charPrIDRef=\"0\" nextStyleIDRef=\"10\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"11\" type=\"PARA\" name=\"개요 10\" engName=\"Outline 10\" paraPrIDRef=\"17\" charPrIDRef=\"0\" nextStyleIDRef=\"11\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"12\" type=\"CHAR\" name=\"쪽 번호\" engName=\"Page Number\" paraPrIDRef=\"0\" charPrIDRef=\"1\" nextStyleIDRef=\"0\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"13\" type=\"CHAR\" name=\"줄 번호\" engName=\"Line Number\" paraPrIDRef=\"0\" charPrIDRef=\"0\" nextStyleIDRef=\"0\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"14\" type=\"PARA\" name=\"머리말\" engName=\"Header\" paraPrIDRef=\"9\" charPrIDRef=\"2\" nextStyleIDRef=\"14\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"15\" type=\"PARA\" name=\"각주\" engName=\"Footnote\" paraPrIDRef=\"10\" charPrIDRef=\"3\" nextStyleIDRef=\"15\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"16\" type=\"PARA\" name=\"미주\" engName=\"Endnote\" paraPrIDRef=\"10\" charPrIDRef=\"3\" nextStyleIDRef=\"16\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"17\" type=\"PARA\" name=\"메모\" engName=\"Memo\" paraPrIDRef=\"11\" charPrIDRef=\"4\" nextStyleIDRef=\"17\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"18\" type=\"PARA\" name=\"차례 제목\" engName=\"TOC Heading\" paraPrIDRef=\"12\" charPrIDRef=\"5\" nextStyleIDRef=\"18\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"19\" type=\"PARA\" name=\"차례 1\" engName=\"TOC 1\" paraPrIDRef=\"13\" charPrIDRef=\"6\" nextStyleIDRef=\"19\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"20\" type=\"PARA\" name=\"차례 2\" engName=\"TOC 2\" paraPrIDRef=\"14\" charPrIDRef=\"6\" nextStyleIDRef=\"20\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"21\" type=\"PARA\" name=\"차례 3\" engName=\"TOC 3\" paraPrIDRef=\"15\" charPrIDRef=\"6\" nextStyleIDRef=\"21\" langID=\"1042\" lockForm=\"0\"/><hh:style id=\"22\" type=\"PARA\" name=\"캡션\" engName=\"Caption\" paraPrIDRef=\"19\" charPrIDRef=\"0\" nextStyleIDRef=\"22\" langID=\"1042\" lockForm=\"0\"/><\/hh:styles><\/hh:refList><hh:compatibleDocument targetProgram=\"HWP201X\"><hh:layoutCompatibility/><\/hh:compatibleDocument><hh:docOption><hh:linkinfo path=\"\" pageInherit=\"0\" footnoteInherit=\"0\"/><\/hh:docOption><hh:metaTag>{\"name\":\"\"}<\/hh:metaTag><hh:trackchageConfig flags=\"56\"/><\/hh:head>", "__secHead": "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>\n<hs:sec xmlns:ha=\"http://www.hancom.co.kr/hwpml/2011/app\" xmlns:hp=\"http://www.hancom.co.kr/hwpml/2011/paragraph\" xmlns:hp10=\"http://www.hancom.co.kr/hwpml/2016/paragraph\" xmlns:hs=\"http://www.hancom.co.kr/hwpml/2011/section\" xmlns:hc=\"http://www.hancom.co.kr/hwpml/2011/core\" xmlns:hh=\"http://www.hancom.co.kr/hwpml/2011/head\" xmlns:hhs=\"http://www.hancom.co.kr/hwpml/2011/history\" xmlns:hm=\"http://www.hancom.co.kr/hwpml/2011/master-page\" xmlns:hpf=\"http://www.hancom.co.kr/schema/2011/hpf\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:opf=\"http://www.idpf.org/2007/opf/\" xmlns:ooxmlchart=\"http://www.hancom.co.kr/hwpml/2016/ooxmlchart\" xmlns:hwpunitchar=\"http://www.hancom.co.kr/hwpml/2016/HwpUnitChar\" xmlns:epub=\"http://www.idpf.org/2007/ops\" xmlns:config=\"urn:oasis:names:tc:opendocument:xmlns:config:1.0\"><hp:p id=\"0\" paraPrIDRef=\"0\" styleIDRef=\"0\" pageBreak=\"0\" columnBreak=\"0\" merged=\"0\"><hp:run charPrIDRef=\"0\"><hp:secPr id=\"\" textDirection=\"HORIZONTAL\" spaceColumns=\"1134\" tabStop=\"8000\" tabStopVal=\"4000\" tabStopUnit=\"HWPUNIT\" outlineShapeIDRef=\"1\" memoShapeIDRef=\"0\" textVerticalWidthHead=\"0\" masterPageCnt=\"0\"><hp:grid lineGrid=\"0\" charGrid=\"0\" wonggojiFormat=\"0\"/><hp:startNum pageStartsOn=\"BOTH\" page=\"0\" pic=\"0\" tbl=\"0\" equation=\"0\"/><hp:visibility hideFirstHeader=\"0\" hideFirstFooter=\"0\" hideFirstMasterPage=\"0\" border=\"SHOW_ALL\" fill=\"SHOW_ALL\" hideFirstPageNum=\"0\" hideFirstEmptyLine=\"0\" showLineNumber=\"0\"/><hp:lineNumberShape restartType=\"0\" countBy=\"0\" distance=\"0\" startNumber=\"0\"/><hp:pagePr landscape=\"WIDELY\" width=\"59528\" height=\"84186\" gutterType=\"LEFT_ONLY\"><hp:margin header=\"4252\" footer=\"4252\" gutter=\"0\" left=\"8504\" right=\"8504\" top=\"5668\" bottom=\"4252\"/><\/hp:pagePr><hp:footNotePr><hp:autoNumFormat type=\"DIGIT\" userChar=\"\" prefixChar=\"\" suffixChar=\")\" supscript=\"0\"/><hp:noteLine length=\"-1\" type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hp:noteSpacing betweenNotes=\"283\" belowLine=\"567\" aboveLine=\"850\"/><hp:numbering type=\"CONTINUOUS\" newNum=\"1\"/><hp:placement place=\"EACH_COLUMN\" beneathText=\"0\"/><\/hp:footNotePr><hp:endNotePr><hp:autoNumFormat type=\"DIGIT\" userChar=\"\" prefixChar=\"\" suffixChar=\")\" supscript=\"0\"/><hp:noteLine length=\"14692344\" type=\"SOLID\" width=\"0.12 mm\" color=\"#000000\"/><hp:noteSpacing betweenNotes=\"0\" belowLine=\"567\" aboveLine=\"850\"/><hp:numbering type=\"CONTINUOUS\" newNum=\"1\"/><hp:placement place=\"END_OF_DOCUMENT\" beneathText=\"0\"/><\/hp:endNotePr><hp:pageBorderFill type=\"BOTH\" borderFillIDRef=\"1\" textBorder=\"PAPER\" headerInside=\"0\" footerInside=\"0\" fillArea=\"PAPER\"><hp:offset left=\"1417\" right=\"1417\" top=\"1417\" bottom=\"1417\"/><\/hp:pageBorderFill><hp:pageBorderFill type=\"EVEN\" borderFillIDRef=\"1\" textBorder=\"PAPER\" headerInside=\"0\" footerInside=\"0\" fillArea=\"PAPER\"><hp:offset left=\"1417\" right=\"1417\" top=\"1417\" bottom=\"1417\"/><\/hp:pageBorderFill><hp:pageBorderFill type=\"ODD\" borderFillIDRef=\"1\" textBorder=\"PAPER\" headerInside=\"0\" footerInside=\"0\" fillArea=\"PAPER\"><hp:offset left=\"1417\" right=\"1417\" top=\"1417\" bottom=\"1417\"/><\/hp:pageBorderFill><\/hp:secPr><hp:ctrl><hp:colPr id=\"\" type=\"NEWSPAPER\" layout=\"LEFT\" colCount=\"1\" sameSz=\"1\" sameGap=\"0\"/><\/hp:ctrl><\/hp:run><hp:run charPrIDRef=\"0\"><hp:t/><\/hp:run><hp:linesegarray><hp:lineseg textpos=\"0\" vertpos=\"0\" vertsize=\"1000\" textheight=\"1000\" baseline=\"850\" spacing=\"600\" horzpos=\"0\" horzsize=\"42520\" flags=\"393216\"/><\/hp:linesegarray><\/hp:p>"};
+/* ---- 한글(HWPX) 파일 만들기 ---- */
+var HWPX=(function(){
+  var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};
+  var uid=0;
+  function nid(){uid+=1;return String(1000000000+uid*7919%900000000)}
+  function para(text,pp,cp,pageBreak){
+    return '<hp:p id="'+nid()+'" paraPrIDRef="'+(pp||0)+'" styleIDRef="0" pageBreak="'+(pageBreak?1:0)+'" columnBreak="0" merged="0"><hp:run charPrIDRef="'+(cp||0)+'">'+(text?'<hp:t>'+esc(text)+'</hp:t>':'<hp:t/>')+'</hp:run></hp:p>';
+  }
+  function cell(r,c,w,h,x){
+    return '<hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="'+x.bf+'">'+
+      '<hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">'+
+      '<hp:p paraPrIDRef="'+x.pp+'" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0" id="'+nid()+'"><hp:run charPrIDRef="'+x.cp+'">'+(x.t?'<hp:t>'+esc(x.t)+'</hp:t>':'<hp:t/>')+'</hp:run></hp:p></hp:subList>'+
+      '<hp:cellAddr colAddr="'+c+'" rowAddr="'+r+'"/><hp:cellSpan colSpan="1" rowSpan="1"/><hp:cellSz width="'+w+'" height="'+h+'"/>'+
+      '<hp:cellMargin left="141" right="141" top="0" bottom="0"/></hp:tc>';
+  }
+  // rows: [{h, cells:[{t,bf,pp,cp}]}], colW: 칸 너비. 쪽 경계에서 표를 나누지 않음(NONE)
+  function table(rows,colW){
+    var nc=rows[0].cells.length, ws=Array.isArray(colW)?colW:Array.apply(null,Array(nc)).map(function(){return colW});
+    var W=ws.reduce(function(a,b){return a+b},0),H=0,body="";
+    rows.forEach(function(row,r){H+=row.h;body+="<hp:tr>"+row.cells.map(function(x,c){return cell(r,c,ws[c],row.h,x)}).join("")+"</hp:tr>"});
+    return '<hp:p id="'+nid()+'" paraPrIDRef="21" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="13">'+
+      '<hp:tbl id="'+nid()+'" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="NONE" repeatHeader="0" rowCnt="'+rows.length+'" colCnt="'+rows[0].cells.length+'" cellSpacing="0" borderFillIDRef="3" noAdjust="0">'+
+      '<hp:sz width="'+W+'" widthRelTo="ABSOLUTE" height="'+H+'" heightRelTo="ABSOLUTE" protect="0"/>'+
+      '<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>'+
+      '<hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:inMargin left="141" right="141" top="0" bottom="0"/>'+
+      body+'</hp:tbl></hp:run></hp:p>';
+  }
+  function gap(){return para("",21,13)}
+  var MM=7200/25.4, HU=function(mm){return Math.round(mm*MM)};
+  // 행 높이(mm): 번호 6, 수 6, 답 9 / 표 사이 간격 약 3.4mm
+  var ROW={no:6,num:6,ans:9,gap:3.4};
+  function fmt(n){return Math.abs(n).toLocaleString("ko-KR")}
+  function minCol(d){return d<=2?15:d===3?17:d===4?20:23}
+
+  // page: {w,h,landscape,top,bottom,left,right,header,footer} (mm)
+  function layout(page,maxDigits,rows,nameLine){
+    var pw=page.landscape?page.h:page.w, ph=page.landscape?page.w:page.h;
+    var bodyW=pw-page.left-page.right, bodyH=ph-page.top-page.bottom-page.header-page.footer;
+    var perRow=Math.max(1,Math.min(15,Math.floor(bodyW/minCol(maxDigits))));
+    var block=ROW.no+rows*ROW.num+ROW.ans+ROW.gap+0.4;
+    var head=8+5.6+(nameLine?6.4:0)+ROW.gap;
+    var first=Math.max(1,Math.floor((bodyH-head)/block)), other=Math.max(1,Math.floor(bodyH/block));
+    return {bodyW:bodyW,bodyH:bodyH,perRow:perRow,blocksFirst:first,blocksOther:other,
+      perPageFirst:first*perRow,perPageOther:other*perRow,
+      problemsForPages:function(n){return n<=1?first*perRow:(first+(n-1)*other)*perRow}};
+  }
+
+  // 곱셈·나눗셈: 한 칸 묶음 = [번호 | 식 | 답], 5줄씩 표 하나
+  var MD={row:10,lines:5,no:8};
+  function mdSet(exprChars,ansChars){
+    var ex=Math.max(26,exprChars*2.3+5), an=Math.max(20,ansChars*2.4+7);
+    return {no:MD.no,ex:ex,an:an,w:MD.no+ex+an};
+  }
+  function layoutMD(page,exprChars,ansChars,nameLine){
+    var pw=page.landscape?page.h:page.w, ph=page.landscape?page.w:page.h;
+    var bodyW=pw-page.left-page.right, bodyH=ph-page.top-page.bottom-page.header-page.footer;
+    var sets=Math.max(1,Math.min(4,Math.floor(bodyW/mdSet(exprChars,ansChars).w)));
+    var perBlock=sets*MD.lines, block=MD.row*MD.lines+ROW.gap+0.4;
+    var head=8+5.6+(nameLine?6.4:0)+ROW.gap;
+    var first=Math.max(1,Math.floor((bodyH-head)/block)), other=Math.max(1,Math.floor(bodyH/block));
+    return {bodyW:bodyW,bodyH:bodyH,perRow:sets,perBlock:perBlock,blocksFirst:first,blocksOther:other,
+      perPageFirst:first*perBlock,perPageOther:other*perBlock,
+      problemsForPages:function(n){return n<=1?first*perBlock:(first+(n-1)*other)*perBlock}};
+  }
+  // 공통 진입점: o = {kind:"as"|"md", maxDigits, rows, exprChars, ansChars, nameLine}
+  function layoutFor(page,o){
+    return o.kind==="md"?layoutMD(page,o.exprChars,o.ansChars,o.nameLine):layout(page,o.maxDigits,o.rows,o.nameLine);
+  }
+  function exprText(p){return fmt(p.a)+" "+p.op+" "+fmt(p.b)+" ="}
+
+  // opt: {title, info, nameLine, showNo, answerKey, kind, maxDigits, exprChars, ansChars, page, problems}
+  //  덧셈·가감산 문제 {nums,sum} / 곱셈·나눗셈 문제 {a,b,op,sum}
+  function section(tpl,opt){
+    var probs=opt.pages?[].concat.apply([],opt.pages):opt.problems,pg=opt.page;
+    var md=opt.kind==="md";
+    var L=layoutFor(pg,{kind:opt.kind,maxDigits:opt.maxDigits,rows:md?0:probs[0].nums.length,exprChars:opt.exprChars,ansChars:opt.ansChars,nameLine:opt.nameLine});
+    var per=L.perRow, colW=Math.floor(HU(L.bodyW)/per);
+    var head=tpl.__secHead
+      .replace(/<hp:pagePr [^>]*>\s*<hp:margin [^>]*\/>\s*<\/hp:pagePr>/,
+        '<hp:pagePr landscape="'+(pg.landscape?"NARROWLY":"WIDELY")+'" width="'+HU(pg.w)+'" height="'+HU(pg.h)+'" gutterType="LEFT_ONLY">'+
+        '<hp:margin header="'+HU(pg.header)+'" footer="'+HU(pg.footer)+'" gutter="0" left="'+HU(pg.left)+'" right="'+HU(pg.right)+'" top="'+HU(pg.top)+'" bottom="'+HU(pg.bottom)+'"/></hp:pagePr>')
+      .replace('<hp:p id="0" paraPrIDRef="0"','<hp:p id="0" paraPrIDRef="23"')
+      .replace(/<hp:run charPrIDRef="0"><hp:t\/><\/hp:run><hp:linesegarray>[\s\S]*?<\/hp:linesegarray><\/hp:p>$/,
+        '<hp:run charPrIDRef="7"><hp:t>'+esc(opt.title)+'</hp:t></hp:run></hp:p>');
+    if(opt.footer){ // 꼬리말 (모든 쪽 아래)
+      var fw=HU(L.bodyW), fh=Math.max(HU(pg.footer),HU(5));
+      head=head.replace(/(<hp:ctrl><hp:colPr [^>]*\/><\/hp:ctrl>)/,'$1<hp:ctrl><hp:footer id="'+nid()+'" applyPageType="BOTH">'+
+        '<hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="BOTTOM" linkListIDRef="0" linkListNextIDRef="0" textWidth="'+fw+'" textHeight="'+fh+'" hasTextRef="0" hasNumRef="0">'+
+        '<hp:p id="'+nid()+'" paraPrIDRef="21" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="14"><hp:t>'+esc(opt.footer)+'</hp:t></hp:run></hp:p>'+
+        '</hp:subList></hp:footer></hp:ctrl>');
+    }
+    // 쪽 나누기: opt.pages 가 있으면 쪽마다 제목·이름 칸을 다시 넣은 독립 문제지
+    var pages=opt.pages||[probs], multi=!!opt.pages;
+    var xml=head;
+    pages.forEach(function(pp,pi){
+      if(pi>0)xml+=para(opt.title,23,7,true);
+      xml+=para(multi?opt.info+"  ·  "+(pi+1)+" / "+pages.length+"쪽":opt.info,22,11);
+      if(opt.nameLine)xml+=para("이름 :                         날짜 :                         점수 :          / "+pp.length,22,8);
+      xml+=gap();
+      xml+=body(pp,multi&&pi<pages.length-1);
+    });
+    function body(probs,last){
+    var n=probs.length, out="";
+    if(md){
+      var st=mdSet(opt.exprChars,opt.ansChars), unit=HU(L.bodyW)/per/st.w;
+      var wNo=Math.floor(st.no*unit), wAn=Math.floor(st.an*unit), wEx=Math.floor(HU(L.bodyW)/per)-wNo-wAn;
+      var ws=[];for(var k=0;k<per;k++)ws.push(wNo,wEx,wAn);
+      for(var b0=0;b0<n;b0+=L.perBlock){
+        var trs=[];
+        for(var ln=0;ln<MD.lines;ln++){
+          var cells=[];
+          for(var k2=0;k2<per;k2++){
+            var idx=b0+ln*per+k2, p=probs[idx];
+            if(idx>=n){cells.push({t:"",bf:3,pp:21,cp:8},{t:"",bf:3,pp:21,cp:8},{t:"",bf:3,pp:21,cp:8});continue}
+            cells.push({t:opt.showNo?String(idx+1):"",bf:4,pp:21,cp:10},{t:exprText(p),bf:3,pp:21,cp:8},{t:"",bf:3,pp:21,cp:8});
+          }
+          if(b0+ln*per>=n)break;
+          trs.push({h:HU(MD.row),cells:cells});
+        }
+        out+=table(trs,ws)+((last&&b0+L.perBlock>=n)?"":gap());
+      }
+    }
+    for(var s=0;!md&&s<n;s+=per){
+      var chunk=probs.slice(s,s+per),rows=[];
+      rows.push({h:HU(ROW.no),cells:chunk.map(function(p,i){return{t:opt.showNo?String(s+i+1):"",bf:4,pp:21,cp:10}})});
+      var rc=chunk[0].nums.length;
+      for(var r=0;r<rc;r++){
+        rows.push({h:HU(ROW.num),cells:chunk.map(function(p){var v=p.nums[r];return{t:(v<0?"-":"")+fmt(v),bf:6,pp:21,cp:v<0?9:8}})});
+      }
+      rows.push({h:HU(ROW.ans),cells:chunk.map(function(){return{t:"",bf:5,pp:21,cp:8}})});
+      out+=table(rows,colW)+((last&&s+per>=n)?"":gap());
+    }
+    return out;
+    }
+    if(opt.answerKey){
+      xml+=para("정답",23,7,true)+para(opt.info+(multi?"  ·  "+pages.length+"쪽":""),22,11)+gap();
+      var all=[].concat.apply([],pages);
+      var ansW=Math.max(15,(opt.ansChars||String(fmt(all.reduce(function(m,p){return Math.max(m,Math.abs(p.sum))},0))).length)*2.5+4);
+      var ap=Math.max(1,Math.min(10,md?10:per,Math.floor(L.bodyW/ansW))), aw=Math.floor(HU(L.bodyW)/ap);
+      pages.forEach(function(pp,pi){
+        if(multi)xml+=para((pi+1)+"쪽",22,10);
+        for(var a=0;a<pp.length;a+=ap){
+          var ch=pp.slice(a,a+ap);
+          while(ch.length<ap&&pp.length>ap)ch.push(null);
+          xml+=table([
+            {h:HU(ROW.no),cells:ch.map(function(p,i){return{t:p?String(a+i+1):"",bf:4,pp:21,cp:10}})},
+            {h:HU(7),cells:ch.map(function(p){return{t:p?fmt(p.sum):"",bf:3,pp:21,cp:12}})}
+          ],aw)+gap();
+        }
+      });
+    }
+    return xml+"</hs:sec>";
+  }
+
+  // ---- 최소 ZIP 작성기 (mimetype은 무압축으로 맨 앞) ----
+  var CRC=(function(){var t=new Uint32Array(256);for(var i=0;i<256;i++){var c=i;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0}return t})();
+  function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+  function deflate(u){
+    if(typeof CompressionStream==="undefined")return Promise.resolve(null);
+    try{var cs=new CompressionStream("deflate-raw");
+      return new Response(new Blob([u]).stream().pipeThrough(cs)).arrayBuffer().then(function(b){return new Uint8Array(b)},function(){return null});
+    }catch(e){return Promise.resolve(null)}
+  }
+  function zip(entries){
+    var enc=new TextEncoder();
+    return Promise.all(entries.map(function(e){
+      var data=typeof e.data==="string"?enc.encode(e.data):e.data;
+      return (e.store?Promise.resolve(null):deflate(data)).then(function(d){
+        return{name:enc.encode(e.name),raw:data,crc:crc32(data),comp:d||data,method:d?8:0};
+      });
+    })).then(function(fs){
+      var parts=[],cd=[],off=0,time=0,date=(2026-1980)<<9|1<<5|1;
+      fs.forEach(function(f){
+        var h=new DataView(new ArrayBuffer(30));
+        h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0,true);h.setUint16(8,f.method,true);
+        h.setUint16(10,time,true);h.setUint16(12,date,true);h.setUint32(14,f.crc,true);
+        h.setUint32(18,f.comp.length,true);h.setUint32(22,f.raw.length,true);h.setUint16(26,f.name.length,true);h.setUint16(28,0,true);
+        parts.push(new Uint8Array(h.buffer),f.name,f.comp);
+        var c=new DataView(new ArrayBuffer(46));
+        c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0,true);c.setUint16(10,f.method,true);
+        c.setUint16(12,time,true);c.setUint16(14,date,true);c.setUint32(16,f.crc,true);c.setUint32(20,f.comp.length,true);
+        c.setUint32(24,f.raw.length,true);c.setUint16(28,f.name.length,true);c.setUint32(42,off,true);
+        cd.push(new Uint8Array(c.buffer),f.name);
+        off+=30+f.name.length+f.comp.length;
+      });
+      var cdSize=cd.reduce(function(s,u){return s+u.length},0);
+      var e=new DataView(new ArrayBuffer(22));
+      e.setUint32(0,0x06054b50,true);e.setUint16(8,fs.length,true);e.setUint16(10,fs.length,true);
+      e.setUint32(12,cdSize,true);e.setUint32(16,off,true);
+      return new Blob(parts.concat(cd,[new Uint8Array(e.buffer)]),{type:"application/hwp+zip"});
+    });
+  }
+  function build(tpl,opt){
+    uid=Math.floor(Math.random()*1000);
+    var sec=section(tpl,opt);
+    return zip([
+      {name:"mimetype",data:"application/hwp+zip",store:true},
+      {name:"version.xml",data:tpl["version.xml"]},
+      {name:"Contents/header.xml",data:tpl["Contents/header.xml"]},
+      {name:"Contents/section0.xml",data:sec},
+      {name:"Preview/PrvText.txt",data:opt.title},
+      {name:"settings.xml",data:tpl["settings.xml"]},
+      {name:"META-INF/container.rdf",data:tpl["META-INF/container.rdf"]},
+      {name:"Contents/content.hpf",data:tpl["Contents/content.hpf"]},
+      {name:"META-INF/container.xml",data:tpl["META-INF/container.xml"]},
+      {name:"META-INF/manifest.xml",data:tpl["META-INF/manifest.xml"]}
+    ]);
+  }
+  return {build:build,section:section,layout:layout,layoutFor:layoutFor,minCol:minCol,exprText:exprText};
+})();
+if(typeof module!=="undefined")module.exports=HWPX;
+
+</script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const state={mode:"sheet",op:"mix",showAns:false};
+  for(let i=3;i<=15;i++){const o=document.createElement("option");o.value=i;o.textContent=i+"구";if(i===5)o.selected=true;$("rows").appendChild(o)}
+
+  const KEYS=["pages","mdA","mdB","digits","rows","count","speed","paper","pw","ph","mTop","mHeader","mLeft","mRight","mFooter","mBottom"];
+  state.orient="p";
+  function load(){try{const s=JSON.parse(localStorage.getItem("jusan2")||"{}");
+    KEYS.forEach(k=>{if(s[k]!=null&&s[k]!==""){$(k).value=s[k];if($(k).value!==String(s[k])&&$(k).tagName==="SELECT")$(k).selectedIndex=0}});
+    if(s.op)state.op=s.op;if(s.orient)state.orient=s.orient;}catch(e){}}
+  function save(){try{const o={op:state.op,orient:state.orient};KEYS.forEach(k=>o[k]=$(k).value);localStorage.setItem("jusan2",JSON.stringify(o))}catch(e){}}
+  function num(id,def){const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:def}
+  function page(){return{w:num("pw",210)||210,h:num("ph",297)||297,landscape:state.orient==="l",
+    top:num("mTop",10),header:num("mHeader",10),left:num("mLeft",20),right:num("mRight",20),footer:num("mFooter",10),bottom:num("mBottom",10)}}
+
+  const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+  function digitsFor(){const v=$("digits").value;if(v.includes("-")){const[a,b]=v.split("-").map(Number);return rnd(a,b)}return +v}
+  function numOf(d){return d===1?rnd(1,9):rnd(10**(d-1),10**d-1)}
+
+  // 한 문제: 첫 수는 항상 양수, 뺄셈은 누계가 음수가 되지 않도록, 뺄셈이 연속 3번 넘지 않게
+  function makeProblem(rows,op){
+    const nums=[];let sum=0,minusRun=0;
+    for(let i=0;i<rows;i++){
+      const d=digitsFor();let n=numOf(d);
+      let minus=op==="mix"&&i>0&&Math.random()<0.4&&minusRun<2;
+      if(minus){
+        if(sum<=n){ // 같은 자릿수 안에서 누계 이하 수를 찾아보고, 없으면 덧셈으로
+          const lo=d===1?1:10**(d-1),hi=Math.min(sum-1,d===1?9:10**d-1);
+          if(hi>=lo)n=rnd(lo,hi);else minus=false;
+        }
+      }
+      if(minus){sum-=n;minusRun++;nums.push(-n)}else{sum+=n;minusRun=0;nums.push(n)}
+    }
+    if(sum===0)return makeProblem(rows,op);
+    return {nums,sum};
+  }
+  const fmt=n=>Math.abs(n).toLocaleString("ko-KR");
+  const isMD=()=>state.op==="mul"||state.op==="div";
+  // 곱셈: 피승수 × 승수 / 나눗셈: 나누어떨어지게 (피제수 = 몫 × 제수)
+  // 1자리 승수·제수는 2~9 (×1, ÷1 제외)
+  function opnd(d){return d===1?rnd(2,9):numOf(d)}
+  function makeMD(){
+    const da=+$("mdA").value,db=+$("mdB").value;
+    if(state.op==="mul"){const a=numOf(da),b=opnd(db);return{a,b,op:"×",sum:a*b}}
+    const q=opnd(da),b=opnd(db);return{a:q*b,b,op:"÷",sum:q}
+  }
+  function mdChars(){
+    const da=+$("mdA").value,db=+$("mdB").value,A=10**da-1,B=10**db-1;
+    const big=state.op==="mul"?A:A*B, ans=state.op==="mul"?A*B:A;
+    return{exprChars:fmt(big).length+3+fmt(B).length+2,ansChars:fmt(ans).length};
+  }
+  function opName(){return{add:"덧셈",mix:"가감산",mul:"곱셈",div:"나눗셈"}[state.op]}
+  function infoText(n){
+    if(isMD()){const a=$("mdA").value,b=$("mdB").value;
+      return state.op==="mul"?`곱셈 · ${a}자리 × ${b}자리 · ${n}문제`:`나눗셈 · 몫 ${a}자리 ÷ ${b}자리 · ${n}문제`}
+    return `${$("digits").selectedOptions[0].text} · ${$("rows").value}구 · ${opName()} · ${n}문제`;
+  }
+
+  function currentLayout(){
+    const rows=+$("rows").value,maxD=+$("digits").value.split("-").pop(),pg=page();
+    const md=isMD(),mc=md?mdChars():{};
+    return {rows,maxD,pg,md,mc,L:HWPX.layoutFor(pg,{kind:md?"md":"as",maxDigits:maxD,rows,exprChars:mc.exprChars,ansChars:mc.ansChars,nameLine:$("optName").checked})};
+  }
+  function pageCount(){let v=Math.round(+$("pages").value);if(!isFinite(v)||v<1)v=1;if(v>100)v=100;return v}
+  function renderSheet(){
+    const {rows,pg,L,md}=currentLayout();
+    const cv=$("count").value, byPage=cv==="pages";
+    $("pagesField").hidden=!byPage||state.mode==="flash";
+    if(byPage){renderPages(L,rows,md);return}
+    state.pages=null;
+    const count=+cv;
+    $("sheet").style.setProperty("--per",L.perRow);$("sheet").classList.toggle("md",md);
+    const frag=document.createDocumentFragment();
+    const showNo=$("optNo").checked;
+    state.problems=[];
+    let pageNo=1,nextBreak=L.perPageFirst;
+    for(let i=1;i<=count;i++){
+      const p=md?makeMD():makeProblem(rows,state.op);
+      state.problems.push(p);
+      const el=document.createElement("div");
+      if(md){el.className="hprob";el.innerHTML=`<div class="no">${showNo?i:""}</div><div class="ex">${HWPX.exprText(p)}</div><div class="ans"><span>${fmt(p.sum)}</span></div>`}
+      else{el.className="prob";
+      el.innerHTML=`<div class="no">${showNo?i:""}</div><ol>${p.nums.map(n=>`<li class="${n<0?"neg":""}">${n<0?"−":""}${fmt(n)}</li>`).join("")}</ol><div class="ans"><span>${fmt(p.sum)}</span></div>`}
+      frag.appendChild(el);
+      if(i===nextBreak&&i<count){
+        const br=document.createElement("div");br.className="pagebreak";br.textContent=`${pageNo}쪽 끝 · ${pageNo+1}쪽`;
+        frag.appendChild(br);pageNo++;nextBreak+=L.perPageOther;
+      }
+    }
+    $("sheet").replaceChildren(frag);
+    const pages=count<=L.perPageFirst?1:1+Math.ceil((count-L.perPageFirst)/L.perPageOther);
+    $("meta").textContent=`${infoText(count)} · ${pages}쪽`;
+    const f=v=>Math.round(v*10)/10;
+    $("fitInfo").innerHTML=`본문 영역 ${f(L.bodyW)} × ${f(L.bodyH)}mm → 한 줄에 <b>${L.perRow}문제</b>${md?" (5줄씩 묶음)":""}, 첫 쪽 <b>${L.perPageFirst}문제</b>, 다음 쪽부터 <b>${L.perPageOther}문제</b>`;
+  }
+
+  // 쪽 수만큼: 쪽마다 새 랜덤 문제 (번호는 쪽마다 1번부터)
+  function renderPages(L,rows,md){
+    const np=pageCount(); $("pages").value=np;
+    const per=L.perPageFirst, showNo=$("optNo").checked;
+    $("sheet").style.setProperty("--per",L.perRow);$("sheet").classList.toggle("md",md);
+    const frag=document.createDocumentFragment();
+    state.pages=[];state.problems=[];
+    for(let pi=0;pi<np;pi++){
+      const head=document.createElement("div");head.className="pagehead";
+      head.innerHTML=`${pi+1}쪽 <small>${per}문제</small>`;frag.appendChild(head);
+      const list=[];
+      for(let i=1;i<=per;i++){
+        const p=md?makeMD():makeProblem(rows,state.op);list.push(p);
+        const el=document.createElement("div");
+        if(md){el.className="hprob";el.innerHTML=`<div class="no">${showNo?i:""}</div><div class="ex">${HWPX.exprText(p)}</div><div class="ans"><span>${fmt(p.sum)}</span></div>`}
+        else{el.className="prob";el.innerHTML=`<div class="no">${showNo?i:""}</div><ol>${p.nums.map(n=>`<li class="${n<0?"neg":""}">${n<0?"−":""}${fmt(n)}</li>`).join("")}</ol><div class="ans"><span>${fmt(p.sum)}</span></div>`}
+        frag.appendChild(el);
+      }
+      state.pages.push(list);state.problems.push(...list);
+    }
+    $("sheet").replaceChildren(frag);
+    $("meta").textContent=`${infoText(per)} × ${np}쪽 = ${per*np}문제`;
+    const f=v=>Math.round(v*10)/10;
+    $("fitInfo").innerHTML=`본문 영역 ${f(L.bodyW)} × ${f(L.bodyH)}mm → 한 줄에 <b>${L.perRow}문제</b>${md?" (5줄씩 묶음)":""}, 한 쪽에 <b>${per}문제</b> · 쪽마다 제목과 이름 칸이 들어간 새 문제지`;
+  }
+
+  // 플래시 암산
+  let cur=null,timer=null;
+  function startFlash(){
+    clearTimeout(timer);
+    cur=isMD()?makeMD():makeProblem(+$("rows").value,state.op);
+    $("result").textContent="";$("result").className="result";$("answer").value="";
+    const sp=+$("speed").value,sc=$("screen");let i=0;
+    $("start").disabled=true;
+    sc.innerHTML="<span class='hint'>준비…</span>";
+    const step=()=>{
+      if(i>=cur.nums.length){sc.className="screen";sc.innerHTML="<span class='hint'>답은?</span>";$("start").disabled=false;$("start").textContent="다음 문제";$("answer").focus();return}
+      const n=cur.nums[i++];
+      sc.className="screen"+(n<0?" neg":"");sc.textContent="";
+      setTimeout(()=>{showNum(sc,(n<0?"−":"")+fmt(n));timer=setTimeout(step,sp)},80);
+    };
+    if(cur.op){ // 곱셈·나눗셈: 식을 한 번 보여 줌 (표시 간격의 3배)
+      timer=setTimeout(()=>{sc.className="screen";showNum(sc,HWPX.exprText(cur).replace(/ =$/,""));
+        timer=setTimeout(()=>{sc.innerHTML="<span class='hint'>답은?</span>";$("start").disabled=false;$("start").textContent="다음 문제";$("answer").focus()},sp*3)},800);
+      return;
+    }
+    timer=setTimeout(step,800);
+  }
+  // 숫자가 한 줄에 모두 보이도록 화면 너비에 맞춰 글자 크기 조절
+  function showNum(sc,text){
+    sc.innerHTML="";const sp=document.createElement("span");sp.textContent=text;sc.appendChild(sp);
+    let size=104;sc.style.fontSize=size+"px";
+    const room=sc.clientWidth-40;
+    if(sp.offsetWidth>room){size=Math.max(20,Math.floor(size*room/sp.offsetWidth));sc.style.fontSize=size+"px"}
+  }
+  function grade(){
+    if(!cur)return;const v=$("answer").value.trim();if(v==="")return;
+    const r=$("result");
+    if(+v===cur.sum){r.textContent="정답입니다! ("+fmt(cur.sum)+")";r.className="result good"}
+    else{r.textContent=`오답입니다. 정답은 ${fmt(cur.sum)} — ${cur.op?HWPX.exprText(cur)+" "+fmt(cur.sum):"수: "+cur.nums.map((n,i)=>(n<0?"−":i?"+":"")+fmt(n)).join(" ")}`;r.className="result bad"}
+  }
+
+  function setSeg(seg,val){seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===val))}
+  function saveHwpx(){
+    const btn=$("saveHwp");btn.disabled=true;$("toast").textContent="만드는 중…";
+    const rows=+$("rows").value,n=state.problems.length,byPage=!!state.pages;
+    const md=isMD(),mc=md?mdChars():{};
+    const title=$("docTitle").value.trim()||"주산 연산 문제";
+    const info=infoText(byPage?state.pages[0].length:n);
+    HWPX.build(TPL,{title,info,nameLine:$("optName").checked,answerKey:$("optKey").checked,showNo:$("optNo").checked,
+      kind:md?"md":"as",exprChars:mc.exprChars,ansChars:mc.ansChars,
+      footer:$("optFoot").checked?"© 2026 TyranoMath 백태진  ·  티라노와 함께 즐거운 수학 시간!":"",
+      maxDigits:+$("digits").value.split("-").pop(),page:page(),problems:state.problems,pages:state.pages||undefined})
+    .then(blob=>{
+      const tag=md?`${opName()}_${$("mdA").value}x${$("mdB").value}자리`:`${opName()}_${$("digits").value}자리_${rows}구`;
+      const name=`${title.replace(/[\\/:*?"<>|]/g,"")}_${tag}_${byPage?state.pages.length+"쪽_":""}${n}문제.hwpx`;
+      const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+      $("toast").textContent="저장했습니다: "+name;
+    }).catch(e=>{$("toast").textContent="저장하지 못했습니다. 최신 크롬이나 엣지에서 다시 시도해 주세요. ("+e.message+")"})
+    .finally(()=>{btn.disabled=false});
+  }
+  $("saveHwp").addEventListener("click",saveHwpx);
+  try{const t=localStorage.getItem("jusanTitle");if(t)$("docTitle").value=t}catch(e){}
+  $("docTitle").addEventListener("change",()=>{try{localStorage.setItem("jusanTitle",$("docTitle").value)}catch(e){}});
+
+  function applyOp(){
+    const md=isMD();
+    $("digitsField").hidden=md;$("rowsField").hidden=md;$("mdAField").hidden=!md;$("mdBField").hidden=!md;
+    $("mdALbl").textContent=state.op==="div"?"몫 자릿수":"피승수 자릿수";
+    $("mdBLbl").textContent=state.op==="div"?"제수 자릿수 (나누는 수)":"승수 자릿수 (곱하는 수)";
+  }
+  function applyMode(){
+    const f=state.mode==="flash";
+    $("flash").hidden=!f;$("sheetWrap").hidden=f;$("sheetActions").hidden=f;$("exportBox").hidden=f;$("pagePanel").hidden=f;
+    $("countField").hidden=f;$("speedField").hidden=!f;$("pagesField").hidden=f||$("count").value!=="pages";
+  }
+  $("modeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.mode=b.dataset.v;setSeg($("modeSeg"),state.mode);applyMode()});
+  $("opSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.op=b.dataset.v;setSeg($("opSeg"),state.op);applyOp();save();renderSheet()});
+  ["mdA","mdB"].forEach(k=>$(k).addEventListener("change",()=>{save();renderSheet()}));
+  ["digits","rows","count","speed"].forEach(k=>$(k).addEventListener("change",()=>{save();if(k!=="speed")renderSheet()}));
+  $("gen").addEventListener("click",renderSheet);
+  $("pages").addEventListener("change",()=>{save();renderSheet()});
+  $("pagesMinus").addEventListener("click",()=>{$("pages").value=Math.max(1,pageCount()-1);save();renderSheet()});
+  $("pagesPlus").addEventListener("click",()=>{$("pages").value=Math.min(100,pageCount()+1);save();renderSheet()});
+  $("paper").addEventListener("change",()=>{const v=$("paper").value;if(v!=="custom"){const[w,h]=v.split("x");$("pw").value=w;$("ph").value=h}save();renderSheet()});
+  ["pw","ph"].forEach(k=>$(k).addEventListener("change",()=>{const m=[...$("paper").options].find(o=>o.value===`${+$("pw").value}x${+$("ph").value}`);$("paper").value=m?m.value:"custom";save();renderSheet()}));
+  ["mTop","mHeader","mLeft","mRight","mFooter","mBottom"].forEach(k=>$(k).addEventListener("change",()=>{save();renderSheet()}));
+  $("orientSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.orient=b.dataset.v;setSeg($("orientSeg"),state.orient);save();renderSheet()});
+  ["optNo","optName"].forEach(k=>$(k).addEventListener("change",renderSheet));
+  $("toggleAns").addEventListener("click",()=>{state.showAns=!state.showAns;$("sheet").classList.toggle("hide-ans",!state.showAns);$("toggleAns").textContent=state.showAns?"정답 숨기기":"정답 보기"});
+  $("start").addEventListener("click",startFlash);
+  $("submit").addEventListener("click",grade);
+  $("answer").addEventListener("keydown",e=>{if(e.key==="Enter")grade()});
+
+  load();setSeg($("opSeg"),state.op);applyOp();setSeg($("orientSeg"),state.orient);applyMode();renderSheet();
+})();
+
+try{ if(window.top===window) document.getElementById('btnZone').hidden=false; }catch(e){}
+</script>
+</body>
+</html>

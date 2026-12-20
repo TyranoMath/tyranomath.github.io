@@ -207,8 +207,9 @@ const TOOLS = [
   { title:'2D 기하 도구', pin:1, desc:'모눈 위에 점·선·도형을 그리고, 각도기·자·컴퍼스로 재고, 넓이를 자르고 붙여 봐요. 주사위·모래시계 같은 수업 도구도 함께 있어요.', grade:'1~6학년', area:'도형과 측정', icon:'🔺', color:'#E4F5D6', date:'2026-10-25', file:'tools/geometry-2d.html' },
   { title:'3D 기하 도구', pin:2, desc:'정육면체·각기둥·원기둥 같은 입체도형을 돌려 보고, 쌓기나무를 쌓고, 전개도와 단면·겨냥도·부피까지 살펴봐요.', grade:'3~6학년', area:'도형과 측정', icon:'🧊', color:'#FFE7CC', date:'2026-12-06', file:'tools/geometry-3d.html' },
   { title:'소수 도구', pin:4, desc:'모눈판과 소수 막대로 0.1, 0.01을 색칠하고 수직선에 나타내며 소수의 크기 비교와 덧셈·뺄셈을 함께 알아봐요.', grade:'3~6학년', area:'수와 연산', icon:'🔟', color:'#DDF0FF', date:'2026-11-08', file:'tools/decimal-tools.html' },
-  { title:'대칭 도구', desc:'세로·가로 거울의 선대칭과 반 바퀴 돌린 점대칭을 칸이나 펜으로 자유롭게 그려 봐요. 반쪽 그림을 완성하는 거울 퍼즐도 들어 있어요.', grade:'3~6학년', area:'도형과 측정', icon:'🪞', color:'#EFE6FF', date:'2026-11-22', file:'tools/mirror-draw.html' },
-  { title:'주산 교실', desc:'화면 속 주판의 알을 올리고 내리며 수를 놓고 읽어요. 손가락 안내와 함께 덧셈·뺄셈, 연습문제, 플래시 문제지까지 풀어 봐요.', grade:'1~4학년', area:'수와 연산', icon:'🧮', color:'#F3E6D3', date:'2026-11-27', file:'tools/jusan.html' },
+  { title:'대칭 도구', pin:5, desc:'세로·가로 거울의 선대칭과 반 바퀴 돌린 점대칭을 칸이나 펜으로 자유롭게 그려 봐요. 반쪽 그림을 완성하는 거울 퍼즐도 들어 있어요.', grade:'3~6학년', area:'도형과 측정', icon:'🪞', color:'#EFE6FF', date:'2026-11-22', file:'tools/mirror-draw.html' },
+  { title:'주산 교실', pin:6, desc:'화면 속 주판의 알을 올리고 내리며 수를 놓고 읽어요. 손가락 안내와 함께 덧셈·뺄셈, 연습문제, 플래시 문제지까지 풀어 봐요.', grade:'1~4학년', area:'수와 연산', icon:'🧮', color:'#F3E6D3', date:'2026-11-27', file:'tools/jusan.html' },
+  { title:'주산 문제 생성기', pin:7, desc:'덧셈·가감산·곱셈·나눗셈 주산 문제를 자릿수와 개수를 골라 바로 만들어요. 문제지로 바로 풀거나 플래시 암산으로 연습해요.', grade:'1~6학년', area:'수와 연산', icon:'📝', color:'#E9F6DA', date:'2026-12-20', file:'tools/jusan-maker.html' },
   { title:'빙고', desc:'숫자나 낱말로 빙고판을 만들고, 번호를 뽑아 표시하며 반 친구들과 함께 빙고 놀이를 해요.', grade:'1~6학년', area:'수와 연산', icon:'🎱', color:'#FFF3C4', date:'2026-10-25', file:'tools/bingo.html' }
 ];
 
@@ -257,5 +258,8 @@ const PUZZLES = [
   { title:'티라노 육각진', desc:'육각형 판에 1부터 19까지 한 번씩 놓아 15줄의 합을 모두 38로 맞춰요. 처음이라면 7칸 꽃 육각진부터! 세상에 하나뿐인 답을 찾아요.', grade:'3~6학년', area:'수 퍼즐', icon:'🔷', image:'puzzles/thumbs/hexjin.svg', color:'#FFE7CC', date:'2026-12-14', file:'puzzles/hexjin.html' },
   { title:'티라노 둥지 찾기', desc:'색깔 둥지마다, 가로줄·세로줄마다 아기 공룡이 딱 1마리! 공룡끼리는 바로 옆 8칸에 붙으면 안 돼요. 차근차근 따져서 모든 둥지를 채워요. 5×5~9×9.', grade:'2~6학년', area:'논리 퍼즐', icon:'🥚', image:'puzzles/thumbs/nest-puzzle.svg', color:'#F3E8FF', date:'2026-12-15', file:'puzzles/nest-puzzle.html' },
   { title:'티라노 사활 퍼즐', desc:'바둑의 죽고 사는 문제! 🎯 잡기는 백이 두 눈을 못 만들게 급소에 두고, 🛡 살기는 흑이 두 눈을 만들게 둬요. 컴퓨터가 끝까지 수읽기로 확인한 정답이 있는 문제 163개.', grade:'2~6학년', area:'전략 퍼즐', icon:'⚫', image:'puzzles/thumbs/tsumego.svg', color:'#F3E6D3', date:'2026-12-16', file:'puzzles/tsumego.html' },
-  { title:'티라노 숫자야구', desc:'숫자와 자리가 맞으면 스트라이크, 숫자만 맞으면 볼! 힌트를 모아 티라노가 숨긴 세 자리·네 자리 수를 추리해요. 10단계 도전, 티라노와 대결, 친구와 대결.', grade:'3~6학년', area:'논리 퍼즐', icon:'⚾', image:'puzzles/thumbs/number-baseball.svg', color:'#DDF5E6', date:'2026-12-16', file:'puzzles/number-baseball.html' }
+  { title:'티라노 숫자야구', desc:'숫자와 자리가 맞으면 스트라이크, 숫자만 맞으면 볼! 힌트를 모아 티라노가 숨긴 세 자리·네 자리 수를 추리해요. 10단계 도전, 티라노와 대결, 친구와 대결.', grade:'3~6학년', area:'논리 퍼즐', icon:'⚾', image:'puzzles/thumbs/number-baseball.svg', color:'#DDF5E6', date:'2026-12-16', file:'puzzles/number-baseball.html' },
+  { title:'티라노 아발론', desc:'육각형 판에서 구슬을 한 줄로 밀어 상대 구슬을 판 밖으로 떨어뜨려요. 내 구슬이 더 많은 쪽이 밀 수 있어요! 정한 개수를 먼저 밀어내면 승리!', grade:'2~6학년', area:'전략 퍼즐', icon:'⚪', image:'puzzles/thumbs/abalone.svg', color:'#E8ECF3', date:'2026-12-20', file:'puzzles/abalone.html' },
+  { title:'티라노 패턴 큐브', desc:'하양·색·점·반쪽 세모 면이 있는 큐브 16개로 패턴 카드와 똑같은 모양을 먼저 만들어요. 티라노와 경주, 둘이서 대결, 혼자 시간 기록!', grade:'1~6학년', area:'도형 퍼즐', icon:'🧊', image:'puzzles/thumbs/pattern-cube.svg', color:'#F3E6FF', date:'2026-12-20', file:'puzzles/pattern-cube.html' },
+  { title:'티라노 회전 퍼즐', desc:'네 칸씩 묶인 판을 톡 누르면 시계 방향으로 90° 돌아가요. 문제 카드와 똑같은 모양을 가장 적은 횟수로 만들어요. 미션 24개와 둘이서 대결!', grade:'1~6학년', area:'도형 퍼즐', icon:'🔄', image:'puzzles/thumbs/rotate-puzzle.svg', color:'#E1F5F0', date:'2026-12-20', file:'puzzles/rotate-puzzle.html' }
 ];
