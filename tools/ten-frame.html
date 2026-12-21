@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="tm-keep-esc" content="1">
+<title>십배열판 · TyranoMath 수학 도구존</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: 위 도구막대 / [왼쪽 도구·활동 레일 | 배열판 | 오른쪽 조작판] / 아래 단축키 — 3D 기하도구와 같은 크림색 교구 스타일 */
+:root{
+  --bg:#FFF8EE; --bar:#FFF3E0; --panel:#FFFFFF; --soft:#FCF6EC; --ink:#2A2F45; --muted:#7D7563; --line:#EBDFC8; --grp:#F0E2C6;
+  --accent:#3BAA5C; --accent-soft:#E3F4E6; --pen:#E0533D; --pen-soft:#FDE7E1; --ok:#2F9A52; --ok-soft:#E3F4E6; --bad:#D9483B; --bad-soft:#FDE7E1;
+  --stage:#FFFFFF; --paper:#F3ECE0; --frame:#FFF6E2; --frame-b:#C99A55; --cell:#FFFDF8;
+  --red:#E5484D; --blue:#3E7BE0; --yellow:#F5C02C; --green:#3BAA5C;
+  --f-display:"Jua","IBM Plex Sans KR",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;margin:0}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bar);border-bottom:1px solid var(--line);padding-block:8px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+.brand{font-family:var(--f-display);font-size:21px;display:flex;align-items:center;gap:8px;margin-right:6px;white-space:nowrap}
+.brand svg{width:26px;height:26px}
+.grp{display:flex;align-items:center;gap:2px;background:var(--panel);border:2px solid var(--grp);border-radius:12px;padding:3px}
+.ib{width:34px;height:32px;border:0;background:transparent;border-radius:8px;cursor:pointer;display:grid;place-items:center;color:var(--muted);font-weight:700;font-size:15px}
+.ib svg{width:19px;height:19px}
+.ib:hover:not(:disabled){background:var(--soft);color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.ib.on{background:var(--accent);color:#fff}
+.ib.txt{width:auto;padding:0 9px;font-size:13px}
+.spacer{flex:1}
+.pill{border:2px solid var(--grp);background:var(--panel);border-radius:12px;padding:5px 13px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pill:hover{border-color:#F4A46A}
+.pill .q{color:var(--pen);font-weight:800}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) 340px;gap:12px;padding-block:12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.rail{background:var(--panel);border:2px solid var(--grp);border-radius:18px;padding:8px 7px;display:flex;flex-direction:column;gap:7px;align-items:center;overflow:auto}
+.rail .cap{font-size:12px;font-weight:700;color:var(--muted)}
+.rail hr{width:80%;border:0;border-top:2px dashed var(--grp);margin:4px 0}
+.tool{position:relative;width:64px;height:58px;border-radius:13px;border:2px solid;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:var(--f-display);font-size:13px;color:var(--ink);padding:0;flex:none}
+.tool svg{width:26px;height:26px}
+.tool:hover{transform:translateY(-1px)}
+.tool.cur{box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--ink)}
+.t-place{background:#FFE1C7;border-color:#F4A46A} .t-move{background:#D3E5FB;border-color:#7AA9E6} .t-flip{background:#FFF1C9;border-color:#E2B53A} .t-erase{background:#FDE0DA;border-color:#EE8C7A} .t-cross{background:#E4E7F2;border-color:#8E97B8}
+.a-free{background:#E6DAF8;border-color:#A98BE0} .a-add{background:#D6F1E8;border-color:#5FB8A0} .a-sub{background:#FFE2D9;border-color:#F08A6E}
+.stage{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--grp);background-color:var(--stage);
+  background-image:linear-gradient(var(--paper) 1px,transparent 1px),linear-gradient(90deg,var(--paper) 1px,transparent 1px);background-size:24px 24px;min-height:300px}
+.stage.nogrid{background-image:none}
+#board{position:absolute;inset:0;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+#board .cellr{fill:var(--cell);stroke:#D8C29B;stroke-width:2}
+#board .cellr.hot{fill:#E9F6EC}
+#board .frame{fill:var(--frame);stroke:var(--frame-b);stroke-width:3}
+#board .cnum{font:600 12px var(--f-mono);fill:#B9A888}
+#board .fcount{font:400 22px var(--f-display);fill:var(--ink)}
+#board .ctr{pointer-events:none}
+#board .cover{fill:#33407A}
+#board .covertxt{font:400 64px var(--f-display);fill:#fff;text-anchor:middle;dominant-baseline:middle}
+#board .xmark{stroke:#2A2F45;stroke-width:5;stroke-linecap:round}
+#board .ctr{transform-box:fill-box;transform-origin:center}
+#board .flipping{animation:flip .38s ease-in-out both}
+@keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(.05)}100%{transform:scaleX(1)}}
+#board .cellr.hot{fill:#E3F4E6;stroke:#3BAA5C;stroke-dasharray:6 4}
+#board .fdel{cursor:pointer}
+#board .frame{cursor:grab}
+#board .frame.lifting{filter:drop-shadow(0 8px 10px rgba(0,0,0,.18))}
+#board .grip{cursor:grab}
+#board .grip rect{fill:#C99A55}
+#board .grip:hover rect{fill:#B5853F}
+#board .grip text{font:600 13px var(--f-body);fill:#fff;text-anchor:middle;pointer-events:none}
+.stage.dragging #board,.stage.dragging #board *{cursor:grabbing}
+.rsw{display:grid;grid-template-columns:repeat(2,26px);gap:6px;width:64px;justify-content:center;padding:4px 0 2px}
+.rsw button{width:26px;height:26px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);padding:0}
+.rsw button.on{outline:3px solid var(--ink);outline-offset:2px}
+.main.nopanel{grid-template-columns:auto minmax(0,1fr)}
+.main.nopanel .panel{display:none}
+.addbar .ar{background:#EDE3D2}
+#board .fdel circle{fill:#fff;stroke:#D9483B;stroke-width:2.5}
+#board .fdel path{stroke:#D9483B;stroke-width:3;stroke-linecap:round}
+#board .fdel:hover circle{fill:#FDE7E1}
+.addbar{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:6px;background:var(--panel);border:2px solid var(--grp);border-radius:14px;padding:5px;box-shadow:0 4px 14px rgba(0,0,0,.08);}
+.addbar button{border:0;border-radius:10px;padding:7px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;display:inline-flex;align-items:center;gap:7px}
+.addbar .a10{background:#FFE1C7} .addbar .a5{background:#D3E5FB}
+.addbar button:hover{filter:brightness(.96)}
+.addbar svg{width:30px;height:16px}
+.subn{display:flex;gap:3px;width:64px;flex:none;margin-top:-3px}
+.subn button{flex:1;height:24px;border:2px solid #F4A46A;background:#FFF5EC;border-radius:7px;cursor:pointer;font:600 12px var(--f-mono);padding:0;color:var(--ink)}
+.subn button.on{background:#F4A46A;color:#fff}
+.board-hint{position:absolute;top:0;left:0;right:0;margin:0;padding:8px 12px;font-size:12.5px;color:var(--muted);pointer-events:none;background:linear-gradient(var(--stage) 70%,transparent);z-index:2}
+.panel{background:var(--panel);border:2px solid var(--grp);border-radius:16px;overflow-y:auto;min-height:0}
+.sec{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.sec:last-child{border-bottom:0}
+.sec h3{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin:0}
+.seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{flex:1;border:0;background:transparent;border-radius:7px;padding:7px 8px;cursor:pointer;font-weight:600;color:var(--muted);white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:18px;font-weight:700}
+.stepper .val{font:600 22px var(--f-mono);min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 12px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sw{aspect-ratio:1;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);max-width:44px}
+.sw.on{outline:3px solid var(--ink);outline-offset:2px}
+.sw.two{background:linear-gradient(90deg,var(--red) 50%,var(--yellow) 50%)}
+.checks{display:flex;flex-direction:column;gap:6px}
+.checks label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.checks input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.big{display:flex;align-items:baseline;gap:8px}
+.big .num{font:400 56px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.big .unit{font-size:15px;color:var(--muted);font-weight:700}
+.sent{font-size:15px;font-weight:600;line-height:1.6;margin:0}
+.sent b{font-family:var(--f-mono);font-size:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 6px;font-weight:600;font-variant-numeric:tabular-nums}
+.chip i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.note{font-size:13px;color:var(--muted);margin:0}
+.q{font-family:var(--f-display);font-size:22px;line-height:1.35;margin:0}
+.pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.pad button{border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 0;cursor:pointer;font:600 17px var(--f-mono)}
+.pad button:hover{border-color:var(--accent)}
+.ansbox{display:flex;align-items:center;gap:10px}
+.ansbox .disp{min-width:72px;min-height:54px;text-align:center;font:400 34px var(--f-display);border:2px dashed var(--grp);border-radius:12px;padding:2px 10px;background:var(--soft)}
+.status{font-weight:700;font-size:14px;padding:9px 11px;border-radius:9px;background:var(--soft);line-height:1.5}
+.status.ok{background:var(--ok-soft);color:#21753D}
+.status.bad{background:var(--bad-soft);color:var(--bad)}
+.score{display:flex;gap:8px}
+.score span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px}
+.expr{font:600 17px/1.7 var(--f-mono);background:var(--soft);border-radius:10px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.expr .hl{color:var(--pen)}
+.steps{display:flex;gap:6px}
+.steps i{flex:1;height:6px;border-radius:99px;background:var(--line)}
+.steps i.on{background:var(--accent)}
+.bottombar{display:flex;align-items:center;gap:14px;background:var(--bar);border-top:1px solid var(--line);padding-block:7px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));font-size:12.5px;color:var(--muted)}
+.keys{display:flex;gap:12px;overflow-x:auto;flex:1;min-width:0;white-space:nowrap}
+.keys span{display:inline-flex;align-items:center;gap:5px}
+kbd{font:600 11.5px var(--f-mono);background:var(--panel);border:1px solid var(--grp);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--ink)}
+.bstatus{font-weight:700;color:var(--ink);white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(42,47,69,.35);display:grid;place-items:center;padding:16px;z-index:50}
+.modal .box{background:var(--panel);border:2px solid var(--grp);border-radius:18px;max-width:760px;width:100%;max-height:min(86vh,760px);overflow:auto;padding:20px 22px}
+.modal h2{font-family:var(--f-display);font-weight:400;font-size:24px;margin:0 0 4px}
+.modal h4{margin:14px 0 6px;font-size:15px}
+.modal ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.helpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 22px}
+.ktable{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;font-size:13.5px}
+.close{float:right}
+.toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;font-weight:600;font-size:13.5px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:calc(100% - 32px)}
+@media (max-width:900px){
+  html,body{height:auto} .app{height:auto;min-height:100%}
+  .main{grid-template-columns:minmax(0,1fr)}
+  .rail{flex-direction:row;overflow-x:auto;justify-content:flex-start;padding:8px}
+  .rail hr{width:auto;height:40px;border-top:0;border-left:2px dashed var(--grp);margin:0 4px}
+  .stage{min-height:360px} .panel{overflow:visible} .spacer{display:none}
+}
+@media (prefers-reduced-motion:reduce){ .tool:hover{transform:none} }
+a.pill{text-decoration:none;display:inline-flex;align-items:center}
+a.pill[hidden]{display:none!important}
+.tmcopy{flex:none;white-space:nowrap;font-size:12px;color:var(--muted)}
+@media (max-width:700px){.tmcopy{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="7" width="28" height="18" rx="3" fill="#FFF6E2" stroke="#2A2F45" stroke-width="1.8"/><path d="M2 16h28M7.6 7v18M13.2 7v18M18.8 7v18M24.4 7v18" stroke="#2A2F45" stroke-width="1.2"/><circle cx="4.8" cy="11.5" r="2.2" fill="#E5484D"/><circle cx="10.4" cy="11.5" r="2.2" fill="#E5484D"/><circle cx="16" cy="11.5" r="2.2" fill="#E5484D"/><circle cx="4.8" cy="20.5" r="2.2" fill="#3E7BE0"/></svg>
+      십배열판
+    </div>
+    <div class="grp" role="group" aria-label="편집">
+      <button class="ib" id="undoBtn" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h9a5 5 0 0 1 0 10H8"/></svg></button>
+      <button class="ib" id="redoBtn" title="다시하기 (Ctrl+Y)" aria-label="다시하기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 4 4 4-4 4"/><path d="M17 8H8a5 5 0 0 0 0 10h4"/></svg></button>
+      <button class="ib" id="eraserBtn" title="지우개 (E)" aria-label="지우개"><svg viewBox="0 0 20 20" stroke="#B5552B" stroke-width="1.5" stroke-linejoin="round"><path d="M11.5 2.8 17.2 8.5 10 15.7H5.6L2.8 12.9Z" fill="#F7A04B"/><path d="M6.8 7.5 12.5 13.2" fill="none"/><path d="M10 15.7h7" fill="none" stroke-linecap="round"/></svg></button>
+      <button class="ib" id="trashBtn" title="버리기 (Delete) · 바둑돌 모두 치우기" aria-label="버리기"><svg viewBox="0 0 20 20" fill="#C9D3E6" stroke="#6E7B96" stroke-width="1.5" stroke-linejoin="round"><path d="M4.5 6h11l-1 11h-9Z"/><path d="M3 6h14M8 3.5h4V6" fill="none" stroke-linecap="round"/><path d="M8.3 9v5.5M11.7 9v5.5" fill="none" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="grp" role="group" aria-label="보기">
+      <button class="ib" id="zoomOutBtn" title="축소 (−)" aria-label="축소">−</button>
+      <button class="ib" id="zoomInBtn" title="확대 (+)" aria-label="확대">+</button>
+      <button class="ib" id="fitBtn" title="화면에 맞추기" aria-label="화면에 맞추기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></button>
+      <button class="ib on" id="gridBtn" title="모눈 (G)" aria-label="모눈"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14" rx="1"/><path d="M7.7 3v14M12.3 3v14M3 7.7h14M3 12.3h14"/></svg></button>
+      <button class="ib txt" id="coverBtn" title="가리기 (H)">가리기</button>
+      <button class="ib on" id="panelBtn" title="오른쪽 창 보이기/숨기기 (V)" aria-label="오른쪽 창"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M12 3.5v13"/><path d="M14 7h1.5M14 9.5h1.5" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="grp" role="group" aria-label="파일">
+      <button class="ib" id="saveBtn" title="저장하기 (Ctrl+S)" aria-label="저장하기"><svg viewBox="0 0 20 20" stroke-linejoin="round"><path d="M3 3h11l3 3v11H3Z" fill="#33407A" stroke="#33407A" stroke-width="1.4"/><path d="M6 3h7v4H6Z" fill="#C9D3E6"/><path d="M5.5 11h9v6h-9Z" fill="#fff"/></svg></button>
+      <button class="ib" id="openBtn" title="불러오기 (Ctrl+O)" aria-label="불러오기"><svg viewBox="0 0 20 20" stroke-linejoin="round"><path d="M2.5 5h5l1.5 1.5h8.5V16h-15Z" fill="#E9A92C"/><path d="M2.5 8h15l-1 8h-14Z" fill="#F7C948"/></svg></button>
+      <button class="ib" id="capBtn" title="캡처하기 (P)" aria-label="캡처하기"><svg viewBox="0 0 20 20" stroke-linejoin="round"><path d="M2.5 6.5h4L8 4.5h4l1.5 2h4V16h-15Z" fill="#5B6478"/><circle cx="10" cy="11" r="3" fill="#D6DCE8"/></svg></button>
+    </div>
+    <div class="spacer"></div>
+    <a class="pill" id="btnZone" href="../toolzone.html" hidden>← 도구존</a>
+    <button class="pill" id="helpBtn" title="사용법 (?)"><span class="q">?</span>사용법</button>
+    <button class="pill" id="fsBtn" title="크게 보기 (M)">⛶ 크게</button>
+    <input type="file" id="fileIn" accept=".json,application/json" hidden>
+  </header>
+  <script>try { if (window.top === window) document.getElementById('btnZone').hidden = false; } catch (e) {}</script>
+
+  <main class="main">
+    <nav class="rail" aria-label="도구와 활동">
+      <span class="cap">도구</span>
+      <button class="tool t-place" data-tool="place" title="놓기 (Q)"><svg viewBox="0 0 28 28" stroke="#2A2F45" stroke-width="1.5"><circle cx="11" cy="16" r="7" fill="#E5484D"/><path d="M21 5v8M17 9h8" stroke="#2F9A52" stroke-width="2.6" stroke-linecap="round"/></svg>놓기</button>
+      <div class="subn" role="group" aria-label="한 번에 놓을 개수"><button data-pn="1" title="1개씩 놓기">1</button><button data-pn="5" title="5개씩 놓기">5</button><button data-pn="10" title="10개씩 놓기">10</button></div>
+      <div class="rsw" role="group" aria-label="바둑돌 색"><button data-c="red" style="background:#E5484D" title="빨강 (R)" aria-label="빨강"></button><button data-c="blue" style="background:#3E7BE0" title="파랑 (B)" aria-label="파랑"></button><button data-c="yellow" style="background:#F5C02C" title="노랑 (Y)" aria-label="노랑"></button><button data-c="green" style="background:#3BAA5C" title="초록 (G)" aria-label="초록"></button></div>
+      <button class="tool t-move" data-tool="move" title="옮기기 (W)"><svg viewBox="0 0 28 28" stroke="#2A2F45" stroke-width="1.5" stroke-linejoin="round"><circle cx="9" cy="17" r="6" fill="#3E7BE0"/><path d="M16 8h9M21 4l4 4-4 4" fill="none" stroke-width="2.2" stroke-linecap="round"/></svg>옮기기</button>
+      <button class="tool t-flip" data-tool="flip" title="뒤집기 (F)"><svg viewBox="0 0 28 28" stroke="#2A2F45" stroke-width="1.5"><path d="M14 4a10 10 0 0 0 0 20Z" fill="#E5484D"/><path d="M14 4a10 10 0 0 1 0 20Z" fill="#F5C02C"/></svg>뒤집기</button>
+      <button class="tool t-cross" data-tool="cross" title="X 표시 (X)"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="9" fill="#E5484D" stroke="#A92F33" stroke-width="1.5" opacity=".55"/><path d="M7 7l14 14M21 7 7 21" stroke="#2A2F45" stroke-width="3" stroke-linecap="round"/></svg>X 표시</button>
+      <button class="tool t-erase" data-tool="erase" title="지우개 (E)"><svg viewBox="0 0 28 28" stroke="#B5552B" stroke-width="1.5" stroke-linejoin="round"><path d="M16 4 24 12 14 22H8L4 18Z" fill="#F7A04B"/><path d="M9.5 10.5 17.5 18.5" fill="none"/></svg>지우개</button>
+      <hr>
+      <span class="cap">활동</span>
+      <button class="tool a-free" data-mode="free" title="자유롭게 (Shift+1)"><svg viewBox="0 0 28 28" stroke="#2A2F45" stroke-width="1.3"><rect x="2" y="8" width="24" height="12" rx="2" fill="#FFF6E2"/><path d="M2 14h24M6.8 8v12M11.6 8v12M16.4 8v12M21.2 8v12"/><circle cx="4.4" cy="11" r="1.8" fill="#E5484D"/><circle cx="9.2" cy="11" r="1.8" fill="#E5484D"/><circle cx="4.4" cy="17" r="1.8" fill="#3E7BE0"/></svg>자유</button>
+      <button class="tool a-add" data-mode="add" title="덧셈 (Shift+2)"><svg viewBox="0 0 28 28"><path d="M14 5v18M5 14h18" stroke="#2F7F68" stroke-width="4" stroke-linecap="round"/></svg>덧셈</button>
+      <button class="tool a-sub" data-mode="sub" title="뺄셈 (Shift+3)"><svg viewBox="0 0 28 28"><path d="M5 14h18" stroke="#C04A2E" stroke-width="4" stroke-linecap="round"/></svg>뺄셈</button>
+    </nav>
+
+    <section class="stage" id="stage">
+      <p class="board-hint" id="hint"></p>
+      <svg id="board" aria-label="십배열판"></svg>
+      <div class="addbar" id="addBar" role="group" aria-label="배열판 더하기">
+        <button class="a10" data-addf="10" title="십배열판 더하기"><svg viewBox="0 0 30 16"><rect x="1" y="1" width="28" height="14" rx="2" fill="#FFF6E2" stroke="#C99A55" stroke-width="1.5"/><path d="M1 8h28M6.6 1v14M12.2 1v14M17.8 1v14M23.4 1v14" stroke="#C99A55" stroke-width="1"/></svg>＋ 십배열판</button>
+        <button class="a5" data-addf="5" title="오배열판 더하기"><svg viewBox="0 0 30 16"><rect x="1" y="4" width="28" height="8" rx="2" fill="#FFF6E2" stroke="#C99A55" stroke-width="1.5"/><path d="M6.6 4v8M12.2 4v8M17.8 4v8M23.4 4v8" stroke="#C99A55" stroke-width="1"/></svg>＋ 오배열판</button>
+        <button class="ar" id="arrangeBtn" title="판을 가지런히 정렬">↺ 판 정렬</button>
+      </div>
+    </section>
+
+    <aside class="panel" id="panel"></aside>
+  </main>
+
+  <footer class="bottombar">
+    <div class="keys" aria-label="단축키">
+      <span><kbd>Shift</kbd>+<kbd>1</kbd>~<kbd>3</kbd> 활동</span><span><kbd>0</kbd>~<kbd>9</kbd> 채우기</span>
+      <span><kbd>Q</kbd> 놓기 (1·5·10)</span><span><kbd>W</kbd> 옮기기</span><span><kbd>F</kbd> 뒤집기</span><span><kbd>E</kbd> 지우개</span>
+      <span><kbd>R</kbd><kbd>B</kbd><kbd>Y</kbd><kbd>G</kbd> 바둑돌 색</span>
+      <span><kbd>H</kbd> 가리기</span><span><kbd>V</kbd> 오른쪽 창</span>
+      <span><kbd>X</kbd> X 표시</span>
+      <span><kbd>Ctrl</kbd>+<kbd>Z</kbd> 되돌리기</span><span><kbd>Del</kbd> 버리기</span>
+      <span><kbd>+</kbd><kbd>−</kbd> 확대·축소</span>
+      <span><kbd>Ctrl</kbd>+<kbd>S</kbd> 저장</span><span><kbd>P</kbd> 캡처</span><span><kbd>?</kbd> 사용법</span>
+    </div>
+    <div class="bstatus" id="bstatus"></div>
+    <span class="tmcopy">© 2026 TyranoMath 백태진 All rights reserved.</span>
+  </footer>
+</div>
+
+<div class="modal" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="box">
+    <button class="pill close" id="helpClose">닫기 <kbd>Esc</kbd></button>
+    <h2 id="helpTitle">십배열판 사용법</h2>
+    <p class="note">왼쪽 위 '도구'로 바둑돌을 다루고, 아래 '활동'에서 놀이를 골라요.</p>
+    <div class="helpgrid">
+      <div>
+        <h4>도구</h4>
+        <ul>
+          <li><b>놓기</b>: 아래 <b>1 · 5 · 10</b>을 골라요. 1은 한 개씩(끌면 여러 칸), 5와 10은 누른 칸부터 빈 칸에 5개·10개가 한 번에 놓여요. Q를 누를 때마다 1→5→10으로 바뀌어요.</li>
+          <li><b>옮기기</b>: 바둑돌을 끌어 다른 칸으로 옮겨요.</li>
+          <li><b>뒤집기</b>: 바둑돌을 누르거나 끌면 빨강↔노랑, 파랑↔초록으로 뒤집혀요 (양면 바둑돌). 오른쪽 "모두 뒤집기"도 있어요.</li>
+          <li><b>X 표시</b>: 바둑돌을 누르거나 끌면 X가 그려져요 (뺀 바둑돌). 다시 누르면 X가 지워져요. X한 바둑돌은 수에서 빠져요.</li>
+          <li><b>지우개</b>: 누르거나 끌어서 바둑돌을 빼요.</li>
+        </ul>
+        <h4>자유롭게</h4>
+        <ul><li>판 아래 <b>＋ 십배열판 / ＋ 오배열판</b>으로 판을 더해요 (섞어서 10판까지). 판 오른쪽 위 ✕로 그 판을 빼요.</li><li>판 위 <b>⠿ 옮기기</b> 손잡이나 테두리를 끌면 판이 움직여요. <b>↺ 판 정렬</b>로 가지런히 되돌려요.</li><li>바둑돌 색은 왼쪽 놓기 아래 동그라미에서 골라요. 오른쪽 창은 V로 숨길 수 있어요.</li><li>숫자 키를 누르면 그 수만큼 채워져요 (0은 10).</li><li>가리기(H)로 배열판을 덮을 수 있어요.</li><li>수, 색깔별 수, 10이 되려면 필요한 수가 바로 보여요.</li></ul>
+      </div>
+      <div>
+        <h4>활동</h4>
+        <ul>
+          <li><b>덧셈</b>: 처음 수와 더하는 수를 다른 색으로 놓으면 식이 나와요 (예: 8 + 5 = 8 + 2 + 3 = 10 + 3 = 13).</li>
+          <li><b>뺄셈</b>: 바둑돌을 놓고 X 표시 도구로 뺄 만큼 누르면 식이 나와요 (예: 13 − 5 = 13 − 3 − 2 = 10 − 2 = 8).</li>
+          <li>자유 · 덧셈 · 뺄셈은 판이 따로따로라, 오가도 놓은 바둑돌이 그대로 있어요.</li>
+        </ul>
+      </div>
+    </div>
+    <h4>단축키</h4>
+    <div class="ktable">
+      <span><kbd>Shift</kbd>+<kbd>1</kbd>~<kbd>3</kbd></span><span>자유 · 덧셈 · 뺄셈</span>
+      <span><kbd>0</kbd>~<kbd>9</kbd></span><span>자유롭게: 그 수만큼 새로 채우기 · 덧셈·뺄셈: 그 수만큼 이어서 놓기 (0은 10)</span>
+      <span><kbd>Q</kbd> <kbd>W</kbd> <kbd>F</kbd> <kbd>E</kbd></span><span>놓기(누를 때마다 1·5·10) · 옮기기 · 뒤집기 · 지우개</span>
+      <span><kbd>R</kbd> <kbd>B</kbd> <kbd>Y</kbd> <kbd>G</kbd></span><span>빨강 · 파랑 · 노랑 · 초록 바둑돌</span>
+      <span><kbd>H</kbd> / <kbd>V</kbd></span><span>가리기 / 오른쪽 창 보이기·숨기기</span>
+      <span><kbd>X</kbd></span><span>X 표시 (뺄 바둑돌 표시)</span>
+      <span><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></span><span>되돌리기 / 다시하기</span>
+      <span><kbd>+</kbd> <kbd>−</kbd></span><span>확대 · 축소 (Ctrl+휠도 돼요)</span>
+    </div>
+    
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const COL={red:{f:'#E5484D',s:'#A92F33',name:'빨강'},blue:{f:'#3E7BE0',s:'#2A55A3',name:'파랑'},yellow:{f:'#F5C02C',s:'#B98A10',name:'노랑'},green:{f:'#3BAA5C',s:'#257A3E',name:'초록'}};
+const FLIP={red:'yellow',yellow:'red',blue:'green',green:'blue'};
+const S={sizes:[10],pos:null,placeN:1,cells:[],color:'red',tool:'place',mode:'free',show:{total:true,colors:true,partner:true,nums:false},cover:false,zoom:1,grid:true};
+const C=70, P=12, FG=26, NUMW=56;
+let toastT=0, hist=[], fut=[], curSnap=null, paint=null, drag=null, preview=null, fdrag=null; const flipT={};
+function toast(m){ const t=$('#toast'); t.textContent=m; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2200); }
+function rnd(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function josa(n,a,b){ const d=String(n).slice(-1); return '0136781'.includes(d)?a:b; }
+function ro(n){ return '036'.includes(String(n).slice(-1))?'으로':'로'; }
+function resize(n){ const c=S.cells.slice(0,n); while(c.length<n) c.push(null); S.cells=c; }
+function cap(){ return S.sizes.reduce((a,b)=>a+b,0); }
+function offs(){ const o=[]; let t=0; S.sizes.forEach(z=>{ o.push(t); t+=z; }); return o; }
+function frameOf(i){ const o=offs(); for(let f=o.length-1;f>=0;f--) if(i>=o[f]) return f; return 0; }
+function frameCells(f){ const o=offs()[f]; return S.cells.slice(o,o+S.sizes[f]); }
+resize(cap());
+
+/* ---------- 배열판 그리기 ---------- */
+const TOPR=40, BOTR=78;
+function stageSize(){ const st=$('#stage'); return {W:Math.max(240,st.clientWidth), H:Math.max(240,st.clientHeight)}; }
+function geom(){
+  const cols=5, fw=cols*C+2*P, fhOf=z=>(z===10?2:1)*C+2*P, n=S.sizes.length;
+  const ncol=n>5?2:1, nrow=Math.ceil(n/ncol), o=offs();
+  const auto=[], colH=[];
+  for(let f=0;f<n;f++){ const col=Math.floor(f/nrow); const y=colH[col]||0; const fh=fhOf(S.sizes[f]); auto.push({x:col*(fw+NUMW+FG),y,h:fh}); colH[col]=y+fh+FG; }
+  const aw=ncol*(fw+NUMW)+(ncol-1)*FG+16, ah=Math.max(...colH)-FG+34;
+  const {W,H}=stageSize();
+  const fit=Math.max(0.3,Math.min(1.6,(W-40)/aw,(H-TOPR-BOTR)/ah));
+  const base=S.pos&&S.pk?S.pk:fit, Wb=W/base, Hb=H/base;
+  const ox=(Wb-aw)/2+8, oy=TOPR/base+((H-TOPR-BOTR)/base-ah)/2+26;
+  const frames=auto.map((A0,f)=>{ const p=S.pos&&S.pos[f]; return {x:p?p.x:Math.round(A0.x+ox),y:p?p.y:Math.round(A0.y+oy),h:A0.h,z:S.sizes[f]}; });
+  const world={W:Wb,H:Hb,base,px:W,py:H};
+  const x0=Math.min(...frames.map(F=>F.x))-8, y0=Math.min(...frames.map(F=>F.y))-26, x1=Math.max(...frames.map(F=>F.x+fw+NUMW))+8, y1=Math.max(...frames.map(F=>F.y+F.h))+8;
+  const vb={x:x0,y:y0,w:x1-x0,h:y1-y0};
+  const cell=i=>{ const f=frameOf(i), k=i-o[f], r=Math.floor(k/cols), c=k%cols, F=frames[f]; return {x:F.x+P+c*C,y:F.y+P+r*C,f,k}; };
+  return {cols,fw,vb,frames,cell,world};
+}
+function counterSVG(cx,cy,v,extra,i){
+  const c=COL[v.c]||COL.red, r=C*0.36, ft=i!=null&&flipT[i]?performance.now()-flipT[i]:-1;
+  const anim=ft>=0&&ft<380?` style="animation-delay:-${Math.round(ft)}ms" class="ctr flipping"`:' class="ctr"';
+  let s=`<g${anim}${extra||''} opacity="${v.x?0.45:1}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${c.f}" stroke="${c.s}" stroke-width="3"/><circle cx="${cx-r*0.32}" cy="${cy-r*0.34}" r="${r*0.28}" fill="#fff" opacity=".35"/>`;
+  if(v.x) s+=`<path class="xmark" d="M${cx-r*0.8} ${cy-r*0.8}L${cx+r*0.8} ${cy+r*0.8}M${cx+r*0.8} ${cy-r*0.8}L${cx-r*0.8} ${cy+r*0.8}"/>`;
+  return s+'</g>';
+}
+function render(){
+  const g=geom(), svg=$('#board'), w=g.world, vw=w.W/S.zoom, vh=w.H/S.zoom;
+  svg.setAttribute('viewBox',`${(w.W-vw)/2} ${(w.H-vh)/2} ${vw} ${vh}`); svg.style.width=w.px+'px'; svg.style.height=w.py+'px';
+  let s='';
+  g.frames.forEach((F,f)=>{
+    s+=`<rect class="frame${fdrag&&fdrag.f===f?' lifting':''}" data-f="${f}" x="${F.x}" y="${F.y}" width="${g.fw}" height="${F.h}" rx="14"/>`;
+    if(!S.cover) s+=`<g class="grip" data-f="${f}"><title>끌어서 판 옮기기</title><rect x="${F.x+16}" y="${F.y-20}" width="76" height="24" rx="9"/><text x="${F.x+54}" y="${F.y-3}">⠿ 옮기기</text></g>`;
+    const cnt=frameCells(f).filter(v=>v&&!v.x).length;
+    if(S.show.total&&!S.cover) s+=`<text class="fcount" x="${F.x+g.fw+12}" y="${F.y+F.h/2+8}">${cnt}</text>`;
+  });
+  const pv=new Set(preview||[]);
+  S.cells.forEach((v,i)=>{ const p=g.cell(i); s+=`<rect class="cellr${pv.has(i)?' hot':''}" data-i="${i}" x="${p.x}" y="${p.y}" width="${C}" height="${C}" rx="6"/>`;
+    if(S.show.nums) s+=`<text class="cnum" x="${p.x+6}" y="${p.y+15}">${p.k+1}</text>`; });
+  S.cells.forEach((v,i)=>{ if(!v||(drag&&drag.from===i)) return; const p=g.cell(i); s+=counterSVG(p.x+C/2,p.y+C/2,v,'',i); });
+  if(S.sizes.length>1&&!S.cover) g.frames.forEach((F,f)=>{ const x=F.x+g.fw-2, y=F.y+2; s+=`<g class="fdel" data-del="${f}"><title>이 배열판 빼기</title><circle cx="${x}" cy="${y}" r="13"/><path d="M${x-5} ${y-5}L${x+5} ${y+5}M${x+5} ${y-5}L${x-5} ${y+5}"/></g>`; });
+  if(drag&&drag.pt) s+=counterSVG(drag.pt[0],drag.pt[1],S.cells[drag.from],' style="opacity:.85"');
+  if(S.cover) g.frames.forEach(F=>{ s+=`<rect class="cover" x="${F.x}" y="${F.y}" width="${g.fw}" height="${F.h}" rx="14"/><text class="covertxt" x="${F.x+g.fw/2}" y="${F.y+F.h/2}">?</text>`; });
+  svg.innerHTML=s;
+  $('#stage').classList.toggle('dragging',!!fdrag);
+  updateStatus();
+}
+new ResizeObserver(()=>render()).observe($('#stage'));
+
+/* ---------- 되돌리기 ---------- */
+function snap(){ return JSON.stringify({sizes:S.sizes,pos:S.pos,pk:S.pk,cells:S.cells}); }
+function commit(){ const s=snap(); if(curSnap===null){ curSnap=s; return; } if(s===curSnap) return; hist.push(curSnap); if(hist.length>150) hist.shift(); curSnap=s; fut=[]; syncBar(); }
+function applySnap(s){ const o=JSON.parse(s); S.sizes=o.sizes; S.pos=o.pos||null; S.pk=o.pk||null; S.cells=o.cells; render(); panel(); }
+function undo(){ if(!hist.length) return; fut.push(curSnap); curSnap=hist.pop(); applySnap(curSnap); syncBar(); }
+function redo(){ if(!fut.length) return; hist.push(curSnap); curSnap=fut.pop(); applySnap(curSnap); syncBar(); }
+function changed(){ render(); panel(); commit(); }
+
+/* ---------- 바둑돌 다루기 ---------- */
+function cellAt(e){ const el=document.elementFromPoint(e.clientX,e.clientY); const r=el&&el.closest&&el.closest('[data-i]'); return r?+r.dataset.i:-1; }
+function svgPt(e){ const svg=$('#board'), pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; const m=svg.getScreenCTM(); if(!m) return [0,0]; const q=pt.matrixTransform(m.inverse()); return [q.x,q.y]; }
+function locked(i){ const v=S.cells[i]; return !!(v&&v.fixed); }
+function activeColor(){ return S.color; }
+function applyPaint(i){
+  if(i<0||!paint||paint.done.has(i)) return; paint.done.add(i);
+  const v=S.cells[i];
+  if(paint.op==='add'&&!v){ S.cells[i]={c:activeColor()}; }
+  else if(paint.op==='remove'&&v&&!locked(i)){ S.cells[i]=null; }
+  else if(paint.op==='recolor'&&v&&!locked(i)) S.cells[i]={c:activeColor()};
+  else if(paint.op==='cross'&&v&&!v.x) S.cells[i]=Object.assign({},v,{x:1});
+  else if(paint.op==='uncross'&&v&&v.x){ S.cells[i]={c:v.c}; }
+  else if(paint.op==='flip'&&v&&!locked(i)&&FLIP[v.c]){ S.cells[i]=Object.assign({},v,{c:FLIP[v.c]}); flipT[i]=performance.now(); setTimeout(()=>{ delete flipT[i]; },420); }
+  render();
+}
+const board=$('#board');
+board.addEventListener('pointerdown',e=>{
+  if(S.cover){ toast('가려져 있어요. 가리기를 끄면 바둑돌이 보여요'); return; }
+  const del=e.target.closest&&e.target.closest('[data-del]'); if(del){ removeFrame(+del.dataset.del); return; }
+  const fr=e.target.closest&&e.target.closest('[data-f]'); if(fr){ startFrameDrag(+fr.dataset.f,e); return; }
+  const i=cellAt(e); if(i<0) return;
+  if(S.tool==='move'&&!S.cells[i]){ startFrameDrag(frameOf(i),e); return; }
+  if(S.tool==='place'&&S.placeN>1){ placeMany(i); return; }
+  try{ board.setPointerCapture(e.pointerId); }catch(err){}
+  const v=S.cells[i];
+  if(S.tool==='move'){ if(!v||locked(i)) return; drag={from:i,pt:svgPt(e)}; render(); return; }
+  let op;
+  if(S.tool==='erase') op='remove';
+  else if(S.tool==='flip') op='flip';
+  else if(S.tool==='cross'){ if(!v){ return; } op=v.x?'uncross':'cross'; }
+  else op=!v?'add':(v.c===activeColor()?'remove':'recolor');
+  paint={op,done:new Set()}; applyPaint(i);
+});
+function startFrameDrag(f,e){
+  const g=geom(); if(!S.pos){ S.pos=g.frames.map(F=>({x:F.x,y:F.y})); S.pk=g.world.base; }
+  try{ board.setPointerCapture(e.pointerId); }catch(err){}
+  fdrag={f,p0:svgPt(e),o:Object.assign({},S.pos[f]),moved:false}; preview=null; render();
+}
+board.addEventListener('pointermove',e=>{
+  if(fdrag){ const q=svgPt(e), dx=q[0]-fdrag.p0[0], dy=q[1]-fdrag.p0[1]; if(Math.abs(dx)+Math.abs(dy)>3) fdrag.moved=true; const w=geom().world, fw=5*C+2*P, fh=(S.sizes[fdrag.f]===10?2:1)*C+2*P, vw=w.W/S.zoom, vh=w.H/S.zoom, lx=(w.W-vw)/2, ly=(w.H-vh)/2; S.pos[fdrag.f]={x:Math.max(lx+4,Math.min(lx+vw-fw-NUMW,Math.round((fdrag.o.x+dx)/6)*6)),y:Math.max(ly+26+TOPR/(w.base*S.zoom),Math.min(ly+vh-fh-8,Math.round((fdrag.o.y+dy)/6)*6))}; render(); return; }
+  if(drag){ drag.pt=svgPt(e); render(); return; }
+  if(paint){ applyPaint(cellAt(e)); return; }
+  if(S.tool==='place'&&S.placeN>1&&!S.cover){ const i=cellAt(e), pv=i<0?null:manyTargets(i); if(JSON.stringify(pv)!==JSON.stringify(preview)){ preview=pv; render(); } }
+});
+board.addEventListener('pointerleave',()=>{ if(preview){ preview=null; render(); } });
+/* 1·5·10 놓기: 누른 칸부터 차례대로 빈 칸에 n개 */
+function manyTargets(i){ const t=[]; for(let k=i;k<S.cells.length&&t.length<S.placeN;k++) if(!S.cells[k]) t.push(k); return t; }
+function placeMany(i){
+  const t=manyTargets(i), n=S.placeN;
+  if(!t.length){ toast('빈 칸이 없어요'); return; }
+  t.forEach(k=>S.cells[k]={c:activeColor()}); preview=null;
+  if(t.length<n) toast(`빈 칸이 모자라서 ${t.length}개만 놓았어요`);
+  changed();
+}
+function endPointer(e){
+  if(fdrag){ const m=fdrag.moved; fdrag=null; if(m) changed(); else render(); return; }
+  if(drag){ const to=e?cellAt(e):-1, from=drag.from; drag=null;
+    if(to>=0&&to!==from&&!locked(to)){ const t=S.cells[to]; S.cells[to]=S.cells[from]; S.cells[from]=t; changed(); } else render(); return; }
+  if(paint){ paint=null; changed(); }
+}
+board.addEventListener('pointerup',endPointer);
+board.addEventListener('pointercancel',()=>{ if(fdrag){ fdrag=null; changed(); } drag=null; paint=null; render(); });
+
+/* ---------- 오른쪽 패널 ---------- */
+const A={}; // 활동 상태
+function counts(){ const c={red:0,blue:0,yellow:0,green:0}; let n=0; S.cells.forEach(v=>{ if(v&&!v.x){ c[v.c]++; n++; } }); return {c,n}; }
+function colorChips(c){ return Object.keys(COL).filter(k=>c[k]).map(k=>`<span class="chip"><i style="background:${COL[k].f}"></i>${COL[k].name} ${c[k]}</span>`).join(''); }
+function sentence(n){
+  const all10=S.sizes.every(z=>z===10), all5=S.sizes.every(z=>z===5); let t='';
+  if(n>cap()) return '';
+  if(!all5&&n<=10){ t=n===10?'<b>10</b>이 꽉 찼어요! 10은 10개씩 묶음 1개예요.':`<b>${n}</b>${josa(n,'과','와')} <b>${10-n}</b>${josa(10-n,'을','를')} 모으면 <b>10</b>이 돼요.`; if(n>=5&&n<10) t+=`<br><b>${n}</b>${josa(n,'은','는')} 5와 <b>${n-5}</b>`; else if(n<5&&n>0) t+=`<br>5가 되려면 <b>${5-n}</b>개 더 있어야 해요.`; }
+  else if(all5&&S.sizes.length===1){ t=n===5?'<b>5</b>가 꽉 찼어요!':`<b>${n}</b>${josa(n,'과','와')} <b>${5-n}</b>${josa(5-n,'을','를')} 모으면 <b>5</b>가 돼요.`; }
+  else if(all5){ t=`모두 <b>${n}</b>개 · 5개씩 묶음 <b>${Math.floor(n/5)}</b>개와 낱개 <b>${n%5}</b>개`; }
+  else { const ten=Math.floor(n/10), one=n%10; t=`10개씩 묶음 <b>${ten}</b>개와 낱개 <b>${one}</b>개 → <b>${n}</b>`; if(one) t+=`<br>다음 10이 되려면 <b>${10-one}</b>개 더 있어야 해요.`; }
+  return t;
+}
+function swatchesHTML(){ return `<div class="swatches" id="sw">${Object.keys(COL).map(k=>`<button class="sw${S.color===k?' on':''}" data-c="${k}" style="background:${COL[k].f}" title="${COL[k].name} (${k[0].toUpperCase()})" aria-label="${COL[k].name}"></button>`).join('')}</div>`; }
+function panel(){
+  const el=$('#panel'), {c,n}=counts(); let h='';
+  const xn=S.cells.filter(v=>v&&v.x).length;
+  if(S.mode==='add') h+=addTop();
+  else if(S.mode==='sub') h+=subTop();
+  else h+=`<div class="sec"><div class="big"><span class="num">${S.cover?'?':n}</span><span class="unit">개</span></div>
+      ${S.cover?'':`<div class="chips">${colorChips(c)}</div>${xn?`<p class="sent">놓은 <b>${n+xn}</b>개 중 X <b>${xn}</b>개 → 남은 <b>${n}</b>개</p>`:''}${S.show.partner&&!xn?`<p class="sent">${sentence(n)}</p>`:''}`}</div>`;
+  {
+    h+=`<div class="sec"><h3>한 번에 채우기</h3><div class="row"><div class="stepper"><button data-fill="-1" aria-label="줄이기">−</button><span class="val" id="fillN">${A.fillN==null?(A.fillN=7):A.fillN}</span><button data-fill="1" aria-label="늘리기">+</button></div><button class="btn primary" id="fillGo">채우기</button><button class="btn" id="fillAdd">이어서 더 놓기</button></div>
+        <p class="note">숫자 키(1~9, 0은 10)를 눌러도 돼요.</p>
+        <div class="row"><button class="btn" id="tidy">앞에서부터 정리</button><button class="btn" id="byColor">색깔별로 모으기</button><button class="btn" id="flipAll">모두 뒤집기</button></div></div>
+      <div class="sec"><h3>배열판</h3>
+        <div class="row"><button class="btn" data-addf="10">＋ 십배열판</button><button class="btn" data-addf="5">＋ 오배열판</button><button class="btn" id="popF" ${S.sizes.length<2?'disabled':''}>− 마지막 판</button><button class="btn" id="arrangeP" ${S.pos?'':'disabled'}>↺ 판 정렬</button></div>
+        <p class="note">십배열판 ${S.sizes.filter(z=>z===10).length}개 · 오배열판 ${S.sizes.filter(z=>z===5).length}개 · 모두 ${cap()}칸 (최대 ${MAXF}판)<br>판 위 <b>⠿ 옮기기</b> 손잡이나 판 테두리를 끌면 판이 움직여요. ✕는 그 판 빼기.</p></div>
+      <div class="sec"><h3>보기</h3><div class="checks">
+        <label><input type="checkbox" data-show="total" ${S.show.total?'checked':''}> 배열판마다 수 쓰기</label>
+        <label><input type="checkbox" data-show="partner" ${S.show.partner?'checked':''}> 모으기·가르기 문장 보기</label>
+        <label><input type="checkbox" data-show="nums" ${S.show.nums?'checked':''}> 칸 번호 보기</label></div></div>`;
+  }
+  el.innerHTML=h;
+}
+const panelEl=$('#panel');
+panelEl.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.c){ setColor(b.dataset.c); return; }
+  if(b.dataset.fill){ A.fillN=Math.max(1,Math.min(cap(),(A.fillN||7)+ +b.dataset.fill)); panel(); return; }
+  if(b.id==='flipAll'){ flipAll(); return; }
+  if(b.id==='fillGo'){ fillN(A.fillN,false); return; }
+  if(b.id==='fillAdd'){ fillN(A.fillN,true); return; }
+  if(b.dataset.addf){ addFrame(+b.dataset.addf); return; }
+  if(b.id==='popF'){ removeFrame(S.sizes.length-1); return; }
+  if(b.id==='arrangeP'){ arrange(); return; }
+  if(b.id==='tidy'){ const v=S.cells.filter(Boolean); S.cells=S.cells.map((_,i)=>v[i]||null); changed(); return; }
+  if(b.id==='byColor'){ const v=S.cells.filter(Boolean).sort((a,b2)=>Object.keys(COL).indexOf(a.c)-Object.keys(COL).indexOf(b2.c)); S.cells=S.cells.map((_,i)=>v[i]||null); changed(); return; }
+  if(b.id==='toX'){ setTool('cross'); return; }
+  if(b.id==='clearX'){ S.cells=S.cells.map(v=>v&&v.x?{c:v.c}:v); changed(); return; }
+  if(b.id==='dropX'){ S.cells=S.cells.map(v=>v&&v.x?null:v); changed(); return; }
+});
+panelEl.addEventListener('change',e=>{ const k=e.target.dataset.show; if(k){ S.show[k]=e.target.checked; render(); panel(); } });
+function setColor(k){ S.color=k; if(S.tool!=='place') setTool('place'); panel(); syncBar(); }
+function fillN(n,append){
+  n=Math.max(0,Math.min(cap(),n));
+  if(!append){ S.cells=S.cells.map(()=>null); for(let i=0;i<n;i++) S.cells[i]={c:S.color}; }
+  else { let k=0; for(let i=0;i<S.cells.length&&k<n;i++) if(!S.cells[i]){ S.cells[i]={c:S.color}; k++; } if(k<n) toast('빈 칸이 모자라요'); }
+  changed();
+}
+const MAXF=10;
+/* 옮겨 놓은 판들 사이에서 새 판이 들어갈 빈 자리 찾기 (없으면 화면을 조금씩 넓혀요) */
+function findSpot(z){
+  const fw=5*C+2*P, fh=(z===10?2:1)*C+2*P, gap=18;
+  for(let tries=0;tries<8;tries++){
+    const g=geom(), w=g.world, ys=TOPR/w.base+26, ye=w.H-BOTR/w.base;
+    const hit=(x,y)=>g.frames.some(F=>x<F.x+fw+NUMW+gap&&x+fw+NUMW+gap>F.x&&y<F.y+F.h+gap+26&&y+fh+gap+26>F.y);
+    for(let y=ys;y+fh<=ye;y+=24) for(let x=8;x+fw+NUMW<=w.W-8;x+=24) if(!hit(x,y)) return {x:Math.round(x),y:Math.round(y)};
+    if(S.pk<=0.3) break; S.pk=Math.max(0.3,S.pk*0.85);
+  }
+  const g=geom(), L=g.frames[g.frames.length-1]; return {x:L.x+30,y:L.y+30};
+}
+function addFrame(z){ if(S.sizes.length>=MAXF){ toast(`배열판은 ${MAXF}개까지 놓을 수 있어요`); return; } if(S.pos) S.pos.push(findSpot(z)); S.sizes=S.sizes.concat(z); resize(cap()); changed(); toast((z===10?'십배열판':'오배열판')+'을 더했어요'); }
+function removeFrame(f){ if(S.sizes.length<2){ toast('배열판이 하나뿐이에요'); return; } const o=offs()[f], z=S.sizes[f], lost=S.cells.slice(o,o+z).filter(Boolean).length; S.cells.splice(o,z); S.sizes=S.sizes.filter((_,k)=>k!==f); if(S.pos) S.pos=S.pos.filter((_,k)=>k!==f); if(lost) toast(`바둑돌 ${lost}개와 함께 판을 뺐어요 · Ctrl+Z로 되돌려요`); changed(); }
+function arrange(){ if(!S.pos){ toast('이미 가지런히 놓여 있어요'); return; } S.pos=null; S.pk=null; changed(); toast('판을 가지런히 정렬했어요'); }
+function flipAll(){ if(!S.cells.some(Boolean)){ toast('뒤집을 바둑돌이 없어요'); return; } const now=performance.now(); S.cells=S.cells.map((v,i)=>{ if(v&&FLIP[v.c]&&!v.x){ flipT[i]=now; return Object.assign({},v,{c:FLIP[v.c]}); } return v; }); setTimeout(()=>{ for(const k in flipT) delete flipT[k]; },420); changed(); }
+
+/* ---------- 활동: 판은 활동마다 따로 ---------- */
+const MODE_NAMES={free:'자유롭게',add:'덧셈',sub:'뺄셈'};
+const HINTS={free:'칸을 누르거나 끌어서 바둑돌을 놓아요. 같은 색 바둑돌을 누르면 빠져요.',add:'처음 수와 더하는 수를 다른 색으로 놓아 보세요.',sub:'바둑돌을 놓은 뒤 X 표시 도구로 뺄 만큼 눌러요.'};
+const BOARDS={};
+function TOOL_HINT(){ return ({place:S.placeN===1?'놓기: 칸을 누르거나 끌어서 바둑돌을 놓아요. 같은 색을 다시 누르면 빠져요.':`놓기 ${S.placeN}개씩: 누른 칸부터 빈 칸에 ${S.placeN}개가 한 번에 놓여요.`,move:'옮기기: 바둑돌을 끌면 바둑돌이, 빈 칸이나 테두리를 끌면 판이 움직여요.',flip:'뒤집기: 누르거나 끌면 빨강↔노랑, 파랑↔초록으로 뒤집혀요.',cross:'X 표시: 누르거나 끌면 X가 그려져요. 다시 누르면 지워져요.',erase:'지우개: 누르거나 끌어서 바둑돌을 빼요.'})[S.tool]+'  ·  판 위 ⠿ 손잡이를 끌면 판이 움직여요.'; }
+function setMode(m){
+  if(A.started) BOARDS[S.mode]={s:snap(),hist,fut};
+  A.started=true;
+  S.mode=m; S.cover=false; drag=null; paint=null; preview=null;
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('cur',b.dataset.mode===m));
+  const B=BOARDS[m];
+  if(B){ const o=JSON.parse(B.s); S.sizes=o.sizes; S.pos=o.pos||null; S.pk=o.pk||null; S.cells=o.cells; hist=B.hist; fut=B.fut; curSnap=B.s; }
+  else if(m!=='free'){ board_([10,10],[]); hist=[]; fut=[]; curSnap=snap(); }
+  render(); panel(); syncBar();
+}
+function board_(sizes,cells){ S.sizes=sizes; S.pos=null; S.pk=null; S.cells=cells; resize(cap()); }
+function cn(n,c){ return `<span style="color:${COL[c].s}">${n}</span>`; }
+/* 덧셈: 색깔별 수를 차례대로 더해요 */
+function addTop(){
+  const order=[], cnt={}; S.cells.forEach(v=>{ if(v&&!v.x){ if(!(v.c in cnt)){ cnt[v.c]=0; order.push(v.c); } cnt[v.c]++; } });
+  const total=order.reduce((t,c)=>t+cnt[c],0);
+  let body;
+  if(S.cover) body=`<div class="big"><span class="num">?</span></div>`;
+  else if(!order.length) body=`<p class="note">처음 수만큼 바둑돌을 놓고, <b>바둑돌 색을 바꿔</b> 더하는 수만큼 놓아요. 숫자 키를 누르면 그 수만큼 이어서 놓여요.</p>`;
+  else if(order.length===1) body=`<div class="big"><span class="num">${total}</span><span class="unit">개</span></div><p class="note">이제 색을 바꿔 더하는 수를 놓아요.</p>`;
+  else {
+    let ex=order.map(c=>cn(cnt[c],c)).join(' + ')+` = <b>${total}</b>`;
+    if(order.length===2){ const a=cnt[order[0]], b=cnt[order[1]], f=10-a;
+      if(a<10&&a+b>10&&b>f) ex=`${cn(a,order[0])} + ${cn(b,order[1])}<br>= ${cn(a,order[0])} + ${cn(f,order[1])} + ${cn(b-f,order[1])}<br>= <span class="hl">10</span> + ${b-f}<br>= <b>${total}</b>`; }
+    body=`<div class="expr">${ex}</div>${order.length===2&&total>10?'<p class="note">"앞에서부터 정리하기"를 누르면 10이 먼저 채워져요.</p>':''}`;
+  }
+  return `<div class="sec"><h3>덧셈</h3><div class="chips">${S.cover?'':colorChips(counts().c)}</div>${body}</div>`;
+}
+/* 뺄셈: 놓은 수 − X 표시한 수 */
+function subTop(){
+  const all=S.cells.filter(Boolean).length, b=S.cells.filter(v=>v&&v.x).length, r=all-b;
+  let body;
+  if(S.cover) body=`<div class="big"><span class="num">?</span></div>`;
+  else if(!all) body=`<p class="note">처음 수만큼 바둑돌을 놓은 뒤, <b>X 표시</b> 도구로 뺄 만큼 바둑돌을 눌러요.</p>`;
+  else if(!b) body=`<div class="big"><span class="num">${all}</span><span class="unit">개</span></div><p class="note">이제 X 표시 도구로 뺄 바둑돌을 눌러요.</p>`;
+  else { let ex=`${all} − ${b} = <b>${r}</b>`; const one=all-10;
+    if(all>10&&one<10&&b>one&&b<=all){ ex=`${all} − ${b}<br>= ${all} − <span class="hl">${one}</span> − ${b-one}<br>= <span class="hl">10</span> − ${b-one}<br>= <b>${r}</b>`; }
+    body=`<div class="expr">${ex}</div>`; }
+  return `<div class="sec"><h3>뺄셈</h3>${body}
+    <div class="row"><button class="btn${S.tool==='cross'?' primary':''}" id="toX">✕ X 표시하기 (X)</button><button class="btn" id="clearX" ${b?'':'disabled'}>X 모두 지우기</button><button class="btn" id="dropX" ${b?'':'disabled'}>X한 바둑돌 빼내기</button></div></div>`;
+}
+
+/* ---------- 도구막대 ---------- */
+function setTool(t){ S.tool=t; preview=null; document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('cur',b.dataset.tool===t)); document.querySelectorAll('[data-pn]').forEach(b=>b.classList.toggle('on',+b.dataset.pn===S.placeN)); syncBar(); render(); if(A.started) panel(); }
+function syncBar(){
+  $('#undoBtn').disabled=!hist.length; $('#redoBtn').disabled=!fut.length;
+  $('#eraserBtn').classList.toggle('on',S.tool==='erase');
+  document.querySelectorAll('.rsw [data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===S.color));
+  $('#hint').textContent=TOOL_HINT(); $('#gridBtn').classList.toggle('on',S.grid); $('#coverBtn').classList.toggle('on',S.cover);
+  $('#fsBtn').textContent=document.fullscreenElement?'⛶ 작게':'⛶ 크게';
+  updateStatus();
+}
+function updateStatus(){ const {n}=counts(); $('#bstatus').textContent=`${MODE_NAMES[S.mode]} · ${S.tool==='place'?COL[activeColor()].name+' '+S.placeN+'개씩 놓기':{move:'옮기기',flip:'뒤집기',erase:'지우개',cross:'X 표시'}[S.tool]}${S.mode==='free'?' · '+(S.cover?'?':n)+'개':''}`; }
+function trash(){ if(!S.cells.some(Boolean)){ toast('치울 바둑돌이 없어요'); return; } S.cells=S.cells.map(()=>null); changed(); toast('모두 치웠어요 · Ctrl+Z로 되돌려요'); }
+function toggleCover(){ S.cover=!S.cover; render(); panel(); syncBar(); }
+function zoom(f){ S.zoom=Math.min(2.5,Math.max(0.4,S.zoom*f)); render(); }
+function stamp(){ const d=new Date(), p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`; }
+function download(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); }
+function save(){ download(new Blob([JSON.stringify({app:'ten-frame',version:3,sizes:S.sizes,pos:S.pos,pk:S.pk,cells:S.cells,color:S.color},null,1)],{type:'application/json'}),`십배열판_${stamp()}.json`); toast('저장했어요'); }
+function openFile(){ const f=$('#fileIn'); f.value=''; f.click(); }
+$('#fileIn').addEventListener('change',e=>{ const file=e.target.files&&e.target.files[0]; if(!file) return; const r=new FileReader();
+  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(d.app!=='ten-frame') throw 0; S.sizes=Array.isArray(d.sizes)?d.sizes:Array(d.frames||1).fill(d.size||10); S.pos=Array.isArray(d.pos)&&d.pos.length===S.sizes.length?d.pos:null; S.pk=S.pos?d.pk||null:null; S.cells=d.cells; S.color=d.color||'red'; resize(cap()); changed(); toast('불러왔어요 · '+file.name); }catch(err){ toast('십배열판으로 저장한 파일이 아니에요'); } };
+  r.readAsText(file); });
+function capture(){
+  const svg=$('#board'), bb=geom().vb, vb={x:bb.x,y:bb.y,width:bb.w,height:bb.h}, k=2, W=vb.width*k, H=vb.height*k;
+  const clone=svg.cloneNode(true); clone.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.width} ${vb.height}`); clone.removeAttribute('style'); clone.querySelectorAll('.grip,.fdel').forEach(n=>n.remove()); clone.setAttribute('xmlns','http://www.w3.org/2000/svg'); clone.setAttribute('width',W); clone.setAttribute('height',H);
+  const css=`.cellr{fill:#FFFDF8;stroke:#D8C29B;stroke-width:2}.frame{fill:#FFF6E2;stroke:#C99A55;stroke-width:3}.cnum{font:600 12px monospace;fill:#B9A888}.fcount{font:22px sans-serif;fill:#2A2F45}.cover{fill:#33407A}.covertxt{font:64px sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}.xmark{stroke:#2A2F45;stroke-width:5;stroke-linecap:round}`;
+  clone.insertAdjacentHTML('afterbegin',`<style>${css}</style><rect x="${vb.x}" y="${vb.y}" width="${vb.width}" height="${vb.height}" fill="#fff"/>`);
+  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'})), img=new Image();
+  img.onload=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; c.getContext('2d').drawImage(img,0,0,W,H); URL.revokeObjectURL(url); c.toBlob(b=>{ download(b,`십배열판_${stamp()}.png`); toast('그림 파일로 저장했어요'); }); };
+  img.src=url;
+}
+function toggleFS(){ if(!document.fullscreenElement){ const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); if(p&&p.catch) p.catch(()=>toast('이 브라우저에서는 크게 보기를 쓸 수 없어요')); } else document.exitFullscreen(); }
+document.addEventListener('fullscreenchange',()=>{ syncBar(); render(); });
+const help=$('#help');
+$('#helpBtn').addEventListener('click',()=>{ help.hidden=false; $('#helpClose').focus(); });
+$('#helpClose').addEventListener('click',()=>help.hidden=true);
+help.addEventListener('click',e=>{ if(e.target===help) help.hidden=true; });
+$('#undoBtn').addEventListener('click',undo); $('#redoBtn').addEventListener('click',redo);
+$('#eraserBtn').addEventListener('click',()=>setTool(S.tool==='erase'?'place':'erase'));
+$('#trashBtn').addEventListener('click',trash);
+$('#zoomInBtn').addEventListener('click',()=>zoom(1.2)); $('#zoomOutBtn').addEventListener('click',()=>zoom(1/1.2)); $('#fitBtn').addEventListener('click',()=>{ S.zoom=1; render(); });
+$('#gridBtn').addEventListener('click',()=>{ S.grid=!S.grid; $('#stage').classList.toggle('nogrid',!S.grid); syncBar(); });
+$('#coverBtn').addEventListener('click',toggleCover);
+$('#saveBtn').addEventListener('click',save); $('#openBtn').addEventListener('click',openFile); $('#capBtn').addEventListener('click',capture); $('#fsBtn').addEventListener('click',toggleFS);
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
+document.querySelectorAll('[data-pn]').forEach(b=>b.addEventListener('click',()=>setPlaceN(+b.dataset.pn)));
+document.querySelectorAll('.rsw [data-c]').forEach(b=>b.addEventListener('click',()=>setColor(b.dataset.c)));
+$('#arrangeBtn').addEventListener('click',arrange);
+function togglePanel(){ const m=$('.main'); m.classList.toggle('nopanel'); $('#panelBtn').classList.toggle('on',!m.classList.contains('nopanel')); render(); }
+$('#panelBtn').addEventListener('click',togglePanel);
+document.querySelectorAll('#addBar [data-addf]').forEach(b=>b.addEventListener('click',()=>addFrame(+b.dataset.addf)));
+function setPlaceN(n){ S.placeN=n; preview=null; setTool('place'); }
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$('#stage').addEventListener('wheel',e=>{ if(!e.ctrlKey) return; e.preventDefault(); zoom(Math.exp(-e.deltaY*0.0015)); },{passive:false});
+
+/* ---------- 단축키 ---------- */
+document.addEventListener('keydown',e=>{
+  const code=e.code, ctrl=e.ctrlKey||e.metaKey;
+  if(!help.hidden){ if(code==='Escape'){ e.preventDefault(); help.hidden=true; } return; }
+  if(e.target&&e.target.tagName==='INPUT') return;
+  if(ctrl){ if(code==='KeyZ'&&!e.shiftKey){ e.preventDefault(); undo(); } else if(code==='KeyY'||(code==='KeyZ'&&e.shiftKey)){ e.preventDefault(); redo(); } else if(code==='KeyS'){ e.preventDefault(); save(); } else if(code==='KeyO'){ e.preventDefault(); openFile(); } return; }
+  if(e.altKey) return;
+  const dig=/^(Digit|Numpad)(\d)$/.exec(code);
+  if(dig){ e.preventDefault(); const d=dig[2];
+    if(e.shiftKey){ if(+d>=1&&+d<=3) setMode(['free','add','sub'][+d-1]); return; }
+    fillN(d==='0'?10:+d,S.mode!=='free'); return; }
+  if(e.key==='?'){ e.preventDefault(); help.hidden=false; return; }
+  const map={KeyQ:()=>{ if(S.tool==='place') setPlaceN({1:5,5:10,10:1}[S.placeN]); else setTool('place'); },KeyW:()=>setTool('move'),KeyF:()=>setTool('flip'),KeyE:()=>setTool(S.tool==='erase'?'place':'erase'),
+    KeyR:()=>setColor('red'),KeyB:()=>setColor('blue'),KeyY:()=>setColor('yellow'),KeyG:()=>setColor('green'),KeyH:toggleCover,KeyP:capture,KeyM:toggleFS,
+    Equal:()=>zoom(1.2),NumpadAdd:()=>zoom(1.2),Minus:()=>zoom(1/1.2),NumpadSubtract:()=>zoom(1/1.2),
+    Delete:trash,
+    KeyX:()=>setTool(S.tool==='cross'?'place':'cross'),KeyV:togglePanel};
+  if(e.target&&e.target.tagName==='BUTTON'&&(code==='Enter'||code==='Space')) return;
+  const fn=map[code]; if(fn){ e.preventDefault(); fn(); }
+});
+
+/* ---------- 시작 ---------- */
+for(let i=0;i<7;i++) S.cells[i]={c:'red'};
+setTool('place'); setMode('free'); commit(); render(); panel();
+})();
+</script>
+</body>
+</html>

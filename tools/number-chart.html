@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="tm-keep-esc" content="1">
+<title>수배열표 · TyranoMath 수학 도구존</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 위 도구막대 / [왼쪽 도구 | 수배열표 | 오른쪽 조작판] / 아래 단축키 — 십배열판·3D 기하도구와 같은 교구 스타일 */
+:root{
+  --bg:#FFF8EE; --bar:#FFF3E0; --panel:#FFFFFF; --soft:#FCF6EC; --ink:#2A2F45; --muted:#7D7563; --line:#EBDFC8; --grp:#F0E2C6;
+  --accent:#3BAA5C; --accent-soft:#E3F4E6; --pen:#E0533D; --blue:#2F6FD6;
+  --stage:#FFFFFF; --paper:#F3ECE0;
+  --f-display:"Jua","IBM Plex Sans KR",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;margin:0}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bar);border-bottom:1px solid var(--line);padding-block:8px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+.brand{font-family:var(--f-display);font-size:21px;display:flex;align-items:center;gap:8px;margin-right:6px;white-space:nowrap}
+.brand svg{width:26px;height:26px}
+.grp{display:flex;align-items:center;gap:2px;background:var(--panel);border:2px solid var(--grp);border-radius:12px;padding:3px}
+.ib{width:34px;height:32px;border:0;background:transparent;border-radius:8px;cursor:pointer;display:grid;place-items:center;color:var(--muted);font-weight:700;font-size:15px}
+.ib svg{width:19px;height:19px}
+.ib:hover:not(:disabled){background:var(--soft);color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.ib.on{background:var(--accent);color:#fff}
+.ib.txt{width:auto;padding:0 10px;font-size:13px;color:var(--ink)}
+.mk{border:2px solid;border-radius:12px;padding:5px 13px;cursor:pointer;font-family:var(--f-display);font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.mk.new{background:#2F6FD6;border-color:#2F6FD6;color:#fff}
+.mk.hund{background:#FFE1C7;border-color:#F4A46A}
+.mk:hover{filter:brightness(.96)}
+.spacer{flex:1}
+.pill{border:2px solid var(--grp);background:var(--panel);border-radius:12px;padding:5px 13px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pill:hover{border-color:#F4A46A}
+.pill .q{color:var(--pen);font-weight:800}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) 320px;gap:12px;padding-block:12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.main.nopanel{grid-template-columns:auto minmax(0,1fr)}
+.main.nopanel .panel{display:none}
+.rail{background:var(--panel);border:2px solid var(--grp);border-radius:18px;padding:8px 7px;display:flex;flex-direction:column;gap:7px;align-items:center;overflow:auto}
+.rail .cap{font-size:12px;font-weight:700;color:var(--muted)}
+.rail hr{width:80%;border:0;border-top:2px dashed var(--grp);margin:4px 0}
+.tool{width:64px;height:58px;border-radius:13px;border:2px solid;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:var(--f-display);font-size:13px;color:var(--ink);padding:0;flex:none}
+.tool svg{width:26px;height:26px}
+.tool:hover{transform:translateY(-1px)}
+.tool.cur{box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--ink)}
+.t-fill{background:#FFE1C7;border-color:#F4A46A} .t-circle{background:#D3E5FB;border-color:#7AA9E6} .t-hide{background:#E6DAF8;border-color:#A98BE0} .t-erase{background:#FDE0DA;border-color:#EE8C7A}
+.rsw{display:grid;grid-template-columns:repeat(2,26px);gap:6px;width:64px;justify-content:center;padding:2px 0}
+.rsw button{width:26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.12);cursor:pointer;padding:0;font:600 11px var(--f-mono);color:rgba(0,0,0,.45)}
+.rsw button.on{outline:3px solid var(--ink);outline-offset:2px}
+.stage{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--grp);background-color:var(--stage);
+  background-image:linear-gradient(var(--paper) 1px,transparent 1px),linear-gradient(90deg,var(--paper) 1px,transparent 1px);background-size:24px 24px;min-height:300px}
+.stage.nogrid{background-image:none}
+.board-hint{position:absolute;top:0;left:0;right:0;margin:0;padding:8px 12px;font-size:12.5px;color:var(--muted);pointer-events:none;background:linear-gradient(var(--stage) 70%,transparent);z-index:2}
+#board{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+#board .cell{fill:#fff;stroke:#9AA3B8;stroke-width:1.5}
+#board .num{font-family:var(--f-mono);font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#board .num.big{font-family:var(--f-body);font-weight:700}
+#board .ring{fill:none;stroke-width:3.5;pointer-events:none}
+#board .hid{fill:#EDE6F7;stroke:#A98BE0;stroke-width:1.5;stroke-dasharray:5 4;pointer-events:none}
+#board .hidq{font:400 26px var(--f-display);fill:#A98BE0;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#board .outer{fill:none;stroke:#2A2F45;stroke-width:3;pointer-events:none}
+#board .hot{fill:none;stroke:var(--accent);stroke-width:3;pointer-events:none}
+.panel{background:var(--panel);border:2px solid var(--grp);border-radius:16px;overflow-y:auto;min-height:0}
+.sec{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.sec:last-child{border-bottom:0}
+.sec h3{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 12px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.note{font-size:13px;color:var(--muted);margin:0}
+.info{font-size:15px;font-weight:600;margin:0;line-height:1.6}
+.info b{font-family:var(--f-mono)}
+.num-in{width:64px;border:2px solid var(--line);border-radius:9px;padding:5px 8px;font:600 16px var(--f-mono);text-align:center;background:#fff}
+.num-in:focus{border-color:var(--blue);outline:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 6px;font-weight:600}
+.chip i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.chip i.o{border-radius:50%;background:transparent!important;border-width:3px}
+.checks{display:flex;flex-direction:column;gap:6px}
+.checks label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.checks input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.bottombar{display:flex;align-items:center;gap:14px;background:var(--bar);border-top:1px solid var(--line);padding-block:7px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));font-size:12.5px;color:var(--muted)}
+.keys{display:flex;gap:12px;overflow-x:auto;flex:1;min-width:0;white-space:nowrap}
+.keys span{display:inline-flex;align-items:center;gap:5px}
+kbd{font:600 11.5px var(--f-mono);background:var(--panel);border:1px solid var(--grp);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--ink)}
+.bstatus{font-weight:700;color:var(--ink);white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(42,47,69,.35);display:grid;place-items:center;padding:16px;z-index:50}
+.box{background:var(--panel);border:2px solid var(--grp);border-radius:18px;max-width:760px;width:100%;max-height:min(92vh,820px);overflow:auto;padding:20px 22px}
+.box h2{font-family:var(--f-display);font-weight:400;font-size:24px;margin:0 0 4px}
+.box h4{margin:14px 0 6px;font-size:15px}
+.box ul{margin:0;padding-left:18px;display:grid;gap:3px}
+/* 수배열표 만들기 창 */
+.mkbox{max-width:980px;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.mksub{font-family:var(--f-body);font-size:13px;opacity:.85;margin-left:12px}
+.mkgrid{display:grid;grid-template-columns:minmax(0,1fr) 290px;min-height:0;overflow:auto}
+.mkside{border-left:1px solid var(--line);background:var(--soft);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.pvhead{font-size:12px;font-weight:700;color:var(--muted)}
+#mkPv{width:100%;max-height:250px;aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:10px}
+#mkPv .pc{fill:#fff;stroke:#B9C0D0;stroke-width:1}
+#mkPv .pc.st{fill:#C6EBC9} #mkPv .pc.en{fill:#FFD2D0}
+#mkPv text{font-family:var(--f-mono);font-weight:600;fill:#2A2F45;text-anchor:middle;dominant-baseline:central}
+#mkPv .po{fill:none;stroke:#2A2F45;stroke-width:2}
+.pvsum{margin:0;font-weight:700;font-size:15px;line-height:1.5}
+.pvsum b{font-family:var(--f-mono);color:var(--blue)}
+.keep{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;cursor:pointer;margin-top:auto}
+.keep input{accent-color:var(--blue);width:16px;height:16px;margin:0}
+.qchips{display:flex;flex-wrap:wrap;gap:6px}
+.qchips button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font-weight:700;font-size:13.5px;white-space:nowrap}
+.qchips button:hover{border-color:#7AA9E6}
+.qchips button.on{background:#2F6FD6;border-color:#2F6FD6;color:#fff}
+.qchips.small button{padding:3px 9px;font:600 12.5px var(--f-mono)}
+.sizeside{display:flex;flex-direction:column;gap:8px;flex:1;min-width:190px;max-width:250px}
+.sizebig{font-family:var(--f-display);font-size:22px;color:var(--blue)}
+.stpl{display:flex;align-items:center;gap:8px;font-weight:600}
+.stpl>span{min-width:2em}
+.stp{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.stp button{width:32px;height:34px;border:0;background:var(--soft);cursor:pointer;font-size:18px;font-weight:700}
+.stp button:hover{background:#EAF2FD}
+.stp .num-in{border:0;border-radius:0;width:56px}
+.stp .num-in.wide{width:76px}
+.numset{display:flex;flex-direction:column;gap:10px}
+.minilab{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.dirname{margin-left:6px;font-weight:700;color:var(--blue);font-size:13px}
+.dirs.side{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.dirs.side .dir{padding:3px 1px;gap:3px}
+.dirs.side .dir svg{max-width:40px}
+.mkkeys{align-self:center;font-size:12px;color:var(--muted)}
+.stp .num-in{-moz-appearance:textfield;appearance:textfield}
+.stp .num-in::-webkit-inner-spin-button,.stp .num-in::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.mkhead{background:linear-gradient(#3F86E0,#2F6FD6);color:#fff;font-family:var(--f-display);font-size:20px;padding:10px 18px;display:flex;align-items:baseline;flex-wrap:wrap}
+.mkbody{padding:6px 18px 4px;overflow:auto}
+.mrow{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.mrow:last-child{border-bottom:0}
+.mrow>label,.mrow>.lab{font-weight:700;color:var(--muted);padding-top:6px}
+.sizer{display:flex;gap:16px;align-items:flex-start}
+#picker{display:grid;grid-template-columns:repeat(20,12px);grid-auto-rows:12px;flex:none;gap:2px;touch-action:none;cursor:pointer}
+#picker i{border:1px solid #B9C0D0;background:#fff;border-radius:2px}
+#picker i.on{background:#7EB0DC;border-color:#3C7DB8}
+#picker i.hv{background:#CFE3F6}
+.unit{display:flex;align-items:center;gap:6px;font-weight:600}
+.frm{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.frm .unit{gap:6px}
+.formula{color:var(--blue);font-weight:600;margin:6px 0 0;font-size:14px}
+.preview{font:600 13px var(--f-mono);color:var(--muted);margin:4px 0 0;word-break:break-all}
+.dirs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.dir{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;border:2px solid transparent;border-radius:10px;padding:4px 2px}
+.dir:hover{background:var(--soft)}
+.dir.on{border-color:var(--blue);background:#EAF2FD}
+.dir svg{width:100%;max-width:46px;height:auto}
+.dir input{accent-color:var(--blue);width:16px;height:16px;margin:0}
+.mkfoot{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;padding:14px 18px 18px;border-top:1px solid var(--line)}
+.bigbtn{min-width:140px;border-radius:999px;padding:10px 20px;font-family:var(--f-display);font-size:19px;cursor:pointer;border:2px solid}
+.bigbtn.go{background:linear-gradient(#58A2EC,#2F6FD6);color:#fff;border-color:#2F6FD6}
+.bigbtn.no{background:#F4F4F4;color:#555;border-color:#CFCFCF}
+.helpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 22px}
+.ktable{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;font-size:13.5px}
+.close{float:right}
+.toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;font-weight:600;font-size:13.5px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:calc(100% - 32px)}
+@media (max-width:900px){
+  html,body{height:auto} .app{height:auto;min-height:100%}
+  .main{grid-template-columns:minmax(0,1fr)} .main.nopanel{grid-template-columns:minmax(0,1fr)}
+  .rail{flex-direction:row;overflow-x:auto;justify-content:flex-start;padding:8px}
+  .rail hr{width:auto;height:40px;border-top:0;border-left:2px dashed var(--grp);margin:0 4px}
+  .stage{min-height:420px} .panel{overflow:visible} .spacer{display:none}
+  #picker{grid-template-columns:repeat(20,11px);grid-auto-rows:11px}
+  .mkgrid{grid-template-columns:minmax(0,1fr)} .mkside{border-left:0;border-top:1px solid var(--line)} #mkPv{max-width:300px} .mkkeys{display:none}
+  .dirs{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){ .tool:hover{transform:none} }
+a.pill{text-decoration:none;display:inline-flex;align-items:center}
+a.pill[hidden]{display:none!important}
+.tmcopy{flex:none;white-space:nowrap;font-size:12px;color:var(--muted)}
+@media (max-width:700px){.tmcopy{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="3" fill="#fff" stroke="#2A2F45" stroke-width="1.8"/><path d="M3 11.7h26M3 20.3h26M11.7 3v26M20.3 3v26" stroke="#2A2F45" stroke-width="1.2"/><rect x="11.7" y="3" width="8.6" height="8.7" fill="#FFD27A"/><circle cx="24.6" cy="16" r="3.4" fill="none" stroke="#E5484D" stroke-width="1.8"/></svg>
+      수배열표
+    </div>
+    <button class="mk new" id="newBtn" title="수배열표 만들기 (N)">＋ 수배열표 만들기</button>
+    <button class="mk hund" id="hundBtn" title="1부터 100까지 바로 만들기">1~100 바로 만들기</button>
+    <div class="grp" role="group" aria-label="편집">
+      <button class="ib" id="undoBtn" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h9a5 5 0 0 1 0 10H8"/></svg></button>
+      <button class="ib" id="redoBtn" title="다시하기 (Ctrl+Y)" aria-label="다시하기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 4 4 4-4 4"/><path d="M17 8H8a5 5 0 0 0 0 10h4"/></svg></button>
+      <button class="ib" id="eraserBtn" title="지우개 (E)" aria-label="지우개"><svg viewBox="0 0 20 20" stroke="#B5552B" stroke-width="1.5" stroke-linejoin="round"><path d="M11.5 2.8 17.2 8.5 10 15.7H5.6L2.8 12.9Z" fill="#F7A04B"/><path d="M6.8 7.5 12.5 13.2" fill="none"/><path d="M10 15.7h7" fill="none" stroke-linecap="round"/></svg></button>
+      <button class="ib" id="trashBtn" title="버리기 (Delete) · 색·동그라미·가리기 모두 지우기" aria-label="버리기"><svg viewBox="0 0 20 20" fill="#C9D3E6" stroke="#6E7B96" stroke-width="1.5" stroke-linejoin="round"><path d="M4.5 6h11l-1 11h-9Z"/><path d="M3 6h14M8 3.5h4V6" fill="none" stroke-linecap="round"/><path d="M8.3 9v5.5M11.7 9v5.5" fill="none" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="grp" role="group" aria-label="보기">
+      <button class="ib" id="zoomOutBtn" title="축소 (−)" aria-label="축소">−</button>
+      <button class="ib" id="zoomInBtn" title="확대 (+)" aria-label="확대">+</button>
+      <button class="ib" id="fitBtn" title="화면에 맞추기 (0)" aria-label="화면에 맞추기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></button>
+      <button class="ib on" id="gridBtn" title="모눈 (G)" aria-label="모눈"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14" rx="1"/><path d="M7.7 3v14M12.3 3v14M3 7.7h14M3 12.3h14"/></svg></button>
+      <button class="ib on" id="panelBtn" title="오른쪽 창 (V)" aria-label="오른쪽 창"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M12 3.5v13"/></svg></button>
+    </div>
+    <div class="grp" role="group" aria-label="파일">
+      <button class="ib" id="saveBtn" title="저장하기 (Ctrl+S)" aria-label="저장하기"><svg viewBox="0 0 20 20" stroke-linejoin="round"><path d="M3 3h11l3 3v11H3Z" fill="#33407A" stroke="#33407A" stroke-width="1.4"/><path d="M6 3h7v4H6Z" fill="#C9D3E6"/><path d="M5.5 11h9v6h-9Z" fill="#fff"/></svg></button>
+      <button class="ib" id="openBtn" title="불러오기 (Ctrl+O)" aria-label="불러오기"><svg viewBox="0 0 20 20" stroke-linejoin="round"><path d="M2.5 5h5l1.5 1.5h8.5V16h-15Z" fill="#E9A92C"/><path d="M2.5 8h15l-1 8h-14Z" fill="#F7C948"/></svg></button>
+      <button class="ib" id="capBtn" title="캡처하기 (P)" aria-label="캡처하기"><svg viewBox="0 0 20 20" stroke-linejoin="round"><path d="M2.5 6.5h4L8 4.5h4l1.5 2h4V16h-15Z" fill="#5B6478"/><circle cx="10" cy="11" r="3" fill="#D6DCE8"/></svg></button>
+    </div>
+    <div class="spacer"></div>
+    <a class="pill" id="btnZone" href="../toolzone.html" hidden>← 도구존</a>
+    <button class="pill" id="helpBtn" title="사용법 (?)"><span class="q">?</span>사용법</button>
+    <button class="pill" id="fsBtn" title="크게 보기 (M)">⛶ 크게</button>
+    <input type="file" id="fileIn" accept=".json,application/json" hidden>
+  </header>
+  <script>try { if (window.top === window) document.getElementById('btnZone').hidden = false; } catch (e) {}</script>
+
+  <main class="main">
+    <nav class="rail" aria-label="도구">
+      <span class="cap">도구</span>
+      <button class="tool t-fill" data-tool="fill" title="색칠하기 (Q)"><svg viewBox="0 0 28 28" stroke="#2A2F45" stroke-width="1.4" stroke-linejoin="round"><rect x="3" y="3" width="10" height="10" fill="#FFD27A"/><rect x="15" y="3" width="10" height="10" fill="#fff"/><rect x="3" y="15" width="10" height="10" fill="#fff"/><rect x="15" y="15" width="10" height="10" fill="#FFD27A"/></svg>색칠</button>
+      <button class="tool t-circle" data-tool="circle" title="동그라미 (C)"><svg viewBox="0 0 28 28"><text x="14" y="18.5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="11" fill="#2A2F45">25</text><circle cx="14" cy="14" r="10" fill="none" stroke="#E5484D" stroke-width="2.6"/></svg>동그라미</button>
+      <div class="rsw" role="group" aria-label="색" id="rsw"></div>
+      <button class="tool t-hide" data-tool="hide" title="가리기 (H)"><svg viewBox="0 0 28 28"><rect x="4" y="4" width="20" height="20" rx="3" fill="#EDE6F7" stroke="#A98BE0" stroke-width="1.6" stroke-dasharray="4 3"/><text x="14" y="19.5" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#8A6BD0">?</text></svg>가리기</button>
+      <button class="tool t-erase" data-tool="erase" title="지우개 (E)"><svg viewBox="0 0 28 28" stroke="#B5552B" stroke-width="1.5" stroke-linejoin="round"><path d="M16 4 24 12 14 22H8L4 18Z" fill="#F7A04B"/><path d="M9.5 10.5 17.5 18.5" fill="none"/></svg>지우개</button>
+    </nav>
+
+    <section class="stage" id="stage">
+      <p class="board-hint" id="hint"></p>
+      <svg id="board" aria-label="수배열표"></svg>
+    </section>
+
+    <aside class="panel" id="panel"></aside>
+  </main>
+
+  <footer class="bottombar">
+    <div class="keys" aria-label="단축키">
+      <span><kbd>N</kbd> 수배열표 만들기</span>
+      <span><kbd>Q</kbd> 색칠</span><span><kbd>C</kbd> 동그라미</span><span><kbd>H</kbd> 가리기</span><span><kbd>E</kbd> 지우개</span>
+      <span><kbd>1</kbd>~<kbd>6</kbd> 색</span>
+      <span><kbd>Ctrl</kbd>+<kbd>Z</kbd> 되돌리기</span><span><kbd>Del</kbd> 버리기</span>
+      <span><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd> 확대·축소·맞추기</span><span><kbd>V</kbd> 오른쪽 창</span>
+      <span><kbd>Ctrl</kbd>+<kbd>S</kbd> 저장</span><span><kbd>P</kbd> 캡처</span><span><kbd>?</kbd> 사용법</span>
+    </div>
+    <div class="bstatus" id="bstatus"></div>
+    <span class="tmcopy">© 2026 TyranoMath 백태진 All rights reserved.</span>
+  </footer>
+</div>
+
+<!-- 수배열표 만들기 창 -->
+<div class="modal" id="mk" hidden role="dialog" aria-modal="true" aria-labelledby="mkTitle">
+  <div class="box mkbox">
+    <div class="mkhead"><span id="mkTitle">수배열표 만들기</span><span class="mksub">빠른 선택을 누르거나, 아래에서 하나씩 정해요</span></div>
+    <div class="mkgrid">
+      <div class="mkbody">
+        <div class="mrow">
+          <span class="lab">빠른<br>선택</span>
+          <div class="qchips" id="presets"></div>
+        </div>
+        <div class="mrow">
+          <span class="lab">크기</span>
+          <div class="sizer">
+            <div id="picker" aria-label="크기 고르기: 끌거나 눌러서 줄과 칸을 정해요"></div>
+            <div class="sizeside">
+              <div class="sizebig" id="sizeBig">10줄 × 10칸</div>
+              <div class="stpl"><span>줄</span><div class="stp"><button data-s="mkRows" data-d="-1" aria-label="줄 줄이기">−</button><input class="num-in" id="mkRows" type="number" min="1" max="20" inputmode="numeric"><button data-s="mkRows" data-d="1" aria-label="줄 늘리기">+</button></div></div>
+              <div class="stpl"><span>칸</span><div class="stp"><button data-s="mkCols" data-d="-1" aria-label="칸 줄이기">−</button><input class="num-in" id="mkCols" type="number" min="1" max="20" inputmode="numeric"><button data-s="mkCols" data-d="1" aria-label="칸 늘리기">+</button></div></div>
+              <div class="qchips small" id="sizes"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mrow">
+          <span class="lab">수</span>
+          <div class="numset">
+            <div class="stpl"><span>첫 칸</span><div class="stp"><button data-s="mkFirst" data-d="-1" aria-label="첫 칸 줄이기">−</button><input class="num-in wide" id="mkFirst" type="number" inputmode="numeric"><button data-s="mkFirst" data-d="1" aria-label="첫 칸 늘리기">+</button></div></div>
+            <div><span class="minilab">규칙</span><div class="qchips" id="rules"></div></div>
+            <div class="frm">
+              <div class="stpl"><span>곱하는 수</span><div class="stp"><button data-s="mkMul" data-d="-1">−</button><input class="num-in" id="mkMul" type="number" inputmode="numeric"><button data-s="mkMul" data-d="1">+</button></div></div>
+              <div class="stpl"><span>더하는 수</span><div class="stp"><button data-s="mkAdd" data-d="-1">−</button><input class="num-in" id="mkAdd" type="number" inputmode="numeric"><button data-s="mkAdd" data-d="1">+</button></div></div>
+            </div>
+            <p class="formula">다음 칸의 수 = 이전 칸의 수 × 곱하는 수 + 더하는 수</p>
+          </div>
+        </div>
+      </div>
+      <div class="mkside">
+        <div class="pvhead">미리 보기</div>
+        <svg id="mkPv" aria-label="미리 보기"></svg>
+        <p class="pvsum" id="mkSum"></p>
+        <p class="preview" id="mkPrev"></p>
+        <div class="pvhead">방향 <span class="dirname" id="dirName"></span></div>
+        <div class="dirs side" id="dirs"></div>
+        <label class="keep" id="keepWrap"><input type="checkbox" id="mkKeep" checked> 칠한 표시 그대로 두기</label>
+      </div>
+    </div>
+    <div class="mkfoot"><button class="bigbtn go" id="mkGo">만들기</button><button class="bigbtn no" id="mkNo">취소</button><span class="mkkeys"><kbd>Enter</kbd> 만들기 · <kbd>Esc</kbd> 취소 · 빠른 선택을 두 번 누르면 바로 만들어요</span></div>
+  </div>
+</div>
+
+<div class="modal" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="box">
+    <button class="pill close" id="helpClose">닫기 <kbd>Esc</kbd></button>
+    <h2 id="helpTitle">수배열표 사용법</h2>
+    <p class="note">위의 <b>＋ 수배열표 만들기</b>로 표를 만들고, 왼쪽 도구로 칸을 칠하거나 수에 동그라미를 쳐요.</p>
+    <div class="helpgrid">
+      <div>
+        <h4>표 만들기</h4>
+        <ul>
+          <li><b>크기</b>: 작은 칸들을 누르거나 끌어서 줄과 칸을 정해요 (최대 20줄 × 20칸). 숫자를 직접 써도 돼요.</li>
+          <li><b>수</b>: 첫 칸의 수와 규칙을 정해요. 다음 칸 = 이전 칸 × 곱하는 수 + 더하는 수.</li>
+          <li><b>방향</b>: 수를 채워 나가는 방향 8가지 중에서 골라요.</li>
+          <li><b>빠른 선택</b>: 1~100, 0~99, 2씩·5씩·10씩 뛰어 세기, 거꾸로 등을 한 번에 골라요. 두 번 누르면 바로 만들어요.</li><li>크기·규칙은 버튼(10×10, +2, ×2 …)이나 −/＋로 쉽게 바꾸고, 오른쪽 <b>미리 보기</b>로 확인해요.</li><li><b>1~100 바로 만들기</b>: 10줄 × 10칸, 1부터 1씩 커지는 표를 바로 만들어요.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>도구</h4>
+        <ul>
+          <li><b>색칠</b>: 칸을 누르거나 끌어서 색을 칠해요. 같은 색으로 다시 누르면 지워져요.</li>
+          <li><b>동그라미</b>: 수에 동그라미를 쳐요. 같은 색으로 다시 누르면 지워져요.</li>
+          <li><b>가리기</b>: 칸의 수를 가려요 (빈칸 맞히기). 다시 누르면 보여요.</li>
+          <li><b>지우개</b>: 색·동그라미·가리기를 한꺼번에 지워요.</li>
+          <li><b>규칙으로 칠하기</b> (오른쪽): 몇씩 뛰어 센 수, 일의 자리가 같은 수를 한 번에 칠하거나 동그라미 쳐요.</li>
+        </ul>
+      </div>
+    </div>
+    <h4>단축키</h4>
+    <div class="ktable">
+      <span><kbd>N</kbd></span><span>수배열표 만들기 창 열기 (창에서 <kbd>Enter</kbd> 만들기, <kbd>Esc</kbd> 취소)</span>
+      <span><kbd>Q</kbd> <kbd>C</kbd> <kbd>H</kbd> <kbd>E</kbd></span><span>색칠 · 동그라미 · 가리기 · 지우개</span>
+      <span><kbd>1</kbd>~<kbd>6</kbd></span><span>색 고르기</span>
+      <span><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></span><span>되돌리기 / 다시하기</span>
+      <span><kbd>Delete</kbd></span><span>색·동그라미·가리기 모두 지우기</span>
+      <span><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></span><span>확대 · 축소 · 화면에 맞추기 (Ctrl+휠도 돼요)</span>
+      <span><kbd>V</kbd> / <kbd>G</kbd> / <kbd>M</kbd></span><span>오른쪽 창 / 모눈 / 크게 보기</span>
+      <span><kbd>Ctrl</kbd>+<kbd>S</kbd> / <kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>P</kbd></span><span>저장 / 불러오기 / 그림으로 캡처</span>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+/* 색: 칠하기는 연한 색, 동그라미는 진한 색 */
+const PAL=[
+  {name:'노랑',fill:'#FFE08A',ring:'#E0A100'},
+  {name:'빨강',fill:'#FFC2C0',ring:'#E5484D'},
+  {name:'파랑',fill:'#BFD9FF',ring:'#2F6FD6'},
+  {name:'초록',fill:'#C6EBC9',ring:'#2F9A52'},
+  {name:'보라',fill:'#E0D1F7',ring:'#8A5CD6'},
+  {name:'주황',fill:'#FFD2B0',ring:'#EA7A1F'}];
+const CS=60; // 칸 크기
+const S={rows:10,cols:10,first:1,mul:1,add:1,dir:1,fill:{},ring:{},hide:{},tool:'fill',color:0,zoom:1,grid:true};
+let hist=[], fut=[], curSnap=null, paint=null, hover=null, toastT=0;
+function toast(m){ const t=$('#toast'); t.textContent=m; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2200); }
+
+/* ---------- 수 만들기 ---------- */
+function posOf(k,R,C,d){
+  switch(d){
+    case 1: return [Math.floor(k/C), k%C];
+    case 2: return [k%R, Math.floor(k/R)];
+    case 3: return [R-1-Math.floor(k/C), k%C];
+    case 4: return [R-1-k%R, Math.floor(k/R)];
+    case 5: return [Math.floor(k/C), C-1-k%C];
+    case 6: return [k%R, C-1-Math.floor(k/R)];
+    case 7: return [R-1-Math.floor(k/C), C-1-k%C];
+    case 8: return [R-1-k%R, C-1-Math.floor(k/R)];
+  }
+}
+function seq(n,first,mul,add){ const a=[]; let v=first; for(let k=0;k<n;k++){ a.push(v); v=v*mul+add; } return a; }
+function values(){ const R=S.rows, C=S.cols, n=R*C, sq=seq(n,S.first,S.mul,S.add), grid=[]; for(let r=0;r<R;r++) grid.push(Array(C)); for(let k=0;k<n;k++){ const [r,c]=posOf(k,R,C,S.dir); grid[r][c]=sq[k]; } return grid; }
+function fmt(v){ if(!isFinite(v)||Math.abs(v)>=1e12) return '…'; return Number.isInteger(v)?String(v):String(+v.toFixed(3)); }
+
+/* ---------- 그리기 ---------- */
+function render(){
+  const R=S.rows, C=S.cols, svg=$('#board'), st=$('#stage');
+  const W=st.clientWidth, H=st.clientHeight, top=40, pad=24;
+  const tw=C*CS, th=R*CS;
+  const fit=Math.max(0.2,Math.min(2.2,(W-2*pad)/tw,(H-top-pad)/th));
+  const k=fit*S.zoom, vw=W/k, vh=H/k, ox=(tw-vw)/2, oy=(th-vh)/2-(top-pad)/2/k;
+  svg.setAttribute('viewBox',`${ox} ${oy} ${vw} ${vh}`);
+  const g=values(); let maxLen=1; g.forEach(row=>row.forEach(v=>{ maxLen=Math.max(maxLen,fmt(v).length); }));
+  const fs=Math.min(24,CS*0.86/(maxLen*0.62));
+  let s='';
+  for(let r=0;r<R;r++) for(let c=0;c<C;c++){
+    const key=r+','+c, x=c*CS, y=r*CS, f=S.fill[key];
+    s+=`<rect class="cell" data-k="${key}" x="${x}" y="${y}" width="${CS}" height="${CS}" ${f!=null?`style="fill:${PAL[f].fill}"`:''}/>`;
+    if(S.hide[key]) s+=`<rect class="hid" x="${x+5}" y="${y+5}" width="${CS-10}" height="${CS-10}" rx="6"/><text class="hidq" x="${x+CS/2}" y="${y+CS/2+1}">?</text>`;
+    else s+=`<text class="num" x="${x+CS/2}" y="${y+CS/2+1}" style="font-size:${fs.toFixed(1)}px">${fmt(g[r][c])}</text>`;
+    if(S.ring[key]!=null&&!S.hide[key]) s+=`<circle class="ring" cx="${x+CS/2}" cy="${y+CS/2}" r="${CS*0.4}" stroke="${PAL[S.ring[key]].ring}"/>`;
+  }
+  s+=`<rect class="outer" x="0" y="0" width="${tw}" height="${th}"/>`;
+  if(hover&&!paint){ const [r,c]=hover.split(',').map(Number); if(r<R&&c<C) s+=`<rect class="hot" x="${c*CS+1.5}" y="${r*CS+1.5}" width="${CS-3}" height="${CS-3}"/>`; }
+  svg.innerHTML=s;
+  status();
+}
+new ResizeObserver(()=>render()).observe($('#stage'));
+
+/* ---------- 되돌리기 ---------- */
+function snap(){ return JSON.stringify({rows:S.rows,cols:S.cols,first:S.first,mul:S.mul,add:S.add,dir:S.dir,fill:S.fill,ring:S.ring,hide:S.hide}); }
+function applySnap(t){ Object.assign(S,JSON.parse(t)); render(); panel(); }
+function commit(){ const t=snap(); if(curSnap===null){ curSnap=t; return; } if(t===curSnap) return; hist.push(curSnap); if(hist.length>150) hist.shift(); curSnap=t; fut=[]; syncBar(); }
+function undo(){ if(!hist.length) return; fut.push(curSnap); curSnap=hist.pop(); applySnap(curSnap); syncBar(); }
+function redo(){ if(!fut.length) return; hist.push(curSnap); curSnap=fut.pop(); applySnap(curSnap); syncBar(); }
+function changed(){ render(); panel(); commit(); }
+
+/* ---------- 칸 다루기 ---------- */
+const board=$('#board');
+function keyAt(e){ const el=document.elementFromPoint(e.clientX,e.clientY); const r=el&&el.closest&&el.closest('[data-k]'); return r?r.dataset.k:null; }
+function apply(key){
+  if(!key||!paint||paint.done.has(key)) return; paint.done.add(key);
+  const op=paint.op;
+  if(op==='fill') S.fill[key]=S.color; else if(op==='unfill') delete S.fill[key];
+  else if(op==='ring') S.ring[key]=S.color; else if(op==='unring') delete S.ring[key];
+  else if(op==='hide') S.hide[key]=1; else if(op==='unhide') delete S.hide[key];
+  else if(op==='erase'){ delete S.fill[key]; delete S.ring[key]; delete S.hide[key]; }
+  render();
+}
+board.addEventListener('pointerdown',e=>{
+  const key=keyAt(e); if(!key) return;
+  try{ board.setPointerCapture(e.pointerId); }catch(err){}
+  let op;
+  if(S.tool==='fill') op=S.fill[key]===S.color?'unfill':'fill';
+  else if(S.tool==='circle') op=S.ring[key]===S.color?'unring':'ring';
+  else if(S.tool==='hide') op=S.hide[key]?'unhide':'hide';
+  else op='erase';
+  paint={op,done:new Set()}; apply(key);
+});
+board.addEventListener('pointermove',e=>{ const key=keyAt(e); if(paint){ apply(key); return; } if(key!==hover){ hover=key; render(); } });
+board.addEventListener('pointerleave',()=>{ if(hover&&!paint){ hover=null; render(); } });
+function endPaint(){ if(paint){ paint=null; changed(); } }
+board.addEventListener('pointerup',endPaint);
+board.addEventListener('pointercancel',endPaint);
+
+/* ---------- 오른쪽 패널 ---------- */
+const DIRNAME={1:'왼쪽 위에서 오른쪽으로',2:'왼쪽 위에서 아래로',3:'왼쪽 아래에서 오른쪽으로',4:'왼쪽 아래에서 위로',5:'오른쪽 위에서 왼쪽으로',6:'오른쪽 위에서 아래로',7:'오른쪽 아래에서 왼쪽으로',8:'오른쪽 아래에서 위로'};
+const P={step:2,start:2,ones:5,target:'fill'};
+function ruleText(){ const {mul,add}=S; if(mul===1) return add>=0?`${add}씩 커져요`:`${-add}씩 작아져요`; if(add===0) return `${mul}배씩 커져요`; return `× ${mul} + ${add}`; }
+function panel(){
+  const nf=Object.keys(S.fill).length, nr=Object.keys(S.ring).length, nh=Object.keys(S.hide).length;
+  const byCol=(m)=>{ const c={}; Object.values(m).forEach(i=>c[i]=(c[i]||0)+1); return c; };
+  const fc=byCol(S.fill), rc=byCol(S.ring);
+  const g=values(), last=fmt(seq(S.rows*S.cols,S.first,S.mul,S.add).pop());
+  let chips='';
+  Object.keys(fc).forEach(i=>chips+=`<span class="chip"><i style="background:${PAL[i].fill}"></i>${PAL[i].name} 칠 ${fc[i]}</span>`);
+  Object.keys(rc).forEach(i=>chips+=`<span class="chip"><i class="o" style="border-color:${PAL[i].ring}"></i>${PAL[i].name} ○ ${rc[i]}</span>`);
+  if(nh) chips+=`<span class="chip"><i style="background:#EDE6F7;border-style:dashed"></i>가린 칸 ${nh}</span>`;
+  $('#panel').innerHTML=`
+    <div class="sec"><h3>지금 수배열표</h3>
+      <p class="info"><b>${S.rows}</b>줄 × <b>${S.cols}</b>칸 · <b>${fmt(S.first)}</b>부터 <b>${last}</b>까지<br>${ruleText()} · ${DIRNAME[S.dir]}</p>
+      <div class="row"><button class="btn" id="pEdit">✎ 고쳐 만들기</button></div></div>
+    <div class="sec"><h3>표시한 것</h3>${chips?`<div class="chips">${chips}</div>`:'<p class="note">아직 없어요. 왼쪽 도구로 칸을 칠하거나 동그라미를 쳐 보세요.</p>'}
+      <div class="row"><button class="btn" data-clr="fill" ${nf?'':'disabled'}>색 지우기</button><button class="btn" data-clr="ring" ${nr?'':'disabled'}>동그라미 지우기</button><button class="btn" data-clr="hide" ${nh?'':'disabled'}>가린 칸 보이기</button></div></div>
+    <div class="sec"><h3>규칙으로 한 번에 표시하기</h3>
+      <div class="row"><label class="unit"><input class="num-in" id="pStart" type="number" value="${P.start}">부터</label><label class="unit"><input class="num-in" id="pStep" type="number" min="1" value="${P.step}">씩 뛰어 센 수</label></div>
+      <div class="row"><button class="btn primary" data-rule="skip" data-t="fill">색칠하기</button><button class="btn" data-rule="skip" data-t="ring">동그라미</button><button class="btn" data-rule="skip" data-t="hide">가리기</button></div>
+      <div class="row"><label class="unit">일의 자리가 <input class="num-in" id="pOnes" type="number" min="0" max="9" value="${P.ones}">인 수</label></div>
+      <div class="row"><button class="btn primary" data-rule="ones" data-t="fill">색칠하기</button><button class="btn" data-rule="ones" data-t="ring">동그라미</button><button class="btn" data-rule="ones" data-t="hide">가리기</button></div>
+      <p class="note">지금 고른 색 (<b>${PAL[S.color].name}</b>)으로 표시해요.</p></div>`;
+}
+$('#panel').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.id==='pEdit'){ openMk(); return; }
+  if(b.dataset.clr){ S[b.dataset.clr]={}; changed(); return; }
+  if(b.dataset.rule){
+    P.start=+$('#pStart').value||0; P.step=Math.max(1,Math.abs(+$('#pStep').value||1)); P.ones=Math.max(0,Math.min(9,+$('#pOnes').value||0));
+    const g=values(); let n=0; const t=b.dataset.t;
+    for(let r=0;r<S.rows;r++) for(let c=0;c<S.cols;c++){ const v=g[r][c]; if(!Number.isInteger(v)) continue;
+      const ok=b.dataset.rule==='skip'?(v>=P.start&&(v-P.start)%P.step===0):(Math.abs(v)%10===P.ones);
+      if(ok){ const key=r+','+c; if(t==='fill') S.fill[key]=S.color; else if(t==='ring') S.ring[key]=S.color; else S.hide[key]=1; n++; } }
+    if(!n){ toast('해당하는 수가 표에 없어요'); panel(); return; }
+    changed(); toast(`${n}칸에 표시했어요`);
+  }
+});
+
+/* ---------- 수배열표 만들기 창 ---------- */
+const mk=$('#mk'), picker=$('#picker'), MAXN=20;
+let pk={rows:10,cols:10,dir:1}, pickDrag=false;
+const PRESETS=[
+  {n:'1~100',rows:10,cols:10,first:1,mul:1,add:1,dir:1},
+  {n:'0~99',rows:10,cols:10,first:0,mul:1,add:1,dir:1},
+  {n:'1~50',rows:5,cols:10,first:1,mul:1,add:1,dir:1},
+  {n:'1~120',rows:12,cols:10,first:1,mul:1,add:1,dir:1},
+  {n:'101~200',rows:10,cols:10,first:101,mul:1,add:1,dir:1},
+  {n:'2씩 뛰어 세기',rows:10,cols:10,first:2,mul:1,add:2,dir:1},
+  {n:'5씩 뛰어 세기',rows:10,cols:10,first:5,mul:1,add:5,dir:1},
+  {n:'10씩 뛰어 세기',rows:10,cols:10,first:10,mul:1,add:10,dir:1},
+  {n:'100씩 (100~1000)',rows:2,cols:5,first:100,mul:1,add:100,dir:1},
+  {n:'100부터 거꾸로',rows:10,cols:10,first:100,mul:1,add:-1,dir:1},
+  {n:'1~100 세로로',rows:10,cols:10,first:1,mul:1,add:1,dir:2},
+  {n:'1~100 아래부터',rows:10,cols:10,first:1,mul:1,add:1,dir:3}];
+const SIZES=[[10,10],[5,10],[10,5],[12,10],[6,6],[5,5],[3,3]];
+const RULES=[['+1',1,1],['+2',1,2],['+3',1,3],['+5',1,5],['+10',1,10],['+100',1,100],['−1',1,-1],['−10',1,-10],['×2',2,0],['×10',10,0]];
+$('#presets').innerHTML=PRESETS.map((p,i)=>`<button data-pre="${i}" title="두 번 누르면 바로 만들어요">${p.n}</button>`).join('');
+$('#sizes').innerHTML=SIZES.map(([r,c])=>`<button data-sz="${r},${c}">${r}×${c}</button>`).join('');
+$('#rules').innerHTML=RULES.map(([n,m,a])=>`<button data-rule="${m},${a}">${n}</button>`).join('');
+for(let r=0;r<MAXN;r++) for(let c=0;c<MAXN;c++){ const i=document.createElement('i'); i.dataset.r=r+1; i.dataset.c=c+1; picker.appendChild(i); }
+function paintPicker(hr,hc){ picker.querySelectorAll('i').forEach(i=>{ const r=+i.dataset.r, c=+i.dataset.c; i.classList.toggle('on',r<=pk.rows&&c<=pk.cols); i.classList.toggle('hv',!!hr&&r<=hr&&c<=hc&&!(r<=pk.rows&&c<=pk.cols)); }); $('#sizeBig').textContent=hr?`${hr}줄 × ${hc}칸`:`${pk.rows}줄 × ${pk.cols}칸`; }
+function pickAt(e){ const el=document.elementFromPoint(e.clientX,e.clientY); return el&&el.parentNode===picker?[+el.dataset.r,+el.dataset.c]:null; }
+picker.addEventListener('pointerdown',e=>{ const p=pickAt(e); if(!p) return; pickDrag=true; try{ picker.setPointerCapture(e.pointerId); }catch(err){} setPick(p[0],p[1]); });
+picker.addEventListener('pointermove',e=>{ const p=pickAt(e); if(!p) return; if(pickDrag) setPick(p[0],p[1]); else paintPicker(p[0],p[1]); });
+picker.addEventListener('pointerup',()=>pickDrag=false);
+picker.addEventListener('pointerleave',()=>{ if(!pickDrag) paintPicker(); });
+function setPick(r,c){ pk.rows=r; pk.cols=c; $('#mkRows').value=r; $('#mkCols').value=c; mkRefresh(); }
+['mkRows','mkCols','mkFirst','mkMul','mkAdd'].forEach(id=>$('#'+id).addEventListener('input',mkRefresh));
+mk.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.s){ const inp=$('#'+b.dataset.s); let v=(+inp.value||0)+ +b.dataset.d; if(inp.min!=='') v=Math.max(+inp.min,v); if(inp.max!=='') v=Math.min(+inp.max,v); inp.value=v; mkRefresh(); return; }
+  if(b.dataset.pre!=null){ const p=PRESETS[+b.dataset.pre]; setMk(p); return; }
+  if(b.dataset.sz){ const [r,c]=b.dataset.sz.split(',').map(Number); setPick(r,c); return; }
+  if(b.dataset.rule){ const [m,a]=b.dataset.rule.split(',').map(Number); $('#mkMul').value=m; $('#mkAdd').value=a; if(m!==1&&(+$('#mkFirst').value||0)===0) $('#mkFirst').value=1; mkRefresh(); return; }
+});
+mk.addEventListener('dblclick',e=>{ const b=e.target.closest('[data-pre]'); if(b){ setMk(PRESETS[+b.dataset.pre]); $('#mkGo').click(); } });
+function setMk(m){ pk.rows=m.rows; pk.cols=m.cols; pk.dir=m.dir; $('#mkRows').value=m.rows; $('#mkCols').value=m.cols; $('#mkFirst').value=m.first; $('#mkMul').value=m.mul; $('#mkAdd').value=m.add; mkRefresh(); }
+function dirIcon(d){
+  // 3×3 칸, 시작점(초록 점)과 화살표(빨강)
+  const st={1:[0,0],2:[0,0],3:[2,0],4:[2,0],5:[0,2],6:[0,2],7:[2,2],8:[2,2]}[d];
+  const sgn={1:[0,1],2:[1,0],3:[0,1],4:[-1,0],5:[0,-1],6:[1,0],7:[0,-1],8:[-1,0]}[d];
+  const cx=8+st[1]*16, cy=8+st[0]*16; let s=`<svg viewBox="-2 -2 52 52"><rect x="0" y="0" width="48" height="48" fill="#fff" stroke="#2A2F45" stroke-width="2.4"/><path d="M16 0v48M32 0v48M0 16h48M0 32h48" stroke="#2A2F45" stroke-width="1.6"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="4.6" fill="#2F9A52" stroke="#fff" stroke-width="1.2"/>`;
+  const x1=cx+sgn[1]*8, y1=cy+sgn[0]*8, x2=cx+sgn[1]*22, y2=cy+sgn[0]*22;
+  s+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#E5484D" stroke-width="4.2" stroke-linecap="round"/>`;
+  const ax=sgn[1], ay=sgn[0], hx=x2+ax*4, hy=y2+ay*4;
+  s+=`<path d="M${hx} ${hy}L${x2-ax*3+ay*6} ${y2-ay*3+ax*6}L${x2-ax*3-ay*6} ${y2-ay*3-ax*6}Z" fill="#E5484D"/>`;
+  return s+'</svg>';
+}
+$('#dirs').innerHTML=[1,2,3,4,5,6,7,8].map(d=>`<label class="dir" data-d="${d}" title="${DIRNAME[d]}">${dirIcon(d)}<input type="radio" name="dir" value="${d}" aria-label="${DIRNAME[d]}"></label>`).join('');
+$('#dirs').addEventListener('change',e=>{ if(e.target.name==='dir'){ pk.dir=+e.target.value; mkRefresh(); } });
+function readMk(){ return {rows:Math.max(1,Math.min(MAXN,+$('#mkRows').value||1)),cols:Math.max(1,Math.min(MAXN,+$('#mkCols').value||1)),first:+$('#mkFirst').value||0,mul:$('#mkMul').value===''?1:+$('#mkMul').value,add:$('#mkAdd').value===''?0:+$('#mkAdd').value,dir:pk.dir}; }
+function ruleOf(m){ if(m.mul===1) return m.add>0?`${m.add}씩 커져요`:m.add<0?`${-m.add}씩 작아져요`:'모두 같은 수예요'; if(m.add===0) return `${m.mul}배씩 커져요`; return `× ${m.mul} + ${m.add}`; }
+function mkRefresh(){
+  const m=readMk(); pk.rows=m.rows; pk.cols=m.cols; paintPicker();
+  document.querySelectorAll('.dir').forEach(l=>{ const on=+l.dataset.d===m.dir; l.classList.toggle('on',on); l.querySelector('input').checked=on; });
+  $('#dirName').textContent=DIRNAME[m.dir];
+  document.querySelectorAll('#presets [data-pre]').forEach(b=>{ const p=PRESETS[+b.dataset.pre]; b.classList.toggle('on',['rows','cols','first','mul','add','dir'].every(k=>p[k]===m[k])); });
+  document.querySelectorAll('#sizes [data-sz]').forEach(b=>b.classList.toggle('on',b.dataset.sz===m.rows+','+m.cols));
+  document.querySelectorAll('#rules [data-rule]').forEach(b=>b.classList.toggle('on',b.dataset.rule===m.mul+','+m.add));
+  const n=m.rows*m.cols, sq=seq(n,m.first,m.mul,m.add);
+  $('#mkSum').innerHTML=`<b>${m.rows}</b>줄 × <b>${m.cols}</b>칸 (${n}칸)<br><b>${fmt(sq[0])}</b>부터 ${fmt(sq[n-1])==='…'?'아주 큰 수':'<b>'+fmt(sq[n-1])+'</b>'}까지 · ${ruleOf(m)}`;
+  $('#mkPrev').textContent='→ '+sq.slice(0,6).map(fmt).join(', ')+(n>6?', …':'');
+  // 미리 보기 표
+  const cs=30, W=m.cols*cs, H=m.rows*cs, grid=[]; for(let r=0;r<m.rows;r++) grid.push(Array(m.cols));
+  for(let k=0;k<n;k++){ const [r,c]=posOf(k,m.rows,m.cols,m.dir); grid[r][c]={v:sq[k],k}; }
+  let L=1; sq.forEach(v=>L=Math.max(L,fmt(v).length)); const fs=Math.min(13,cs*0.86/(L*0.62));
+  const side=Math.max(W,H); let s='';
+  for(let r=0;r<m.rows;r++) for(let c=0;c<m.cols;c++){ const g=grid[r][c]; s+=`<rect class="pc${g.k===0?' st':g.k===n-1?' en':''}" x="${c*cs}" y="${r*cs}" width="${cs}" height="${cs}"/>`; if(fs>=5) s+=`<text x="${c*cs+cs/2}" y="${r*cs+cs/2+0.5}" style="font-size:${fs.toFixed(1)}px">${fmt(g.v)}</text>`; }
+  s+=`<rect class="po" x="0" y="0" width="${W}" height="${H}"/>`;
+  const pv=$('#mkPv'); pv.setAttribute('viewBox',`${(W-side)/2-4} ${(H-side)/2-4} ${side+8} ${side+8}`); pv.innerHTML=s;
+  const same=m.rows===S.rows&&m.cols===S.cols&&m.dir===S.dir, any=Object.keys(S.fill).length+Object.keys(S.ring).length+Object.keys(S.hide).length;
+  $('#keepWrap').hidden=!(same&&any);
+}
+function openMk(){ setMk({rows:S.rows,cols:S.cols,first:S.first,mul:S.mul,add:S.add,dir:S.dir}); $('#mkKeep').checked=true; mk.hidden=false; $('#mkGo').focus(); }
+function closeMk(){ mk.hidden=true; if(document.activeElement&&mk.contains(document.activeElement)) document.activeElement.blur(); }
+function makeTable(m,msg,keep){ const same=m.rows===S.rows&&m.cols===S.cols&&m.dir===S.dir; Object.assign(S,m); if(!(same&&keep)){ S.fill={}; S.ring={}; S.hide={}; } S.zoom=1; changed(); toast(msg||`${m.rows}줄 × ${m.cols}칸 수배열표를 만들었어요`); }
+$('#mkGo').addEventListener('click',()=>{ makeTable(readMk(),null,$('#mkKeep').checked); closeMk(); });
+$('#mkNo').addEventListener('click',closeMk);
+mk.addEventListener('pointerdown',e=>{ if(e.target===mk) mk.dataset.down='1'; });
+mk.addEventListener('click',e=>{ if(e.target===mk&&mk.dataset.down) closeMk(); delete mk.dataset.down; });
+$('#newBtn').addEventListener('click',openMk);
+function hundred(){ makeTable({rows:10,cols:10,first:1,mul:1,add:1,dir:1},'1부터 100까지 수배열표를 만들었어요'); }
+$('#hundBtn').addEventListener('click',hundred);
+
+/* ---------- 도구·색 ---------- */
+$('#rsw').innerHTML=PAL.map((p,i)=>`<button data-c="${i}" style="background:${p.fill};border-color:${p.ring}" title="${p.name} (${i+1})" aria-label="${p.name}">${i+1}</button>`).join('');
+$('#rsw').addEventListener('click',e=>{ const b=e.target.closest('[data-c]'); if(b) setColor(+b.dataset.c); });
+function setColor(i){ S.color=i; if(S.tool!=='fill'&&S.tool!=='circle') setTool('fill'); syncBar(); panel(); }
+const HINT={fill:'색칠: 칸을 누르거나 끌어서 색을 칠해요. 같은 색으로 다시 누르면 지워져요.',circle:'동그라미: 수를 누르거나 끌어서 동그라미를 쳐요. 같은 색으로 다시 누르면 지워져요.',hide:'가리기: 칸을 누르면 수가 가려져요. 다시 누르면 보여요.',erase:'지우개: 누르거나 끌어서 색·동그라미·가리기를 지워요.'};
+function setTool(t){ S.tool=t; document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('cur',b.dataset.tool===t)); syncBar(); }
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
+function syncBar(){
+  $('#undoBtn').disabled=!hist.length; $('#redoBtn').disabled=!fut.length;
+  $('#eraserBtn').classList.toggle('on',S.tool==='erase'); $('#gridBtn').classList.toggle('on',S.grid);
+  document.querySelectorAll('#rsw [data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===S.color));
+  $('#hint').textContent=HINT[S.tool]; $('#fsBtn').textContent=document.fullscreenElement?'⛶ 작게':'⛶ 크게';
+  status();
+}
+function status(){ const n={fill:'색칠',circle:'동그라미',hide:'가리기',erase:'지우개'}[S.tool]; $('#bstatus').textContent=`${S.rows}×${S.cols} · ${n}${S.tool==='fill'||S.tool==='circle'?' · '+PAL[S.color].name:''}`; }
+
+/* ---------- 도구막대 ---------- */
+function trash(){ if(!Object.keys(S.fill).length&&!Object.keys(S.ring).length&&!Object.keys(S.hide).length){ toast('지울 표시가 없어요'); return; } S.fill={}; S.ring={}; S.hide={}; changed(); toast('모두 지웠어요 · Ctrl+Z로 되돌려요'); }
+function zoom(f){ S.zoom=Math.min(4,Math.max(0.4,S.zoom*f)); render(); }
+function stamp(){ const d=new Date(), p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`; }
+function download(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); }
+function save(){ download(new Blob([JSON.stringify(Object.assign({app:'number-chart',version:1},JSON.parse(snap())),null,1)],{type:'application/json'}),`수배열표_${stamp()}.json`); toast('저장했어요'); }
+function openFile(){ const f=$('#fileIn'); f.value=''; f.click(); }
+$('#fileIn').addEventListener('change',e=>{ const file=e.target.files&&e.target.files[0]; if(!file) return; const r=new FileReader();
+  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(d.app!=='number-chart') throw 0; ['rows','cols','first','mul','add','dir'].forEach(k=>S[k]=d[k]); S.fill=d.fill||{}; S.ring=d.ring||{}; S.hide=d.hide||{}; changed(); toast('불러왔어요 · '+file.name); }catch(err){ toast('수배열표로 저장한 파일이 아니에요'); } };
+  r.readAsText(file); });
+function capture(){
+  const svg=$('#board'), tw=S.cols*CS, th=S.rows*CS, m=12, k=2, W=(tw+2*m)*k, H=(th+2*m)*k;
+  const clone=svg.cloneNode(true); clone.setAttribute('xmlns','http://www.w3.org/2000/svg'); clone.setAttribute('viewBox',`${-m} ${-m} ${tw+2*m} ${th+2*m}`); clone.setAttribute('width',W); clone.setAttribute('height',H); clone.removeAttribute('style');
+  clone.querySelectorAll('.hot').forEach(n=>n.remove());
+  const css=`.cell{fill:#fff;stroke:#9AA3B8;stroke-width:1.5}.num{font-family:monospace;font-weight:600;fill:#2A2F45;text-anchor:middle;dominant-baseline:central}.ring{fill:none;stroke-width:3.5}.hid{fill:#EDE6F7;stroke:#A98BE0;stroke-width:1.5;stroke-dasharray:5 4}.hidq{font:26px sans-serif;fill:#A98BE0;text-anchor:middle;dominant-baseline:central}.outer{fill:none;stroke:#2A2F45;stroke-width:3}`;
+  clone.insertAdjacentHTML('afterbegin',`<style>${css}</style><rect x="${-m}" y="${-m}" width="${tw+2*m}" height="${th+2*m}" fill="#fff"/>`);
+  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'})), img=new Image();
+  img.onload=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; c.getContext('2d').drawImage(img,0,0,W,H); URL.revokeObjectURL(url); c.toBlob(b=>{ download(b,`수배열표_${stamp()}.png`); toast('그림 파일로 저장했어요'); }); };
+  img.src=url;
+}
+function toggleFS(){ if(!document.fullscreenElement){ const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); if(p&&p.catch) p.catch(()=>toast('이 브라우저에서는 크게 보기를 쓸 수 없어요')); } else document.exitFullscreen(); }
+document.addEventListener('fullscreenchange',()=>{ syncBar(); render(); });
+function togglePanel(){ const m=$('.main'); m.classList.toggle('nopanel'); $('#panelBtn').classList.toggle('on',!m.classList.contains('nopanel')); render(); }
+const help=$('#help');
+$('#helpBtn').addEventListener('click',()=>{ help.hidden=false; $('#helpClose').focus(); });
+$('#helpClose').addEventListener('click',()=>help.hidden=true);
+help.addEventListener('click',e=>{ if(e.target===help) help.hidden=true; });
+$('#undoBtn').addEventListener('click',undo); $('#redoBtn').addEventListener('click',redo);
+$('#eraserBtn').addEventListener('click',()=>setTool(S.tool==='erase'?'fill':'erase'));
+$('#trashBtn').addEventListener('click',trash);
+$('#zoomInBtn').addEventListener('click',()=>zoom(1.2)); $('#zoomOutBtn').addEventListener('click',()=>zoom(1/1.2)); $('#fitBtn').addEventListener('click',()=>{ S.zoom=1; render(); });
+$('#gridBtn').addEventListener('click',()=>{ S.grid=!S.grid; $('#stage').classList.toggle('nogrid',!S.grid); syncBar(); });
+$('#panelBtn').addEventListener('click',togglePanel);
+$('#saveBtn').addEventListener('click',save); $('#openBtn').addEventListener('click',openFile); $('#capBtn').addEventListener('click',capture); $('#fsBtn').addEventListener('click',toggleFS);
+$('#stage').addEventListener('wheel',e=>{ if(!e.ctrlKey) return; e.preventDefault(); zoom(Math.exp(-e.deltaY*0.0015)); },{passive:false});
+
+/* ---------- 단축키 ---------- */
+document.addEventListener('keydown',e=>{
+  const code=e.code, ctrl=e.ctrlKey||e.metaKey;
+  if(!mk.hidden){ if(code==='Escape'){ e.preventDefault(); closeMk(); } else if(code==='Enter'||code==='NumpadEnter'){ e.preventDefault(); $('#mkGo').click(); } return; }
+  if(!help.hidden){ if(code==='Escape'){ e.preventDefault(); help.hidden=true; } return; }
+  if(e.target&&e.target.tagName==='INPUT') return;
+  if(ctrl){ if(code==='KeyZ'&&!e.shiftKey){ e.preventDefault(); undo(); } else if(code==='KeyY'||(code==='KeyZ'&&e.shiftKey)){ e.preventDefault(); redo(); } else if(code==='KeyS'){ e.preventDefault(); save(); } else if(code==='KeyO'){ e.preventDefault(); openFile(); } return; }
+  if(e.altKey) return;
+  const dig=/^(Digit|Numpad)([1-6])$/.exec(code); if(dig){ e.preventDefault(); setColor(+dig[2]-1); return; }
+  if(e.key==='?'){ e.preventDefault(); help.hidden=false; return; }
+  const map={KeyN:openMk,KeyQ:()=>setTool('fill'),KeyC:()=>setTool('circle'),KeyH:()=>setTool('hide'),KeyE:()=>setTool(S.tool==='erase'?'fill':'erase'),
+    KeyP:capture,KeyM:toggleFS,KeyV:togglePanel,KeyG:()=>$('#gridBtn').click(),
+    Equal:()=>zoom(1.2),NumpadAdd:()=>zoom(1.2),Minus:()=>zoom(1/1.2),NumpadSubtract:()=>zoom(1/1.2),Digit0:()=>{ S.zoom=1; render(); },Numpad0:()=>{ S.zoom=1; render(); },
+    Delete:trash};
+  if(e.target&&e.target.tagName==='BUTTON'&&(code==='Enter'||code==='Space')) return;
+  const fn=map[code]; if(fn){ e.preventDefault(); fn(); }
+});
+
+/* ---------- 시작: 1~100 ---------- */
+setTool('fill'); render(); panel(); commit(); syncBar();
+})();
+</script>
+</body>
+</html>
