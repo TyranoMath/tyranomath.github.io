@@ -391,6 +391,20 @@ try {
   const s = JSON.parse(localStorage.getItem('tyrano-balloon-cfg') || 'null');
   if (s && Array.isArray(s.ops) && s.ops.length) cfg = Object.assign(cfg, s);
 } catch (e) {}
+/* 저장된 설정 바로잡기 — 예전에 '티라노 열기구 대작전'이 같은 저장 이름을 써서 설정이 섞이던 문제를 막아요. */
+(function fixCfg() {
+  const OPM = { '+': '+', '-': '−', '−': '−', '*': '×', '×': '×', '/': '÷', '÷': '÷' };
+  const one = (v, ok, d) => ok.includes(v) ? v : d;
+  cfg.ops = [...new Set((Array.isArray(cfg.ops) ? cfg.ops : []).map(o => OPM[o]).filter(Boolean))];
+  if (!cfg.ops.length) cfg.ops = ['+', '−'];
+  cfg.players = one(+cfg.players, [1, 2], 2);
+  cfg.form = one(cfg.form, ['two', 'three', 'paren'], 'two');
+  cfg.d1 = one(+cfg.d1, [1, 2, 3], 2); cfg.d2 = one(+cfg.d2, [1, 2, 3], 1);
+  cfg.time = one(+cfg.time, [60, 90, 120, 180], 90);
+  cfg.speed = one(cfg.speed, ['slow', 'mid', 'fast'], 'mid');
+  const N = ['초록팀', '주황팀']; cfg.names = N.map((d, i) => (Array.isArray(cfg.names) && typeof cfg.names[i] === 'string' && cfg.names[i].trim()) ? cfg.names[i].slice(0, 8) : d);
+  ['cpu', 'level', 'rounds', 'digits', 'dir', 'count', 'tricky', 'hint', 'teams'].forEach(k => delete cfg[k]);
+})();
 const save = () => { try { localStorage.setItem('tyrano-balloon-cfg', JSON.stringify(cfg)); } catch (e) {} };
 const solo = () => cfg.players === 1;
 const nameOf = i => (cfg.names[i] || '').trim() || (i ? '주황팀' : '초록팀');

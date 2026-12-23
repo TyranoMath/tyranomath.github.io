@@ -369,12 +369,13 @@ const OPS_OK = ['+','-','*','/'];
 const DEF_NAMES = ['초록팀','주황팀','파랑팀','보라팀'];
 const LV = {easy:{gap:[5200,7200], acc:.75}, normal:{gap:[3600,5000], acc:.88}, hard:{gap:[2400,3300], acc:.95}};
 let cfg = {players:2, cpu:0, level:'normal', ops:['+','-'], size:'1', goal:1000, map:'0', items:true, names:DEF_NAMES.slice()};
-try { const s = JSON.parse(store.get('tyrano-race-cfg')||'null'); if (s && s.players) cfg = Object.assign(cfg, s); } catch(e){}
+// '티라노 달리기 연산 대회'와 저장 이름이 겹치지 않게 따로 써요 (예전 레이싱 설정만 한 번 옮겨 와요).
+try { let s = JSON.parse(store.get('tyrano-kart-cfg')||'null'); if (!s) { const o = JSON.parse(store.get('tyrano-race-cfg')||'null'); if (o && ('level' in o || 'size' in o || 'map' in o)) s = o; } if (s && s.players) cfg = Object.assign(cfg, s); } catch(e){}
 cfg.names = DEF_NAMES.map((d,i) => (cfg.names && cfg.names[i]) || d);
 if (!Array.isArray(cfg.ops) || !cfg.ops.length) cfg.ops = ['+','-'];
 function fixCfg(){ cfg.ops = (cfg.ops || []).map(o => o === '÷' ? '/' : o === '×' ? '*' : o).filter(o => OPS_OK.includes(o)); if (!cfg.ops.length) cfg.ops = ['+']; if (!['1','2','3'].includes(String(cfg.size))) cfg.size = '1'; cfg.size = String(cfg.size); cfg.items = cfg.items !== false; cfg.goal = Math.min(5000, Math.max(100, Math.round((Number(cfg.goal) || 1000)/10)*10)); cfg.players = Math.min(4, Math.max(1, cfg.players|0)); cfg.cpu = Math.min(4 - cfg.players, Math.max(0, cfg.cpu|0)); cfg.teams = cfg.players + cfg.cpu; if (!LV[cfg.level]) cfg.level = 'normal'; }
 fixCfg();
-const saveCfg = () => store.set('tyrano-race-cfg', JSON.stringify(cfg));
+const saveCfg = () => store.set('tyrano-kart-cfg', JSON.stringify(cfg));
 const isCpu = t => t >= cfg.players;
 const nameOf = t => cfg.teams === 1 ? '티라노 레이서' : !isCpu(t) ? cfg.names[t] : cfg.cpu === 1 ? '컴퓨터 티라노' : `컴퓨터 ${t - cfg.players + 1}`;
 

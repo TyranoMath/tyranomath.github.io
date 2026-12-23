@@ -558,6 +558,23 @@ try { if (window.top === window) $('#btnZone').hidden = false; } catch (e) {}
 /* ---------------- 설정 ---------------- */
 let cfg = { players: 1, cpu: 3, cpuSpeed: 'mid', ops: ['+', '−'], form: 'two', d1: 1, d2: 1, goal: 15, len: 300, names: ['초록팀', '주황팀'] };
 try { const s = JSON.parse(localStorage.getItem('tyrano-race-cfg') || 'null'); if (s && Array.isArray(s.ops) && s.ops.length) cfg = Object.assign(cfg, s); } catch (e) {}
+/* 저장된 설정 바로잡기 — 예전에 '티라노 레이싱'이 같은 저장 이름에 -, *, / 기호로 설정을 덮어써서
+   뺄셈(-)이 나눗셈으로 계산되고 * / 기호가 그대로 보이던 문제를 막아요. */
+function fixCfg() {
+  const OPM = { '+': '+', '-': '−', '−': '−', '*': '×', '×': '×', '/': '÷', '÷': '÷' };
+  const one = (v, ok, d) => ok.includes(v) ? v : d;
+  cfg.ops = [...new Set((Array.isArray(cfg.ops) ? cfg.ops : []).map(o => OPM[o]).filter(Boolean))];
+  if (!cfg.ops.length) cfg.ops = ['+', '−'];
+  cfg.form = one(cfg.form, ['two', 'three', 'paren'], 'two');
+  cfg.d1 = one(+cfg.d1, [1, 2, 3], 1); cfg.d2 = one(+cfg.d2, [1, 2, 3], 1);
+  cfg.goal = one(+cfg.goal, [10, 15, 20, 30], 15);
+  cfg.len = one(+cfg.len, [100, 200, 300, 400, 500, 700, 1000], 300);
+  cfg.players = one(+cfg.players, [1, 2], 1); cfg.cpu = one(+cfg.cpu, [0, 1, 2, 3], 3);
+  cfg.cpuSpeed = one(cfg.cpuSpeed, ['slow', 'mid', 'fast', 'flash', 'champ'], 'mid');
+  const N = ['초록팀', '주황팀']; cfg.names = N.map((d, i) => (Array.isArray(cfg.names) && typeof cfg.names[i] === 'string' && cfg.names[i].trim()) ? cfg.names[i].slice(0, 8) : d);
+  ['level', 'size', 'map', 'items', 'teams'].forEach(k => delete cfg[k]);
+}
+fixCfg();
 /* 🌐 온라인 대회 상태 (아래 '온라인 대회' 부분에서 채워요) */
 const LIVE = { role: null, ghosts: [], rng: null, report() {}, result() {}, board() {} };
 const withRng = (rng, fn) => { const r = Math.random; Math.random = rng; try { return fn(); } finally { Math.random = r; } };
@@ -1228,7 +1245,7 @@ function liveExit(note) {
   if (role === 'host' && LV.code) TMLive.del(roomPath()).catch(() => {});
   if (role === 'player' && LV.code && LV.me) { TMLive.del(roomPath('players', LV.me)).catch(() => {}); TMLive.del(roomPath('prog', LV.me)).catch(() => {}); try { sessionStorage.removeItem('tm-live-me'); } catch (e) {} }
   LIVE.role = null; LIVE.ghosts = []; LIVE.rng = null; LV.code = ''; LV.room = null; LV.running = false;
-  try { const o = JSON.parse(LV.saved || 'null'); if (o) Object.assign(cfg, o); } catch (e) {}
+  try { const o = JSON.parse(LV.saved || 'null'); if (o) Object.assign(cfg, o); } catch (e) {} fixCfg();
   $('#btnSettings').hidden = false; $('#btnPause').hidden = false; $('#btnLiveExit').hidden = true;
   $('#btnAgain').hidden = false; $('#btnAgain').textContent = '다시 달리기'; $('#btnWinSetup').textContent = '설정 바꾸기';
   $('#setup .sheet').classList.remove('host-cfg');
@@ -1473,7 +1490,7 @@ function playerStart(room) {
   LV.round = room.round; LV.forced = false;
   lvPane(null); hideAll();
   const c = room.cfg || pickCfg();
-  Object.assign(cfg, { ops: c.ops.slice(), form: c.form, d1: c.d1, d2: c.d2, goal: c.goal, len: c.len, players: 1 });
+  Object.assign(cfg, { ops: c.ops.slice(), form: c.form, d1: c.d1, d2: c.d2, goal: c.goal, len: c.len, players: 1 }); fixCfg();
   const others = Object.entries(room.players).filter(([id]) => id !== LV.me).map(([id, p]) => ({ id, n: p.n || '친구' }));
   for (let i = others.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [others[i], others[j]] = [others[j], others[i]]; }
   LIVE.ghosts = others.slice(0, 3); cfg.cpu = LIVE.ghosts.length; cfg.names[0] = LV.name;

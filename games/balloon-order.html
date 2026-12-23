@@ -395,11 +395,12 @@ const CRACK = `<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden=
 const DEF_NAMES = ['초록팀','주황팀','파랑팀','보라팀'];
 const LV = {easy:{think:[2600,3600], gap:[1500,2200], oops:.3}, normal:{think:[1800,2600], gap:[1000,1500], oops:.12}, hard:{think:[1100,1600], gap:[600,900], oops:.03}};
 let cfg = {players:2, cpu:0, level:'normal', rounds:10, digits:'2', dir:'asc', count:4, tricky:true, hint:true, names:DEF_NAMES.slice()};
-try { const s = JSON.parse(store.get('tyrano-balloon-cfg')||'null'); if (s && s.players) cfg = Object.assign(cfg, s); } catch(e){}
+// '풍선 활쏘기 연산 대결'과 저장 이름이 겹치지 않게 따로 써요 (예전 열기구 설정만 한 번 옮겨 와요).
+try { let s = JSON.parse(store.get('tyrano-skyballoon-cfg')||'null'); if (!s) { const o = JSON.parse(store.get('tyrano-balloon-cfg')||'null'); if (o && ('level' in o || 'digits' in o || 'rounds' in o)) s = o; } if (s && s.players) cfg = Object.assign(cfg, s); } catch(e){}
 cfg.names = DEF_NAMES.map((d,i) => (cfg.names && cfg.names[i]) || d);
 function fixCfg(){ cfg.players = Math.min(4, Math.max(1, cfg.players|0)); cfg.cpu = Math.min(4 - cfg.players, Math.max(0, cfg.cpu|0)); cfg.teams = cfg.players + cfg.cpu; if (!LV[cfg.level]) cfg.level = 'normal'; }
 fixCfg();
-const saveCfg = () => store.set('tyrano-balloon-cfg', JSON.stringify(cfg));
+const saveCfg = () => store.set('tyrano-skyballoon-cfg', JSON.stringify(cfg));
 const isCpu = t => t >= cfg.players;
 const nameOf = t => cfg.teams === 1 ? '티라노 조종사' : !isCpu(t) ? cfg.names[t] : cfg.cpu === 1 ? '컴퓨터 티라노' : `컴퓨터 ${t - cfg.players + 1}`;
 
