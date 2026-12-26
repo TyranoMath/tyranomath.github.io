@@ -180,7 +180,9 @@ const GAMES = [
   { title:'티라노 레이싱', desc:'문제를 맞히면 부릉부릉 가속! 덧셈·뺄셈·곱셈·나눗셈을 풀어 공룡 자동차로 결승선까지 달려요. ? 상자 아이템과 터보도 있어요.', grade:'1~4학년', area:'수와 연산', icon:'🏎️', image:'games/thumbs/kart-racing.svg', color:'#FFE7CC', date:'2026-12-09', file:'games/kart-racing.html' },
   { title:'티라노 시계 대작전', desc:'시계 바늘을 읽고 낮인지 밤인지 살펴 알맞은 시각을 골라요. 오전·오후와 24시간 표기, 헷갈리는 함정 보기까지!', grade:'2~4학년', area:'도형과 측정', icon:'⏰', image:'games/thumbs/clock-mission.svg', color:'#EFE5FF', date:'2026-12-09', file:'games/clock-mission.html' },
   { title:'티라노 열기구 대작전', desc:'열기구에 적힌 수를 작은 수부터 또는 큰 수부터 바르게 줄 세우면 하늘로 슝~! 한 자리부터 여섯 자리 수와 소수까지 비교해요.', grade:'1~6학년', area:'수와 연산', icon:'🎈', image:'games/thumbs/balloon-order.svg', color:'#E4F5D6', date:'2026-12-09', file:'games/balloon-order.html' },
-  { title:'티라노 보수 방울', desc:'티라노가 든 수와 더해 5·10·20·100이 되는 짝꿍 수를 찾아 떠오르는 방울을 팡! 10칸 틀로 빈칸을 세어 보며 1~4명이 겨뤄요.', grade:'1~3학년', area:'수와 연산', icon:'🫧', image:'games/thumbs/bosu-bubble.svg', color:'#DDF0FF', date:'2026-12-15', file:'games/bosu-bubble.html' }
+  { title:'티라노 보수 방울', desc:'티라노가 든 수와 더해 5·10·20·100이 되는 짝꿍 수를 찾아 떠오르는 방울을 팡! 10칸 틀로 빈칸을 세어 보며 1~4명이 겨뤄요.', grade:'1~3학년', area:'수와 연산', icon:'🫧', image:'games/thumbs/bosu-bubble.svg', color:'#DDF0FF', date:'2026-12-15', file:'games/bosu-bubble.html' },
+  { title:'티라노 숫자 탐험대', desc:'뒤죽박죽 숫자판에서 1부터 차례로, 거꾸로, 짝수·홀수만 골라 빨리 찾아 콕! 네모 칸·조각 퍼즐·동그라미 과녁 판에서 1~4명이 겨루거나 혼자 최고 기록에 도전해요.', grade:'1~3학년', area:'수와 연산', icon:'🔍', image:'games/thumbs/number-hunt.svg', color:'#E4F5D6', date:'2026-12-26', file:'games/number-hunt.html' },
+  { title:'티라노 땅 나누기', desc:'숫자가 땅의 넓이예요. 쓱 끌어서 가로 × 세로가 그 숫자인 직사각형·정사각형 땅으로 빈칸 없이 나눠요. 1~4명 대결이나 컴퓨터 티라노와 겨뤄요.', grade:'3~5학년', area:'도형과 측정', icon:'🏡', image:'games/thumbs/land-split.svg', color:'#FFE7CC', date:'2026-12-26', file:'games/land-split.html' }
 ];
 
 /* ---------------------------------------------------------
@@ -193,12 +195,14 @@ const GAMES = [
    file 을 넣으면 '▶ 시작하기', 비워 두면 '준비 중'으로 보여요.
    ========================================================= */
 const TOOLS = [
+  { title:'티라노 연산 문제지', desc:'학년·학기·단원·연산 단계를 고르면 교과서 순서에 맞는 연산 문제지와 정답지를 바로 만들어요. 가로셈·세로셈을 고르고, 한글(hwpx) 파일로 받거나 바로 인쇄해요.', grade:'1~6학년', area:'수와 연산', icon:'📝', color:'#FFF6D6', date:'2026-10-16', file:'tools/calc-worksheet.html' },
   { title:'수 모형',       desc:'천·백·십·일 모형을 놓고 묶고 풀며 자릿값과 받아올림을 보여 줘요.', grade:'1~3학년', area:'수와 연산',   icon:'🧊', color:'#DDF0FF', date:'2026-10-16', file:'tools/base-ten.html' },
   { title:'수직선',        desc:'눈금 간격을 바꿔 가며 자연수·분수·소수를 수직선에 나타내요.',       grade:'1~6학년', area:'수와 연산',   icon:'📏', color:'#FFE7CC', date:'2026-10-16', file:'tools/number-line.html' },
   { title:'분수 막대',     desc:'막대를 똑같이 나누고 겹쳐 보며 분수의 크기를 비교해요.',             grade:'3~6학년', area:'수와 연산',   icon:'🍫', color:'#FFE3EA', date:'2026-10-16', file:'tools/fraction-bars.html' },
   { title:'곱셈 배열판',   desc:'가로·세로 칸 수를 정해 곱셈과 나눗셈을 배열로 보여 줘요.',           grade:'2~4학년', area:'수와 연산',   icon:'🔢', color:'#FFF3C4', date:'2026-10-16', file:'tools/array.html' },
   { title:'모형 시계',     desc:'시곗바늘을 돌리며 시각과 걸린 시간을 함께 알아봐요.',               grade:'1~3학년', area:'도형과 측정', icon:'⏰', color:'#DDF0FF', date:'2026-10-16', file:'tools/clock.html' },
   { title:'각도기와 자',   desc:'화면 위 각도기와 자로 각과 길이를 직접 재어 봐요.',                 grade:'2~4학년', area:'도형과 측정', icon:'📐', color:'#E4F5D6', date:'2026-10-16', file:'tools/protractor.html' },
+  { title:'스트링 아트', desc:'원·다각형·하트·별 둘레의 핀에 실을 한 줄씩 걸어 곡선처럼 보이는 무늬를 만들어요. 핀 수와 도안을 바꾸고, 도안을 A4로 출력할 수도 있어요.', grade:'3~6학년', area:'도형과 측정', icon:'🧵', color:'#EFE5FF', date:'2026-10-16', file:'tools/string-art.html' },
   { title:'기하판',        desc:'못에 고무줄을 걸어 여러 가지 도형을 만들고 넓이를 세어 봐요.',       grade:'2~6학년', area:'도형과 측정', icon:'🔷', color:'#EFE6FF', date:'2026-10-16', file:'tools/geoboard.html' },
   { title:'쌓기나무',      desc:'쌓기나무를 쌓고 위·앞·옆에서 본 모양을 알아봐요.',                  grade:'2~6학년', area:'도형과 측정', icon:'🧱', color:'#F3E6D3', date:'2026-10-16', file:'tools/cubes.html' },
   { title:'그래프 만들기', desc:'자료를 넣으면 그림그래프·막대그래프·꺾은선그래프·띠그래프·원그래프로 바꿔 줘요.',      grade:'2~6학년', area:'자료와 가능성', icon:'📊', color:'#FFF3C4', date:'2026-10-16', file:'tools/graph-maker.html' },
