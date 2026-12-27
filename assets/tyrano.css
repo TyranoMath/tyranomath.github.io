@@ -688,3 +688,13 @@ html[data-device="phone"] footer .visitors{margin:0 auto; order:3; white-space:n
 .bb-catsel select option{color:#22314A; background:#fff}
 @media (max-width:860px){ .bb-write{order:-1} }
 html[data-device="phone"] .bb-write{order:-1}
+
+/* 2026-12-27: 자동 칸 안에 감지된 기기, 탐험대·진단소 접기, 메뉴 티라노 아이콘 */
+.tab[data-mode="auto"] .auto-det{font-size:.8em; opacity:.85; padding-left:8px; margin-left:2px; border-left:2px solid currentColor; white-space:nowrap}
+.auto-hint:empty{display:none}
+.dino-ico{max-width:none}
+.sem-grid:empty{display:none}
+.units .grade-tabs{margin-bottom:0}
+.sem-grid.open{margin-top:18px; animation:semOpen .28s ease-out}
+@keyframes semOpen{from{opacity:0; transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){ .sem-grid.open{animation:none} }

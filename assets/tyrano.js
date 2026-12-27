@@ -124,6 +124,7 @@ if ($('#langBtn')){
    2. 기기별 화면 설정 (모든 페이지가 같은 설정을 기억해요)
    ========================================================= */
 const MODE_NAMES = { pc:'컴퓨터', phone:'스마트폰', pad:'패드', board:'전자칠판' };
+const MODE_ICONS = { pc:'💻', phone:'📱', pad:'📲', board:'🧑‍🏫' };
 const SCALES = [0.85, 1, 1.15, 1.3, 1.5];
 let modeChoice = store.get('tm-mode') || 'auto';
 let scaleIdx = Number(store.get('tm-scale') ?? 1);
@@ -146,7 +147,16 @@ function applyMode(){
     sel.value = modeChoice === 'auto' ? '' : modeChoice;
     $('#devWrap')?.classList.toggle('on', modeChoice !== 'auto');
   }
-  if ($('#autoHint')) $('#autoHint').textContent = modeChoice === 'auto' ? '(감지됨: ' + MODE_NAMES[actual] + ')' : '';
+  // 자동 칸 안에 지금 감지된 기기를 보여 줘요
+  const autoTab = $('.tab[data-mode="auto"]');
+  if (autoTab){
+    let det = autoTab.querySelector('.auto-det');
+    if (!det){ det = document.createElement('span'); det.className = 'auto-det'; autoTab.appendChild(det); }
+    const d = detectDevice();
+    det.textContent = MODE_ICONS[d] + ' ' + MODE_NAMES[d];
+    autoTab.title = '자동: 지금 화면은 ' + MODE_NAMES[d] + '(으)로 감지됐어요';
+  }
+  if ($('#autoHint')) $('#autoHint').textContent = '';
   document.documentElement.style.setProperty('--scale', SCALES[scaleIdx]);
 }
 $$('.tab[data-mode]').forEach(t => t.addEventListener('click', () => { modeChoice = t.dataset.mode; store.set('tm-mode', modeChoice); applyMode(); }));
@@ -413,15 +423,19 @@ function renderBoard(kind, grade){
 }
 $$('.grade-tabs').forEach(tabs => {
   const kind = tabs.dataset.for, key = 'tm-grade-' + kind;
-  let grade = Number(store.get(key)) || 1;
-  tabs.innerHTML = [1,2,3,4,5,6].map(g => `<button type="button" role="tab" data-g="${g}" aria-selected="${g === grade}"><span class="n">${g}</span>학년</button>`).join('');
+  // 처음에는 접혀 있고, 학년 탭을 누르면 펼쳐져요 (같은 학년을 한 번 더 누르면 다시 접혀요)
+  let grade = 0;
+  const board = $(KINDS[kind].board);
+  tabs.innerHTML = [1,2,3,4,5,6].map(g => `<button type="button" role="tab" data-g="${g}" aria-selected="false" aria-expanded="false"><span class="n">${g}</span>학년</button>`).join('');
+  const close = () => { grade = 0; if (board){ board.innerHTML = ''; board.classList.remove('open'); } };
   tabs.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    grade = Number(b.dataset.g); store.set(key, grade);
-    $$('button', tabs).forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
-    renderBoard(kind, grade);
+    const g = Number(b.dataset.g);
+    if (g === grade) close();
+    else { grade = g; renderBoard(kind, grade); if (board){ board.classList.remove('open'); void board.offsetWidth; board.classList.add('open'); } }
+    $$('button', tabs).forEach(x => { const on = Number(x.dataset.g) === grade; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.setAttribute('aria-expanded', on ? 'true' : 'false'); });
   });
-  renderBoard(kind, grade);
+  close();
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('.unit[data-kind]');
